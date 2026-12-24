@@ -1,7 +1,7 @@
 [project]
-name = "dokandar-api"
+name = "dokandorkar-api"
 version = "0.1.0"
-description = "Dokandar — ecommerce SaaS backend (FastAPI + PostgreSQL)"
+description = "Dokandorkar — ecommerce SaaS backend (FastAPI + PostgreSQL)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

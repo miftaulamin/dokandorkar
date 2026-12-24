@@ -1,4 +1,4 @@
-# Dokandar — E-commerce SaaS
+# Dokandorkar — E-commerce SaaS
 
 One-click storefront SaaS for non-technical ecommerce owners (Bangladesh-first, COD).
 

@@ -11,9 +11,9 @@ from .routers import orders, products, stock, uploads
 settings.uploads_dir.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
-    title="Dokandar API",
+    title="Dokandorkar API",
     version="0.1.0",
-    description="Backend for the Dokandar ecommerce SaaS — merchant dashboard, storefront and mobile.",
+    description="Backend for the Dokandorkar ecommerce SaaS — merchant dashboard, storefront and mobile.",
 )
 
 # Dev-friendly CORS; tighten to known origins when auth/cookies are added.

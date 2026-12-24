@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 from .config import settings
 from .db import SessionLocal
-from .routers import orders, products, stock, uploads
+from .routers import categories, orders, products, stock, uploads
 
 settings.uploads_dir.mkdir(parents=True, exist_ok=True)
 
@@ -25,6 +25,7 @@ app.add_middleware(
 )
 
 app.include_router(products.router)
+app.include_router(categories.router)
 app.include_router(orders.router)
 app.include_router(stock.router)
 app.include_router(uploads.router)

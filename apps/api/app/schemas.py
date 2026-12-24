@@ -7,9 +7,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 ProductStatus = Literal["draft", "published"]
 
 
-def slugify(value: str) -> str:
+def slugify(value: str, fallback: str = "product") -> str:
     s = re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-")
-    return s or "product"
+    return s or fallback
+
+
+def squash_spaces(value):
+    return " ".join(value.split()) if isinstance(value, str) else value
 
 
 class Variant(BaseModel):
@@ -47,6 +51,11 @@ class ProductBase(BaseModel):
     def _strip(cls, v):
         return v.strip() if isinstance(v, str) else v
 
+    @field_validator("category", mode="before")
+    @classmethod
+    def _tidy_category(cls, v):
+        return squash_spaces(v)
+
     @field_validator("name")
     @classmethod
     def _name_not_blank(cls, v: str) -> str:
@@ -67,9 +76,14 @@ class ProductCreate(ProductBase):
     pass
 
 
+class ProductUpdate(ProductBase):
+    stock: int | None = Field(default=None, ge=0, le=10_000_000)
+
+
 class ProductOut(ProductBase):
     id: int
     merchant_id: int
+    low_stock_at: int
     created_at: datetime
     updated_at: datetime
 
@@ -104,6 +118,57 @@ class UploadResult(BaseModel):
     bytes: int
 
 
+# ===== Categories =====
+
+
+class CategoryPatch(BaseModel):
+    """Only the fields that are sent get changed."""
+
+    name: str = Field(default="", min_length=1, max_length=80)
+    bn: str = Field(default="", max_length=80)
+    img: str = Field(default="", max_length=2000)
+    visible: bool = True
+
+    @field_validator("name", "bn", mode="before")
+    @classmethod
+    def _tidy(cls, v):
+        return squash_spaces(v)
+
+    @field_validator("name")
+    @classmethod
+    def _not_reserved(cls, v: str) -> str:
+        if v.lower() == "all":  # "All" means "no filter" in the product and stock lists
+            raise ValueError("“All” can’t be used as a category name")
+        return v
+
+
+class CategoryCreate(CategoryPatch):
+    name: str = Field(min_length=1, max_length=80)
+
+
+class CategoryOut(BaseModel):
+    id: int
+    name: str
+    bn: str
+    slug: str
+    img: str
+    position: int
+    visible: bool
+    products: int = 0
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CategoryList(BaseModel):
+    items: list[CategoryOut]
+    total: int
+    uncategorized: int
+
+
+class CategoryOrder(BaseModel):
+    ids: list[int] = Field(max_length=2000)
+
+
 # ===== Orders =====
 
 OrderStatus = Literal["pending", "confirmed", "shipped", "delivered", "cancelled", "returned"]
@@ -117,6 +182,7 @@ class OrderItemOut(BaseModel):
     image: str
     price: int
     qty: int
+    deducted_qty: int = 0
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -145,6 +211,7 @@ class OrderOut(BaseModel):
     merchant_note: str = ""
     events: list[OrderEvent] = Field(default_factory=list)
     items: list[OrderItemOut]
+    restockable: int = 0
     created_at: datetime
     updated_at: datetime
 
@@ -182,6 +249,7 @@ class OrderList(BaseModel):
 
 class OrderStatusUpdate(BaseModel):
     status: OrderStatus
+    force: bool = False
 
 
 class OrderPaymentIn(BaseModel):
@@ -238,17 +306,29 @@ class StockCounts(BaseModel):
     out: int = 0
 
 
+StockReason = Literal[
+    "opening", "restock", "sale", "order_undo", "return", "sold_elsewhere", "damaged", "correction"
+]
+StockAdjustReason = Literal["restock", "sold_elsewhere", "damaged", "return", "correction"]
+
+
+class StockItemOut(ProductOut):
+    held: int = 0
+    available: int = 0
+    sold_30d: int = 0
+
+
 class StockSummary(BaseModel):
     products: int = 0
     units: int = 0
+    held: int = 0
     low: int = 0
     out: int = 0
     value: int = 0
-    low_threshold: int = 3
 
 
 class StockList(BaseModel):
-    items: list[ProductOut]
+    items: list[StockItemOut]
     total: int
     page: int
     per: int
@@ -268,6 +348,28 @@ class StockUpdateIn(BaseModel):
         return v.strip() if isinstance(v, str) else v
 
 
+class StockAdjustIn(BaseModel):
+    mode: Literal["add", "remove", "set"]
+    qty: int = Field(ge=0, le=10_000_000)
+    reason: StockAdjustReason
+    note: str = Field(default="", max_length=240)
+
+    @field_validator("note", mode="before")
+    @classmethod
+    def _strip_note(cls, v):
+        return v.strip() if isinstance(v, str) else v
+
+    @model_validator(mode="after")
+    def _qty_for_mode(self):
+        if self.mode in ("add", "remove") and self.qty < 1:
+            raise ValueError("Quantity must be at least 1")
+        return self
+
+
+class StockSettingsIn(BaseModel):
+    low_stock_at: int = Field(ge=0, le=100_000)
+
+
 class StockMovementOut(BaseModel):
     id: int
     product_id: int | None
@@ -275,14 +377,17 @@ class StockMovementOut(BaseModel):
     delta: int
     stock_before: int
     stock_after: int
+    reason: str
     note: str
+    order_id: int | None
+    order_no: str | None = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
 
 class StockUpdateOut(BaseModel):
-    product: ProductOut
+    product: StockItemOut
     movement: StockMovementOut | None = None
 
 

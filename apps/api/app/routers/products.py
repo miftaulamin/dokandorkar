@@ -4,15 +4,18 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
+from ..categories import category_names, resolve_category
 from ..db import get_db
 from ..deps import get_merchant_id
-from ..models import Product
+from ..inventory import change_stock, lock_products
+from ..models import Product, StockMovement
 from ..schemas import (
     BulkAction,
     BulkResult,
     ProductCreate,
     ProductList,
     ProductOut,
+    ProductUpdate,
     StatusUpdate,
     slugify,
 )
@@ -92,12 +95,6 @@ def list_products(
         order = (primary, Product.id.desc())
 
     items = db.scalars(query.order_by(*order).offset((page - 1) * per).limit(per)).all()
-    categories = db.scalars(
-        select(Product.category)
-        .where(Product.merchant_id == merchant_id, Product.category != "")
-        .distinct()
-        .order_by(Product.category)
-    ).all()
     brands = db.scalars(
         select(Product.brand)
         .where(Product.merchant_id == merchant_id, Product.brand != "")
@@ -111,7 +108,7 @@ def list_products(
         page=page,
         per=per,
         pages=pages,
-        categories=list(categories),
+        categories=category_names(db, merchant_id),
         brands=list(brands),
     )
 
@@ -133,8 +130,22 @@ def create_product(
 ):
     data = payload.model_dump()
     data["slug"] = _unique_slug(db, merchant_id, data["slug"])
+    data["category"] = resolve_category(db, merchant_id, data["category"])
     product = Product(merchant_id=merchant_id, **data)
     db.add(product)
+    if int(product.stock or 0) > 0:
+        db.flush()
+        db.add(
+            StockMovement(
+                merchant_id=merchant_id,
+                product_id=product.id,
+                product_name=product.name,
+                delta=int(product.stock),
+                stock_before=0,
+                stock_after=int(product.stock),
+                reason="opening",
+            )
+        )
     db.commit()
     db.refresh(product)
     return product
@@ -143,14 +154,21 @@ def create_product(
 @router.put("/{product_id}", response_model=ProductOut)
 def update_product(
     product_id: int,
-    payload: ProductCreate,
+    payload: ProductUpdate,
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
     product = _get_or_404(db, product_id, merchant_id)
     data = payload.model_dump()
+    new_stock = data.pop("stock")
     if data["slug"] != product.slug:
         data["slug"] = _unique_slug(db, merchant_id, data["slug"], exclude_id=product_id)
+    data["category"] = resolve_category(db, merchant_id, data["category"])
+    if new_stock is not None and new_stock != int(product.stock or 0):
+        product = lock_products(db, merchant_id, [product_id])[product_id]
+        change_stock(
+            db, product, new_stock - int(product.stock or 0), "correction", "Edited on product page"
+        )
     for key, value in data.items():
         setattr(product, key, value)
     db.commit()

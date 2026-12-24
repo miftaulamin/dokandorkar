@@ -327,14 +327,61 @@
   .otable tbody tr:hover td { background:#fafaff; }
 
   /* ===== Stock page ===== */
-  .ostat.red .oval { color:#b42318; }
+  #stk-tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .stk-tab { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; color:#344054; cursor:pointer; text-align:left; }
+  .stk-tab b { font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:800; color:#101828; line-height:1.1; }
+  .stk-tab span { font-size:12px; font-weight:700; color:var(--muted); }
+  .stk-tab:hover { border-color:var(--brand-line); }
+  .stk-tab.amber b { color:#b54708; }
+  .stk-tab.red b { color:#b42318; }
+  .stk-tab.on { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft); }
+  .stk-tab.on span { color:var(--brand-dark); }
   .schip { font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:9px; white-space:nowrap; display:inline-block; }
-  .schip.in { background:#e6f4ea; color:#137333; } .schip.low { background:#fef3e2; color:#b54708; } .schip.out { background:#fee4e2; color:#b42318; }
-  .stk-qty { font-weight:800; font-size:14px; color:#101828; white-space:nowrap; }
-  .stk-edit { display:flex; align-items:center; gap:6px; }
-  .stk-edit input { width:74px; border:1.5px solid var(--line); border-radius:8px; padding:5px 8px; font:inherit; font-size:12.5px; font-weight:600; color:var(--ink); background:#fff; }
-  .stk-edit input:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
-  .stk-edit .mini-act { padding:5px 10px; }
+  .schip.low { background:#fef3e2; color:#b54708; } .schip.out { background:#fee4e2; color:#b42318; }
+  .stk-cards { display:flex; flex-direction:column; gap:10px; }
+  .stk-card { display:grid; grid-template-columns:52px minmax(0,1fr) auto auto; align-items:center; gap:12px; background:#fff; border:1.5px solid var(--line); border-radius:13px; padding:12px 14px; }
+  .stk-card .pthumb { width:52px; height:52px; flex:0 0 52px; border-radius:10px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; font-size:24px; background:#f5f3ff; }
+  .stk-card .pthumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .stk-info { min-width:0; }
+  .stk-name { font-size:14.5px; font-weight:800; color:#101828; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .stk-cat { font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .stk-avail { text-align:right; min-width:104px; }
+  .stk-num b { font-family:'Bricolage Grotesque',sans-serif; font-size:24px; font-weight:800; color:#101828; line-height:1.05; margin-right:5px; }
+  .stk-num span { font-size:12px; color:var(--muted); }
+  .stk-avail .schip { margin-top:4px; }
+  .stk-held { font-size:11.5px; color:var(--muted); margin-top:3px; white-space:nowrap; }
+  .stk-acts { display:flex; gap:6px; align-items:center; justify-content:flex-end; }
+  .stk-add { min-height:44px; padding:10px 16px; font-size:13.5px; white-space:nowrap; }
+  .stk-dots { min-height:44px; min-width:44px; border:1.5px solid var(--line); background:#fff; color:#344054; border-radius:9px; font-size:18px; font-weight:800; line-height:1; cursor:pointer; padding:0 12px; }
+  .stk-dots:hover { border-color:var(--brand); color:var(--brand-dark); }
+  .stk-total { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:4px; padding:4px 2px; }
+  .stk-allbtn { background:none; border:0; padding:0; font:inherit; font-size:12.5px; font-weight:700; color:var(--brand-dark); text-decoration:underline; cursor:pointer; }
+  .stk-dlg { margin:auto; border:0; padding:0; background:#fff; border-radius:16px; width:min(440px, calc(100vw - 24px)); max-width:calc(100vw - 24px); max-height:calc(100vh - 32px); overflow-y:auto; box-shadow:0 24px 60px rgba(16,24,40,.3); color:var(--ink); }
+  .stk-dlg::backdrop { background:rgba(16,24,40,.5); }
+  .stk-dlg-in { padding:18px 18px 16px; }
+  .stk-dlg h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:800; color:#101828; margin-bottom:2px; }
+  .stk-dlg-name { font-size:13px; font-weight:700; color:var(--muted); margin-bottom:12px; word-break:break-word; }
+  .stk-dlg-line { font-size:13.5px; color:#344054; margin-bottom:12px; }
+  .stk-dlg .frow2 label { font-size:13px; }
+  .stk-dlg .frow2 input { font-size:16px; padding:11px 12px; }
+  .stk-live:empty { display:none !important; }
+  .stk-live { font-size:13px; font-weight:800; color:var(--brand-dark); background:var(--brand-soft); border:1.5px solid var(--brand-line); border-radius:9px; padding:8px 11px; margin-bottom:12px; display:inline-block; }
+  .stk-err { font-size:12.5px; font-weight:700; color:#b42318; }
+  .stk-err:not(:empty) { margin-bottom:10px; }
+  .stk-dlg-foot { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:4px; }
+  .stk-save { flex:1 1 auto; justify-content:center; min-height:46px; font-size:14px; }
+  .stk-save:disabled { opacity:.55; cursor:default; }
+  .stk-cancel { border:1.5px solid var(--line); background:#fff; color:#344054; border-radius:9px; padding:10px 16px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; min-height:46px; }
+  .stk-cancel:hover { border-color:var(--brand); color:var(--brand-dark); }
+  .stk-back { background:none; border:0; padding:6px 2px; font:inherit; font-size:13px; font-weight:700; color:var(--brand-dark); cursor:pointer; margin-right:auto; }
+  .stk-morelist { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .stk-morebtn { display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:12px 14px; font:inherit; cursor:pointer; }
+  .stk-morebtn b { font-size:14px; font-weight:800; color:#101828; }
+  .stk-morebtn span { font-size:12px; color:var(--muted); }
+  .stk-morebtn:hover { border-color:var(--brand); background:var(--brand-soft); }
+  .stk-glabel { font-size:13px; font-weight:700; color:#344054; }
+  .stk-reasons button { flex:1 1 120px; min-height:44px; }
+  .stk-hist-pager { justify-content:space-between; margin-top:10px; font-size:12px; }
   .sh-row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #eef1f6; }
   .sh-row:last-child { border-bottom:0; padding-bottom:0; }
   .sh-row .pthumb { width:32px; height:32px; flex:0 0 32px; border-radius:7px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; background:#f5f3ff; font-size:15px; }
@@ -345,6 +392,33 @@
   .sh-delta.plus { background:#e6f4ea; color:#137333; } .sh-delta.minus { background:#fee4e2; color:#b42318; }
   .sh-time { font-size:11px; color:var(--faint); white-space:nowrap; flex:0 0 auto; }
   .stk-history-empty { font-size:12.5px; color:var(--muted); padding:6px 0; }
+  .stk-olink { color:var(--brand-dark); font-weight:700; text-decoration:underline; }
+  @media (max-width: 700px) {
+    #stk-tabs { gap:6px; }
+    .stk-tab { padding:8px 9px; }
+    .stk-tab b { font-size:19px; }
+    .stk-tab span { font-size:11px; }
+    .stk-card { grid-template-columns:44px minmax(0,1fr) auto; gap:10px; padding:11px 12px; }
+    .stk-card .pthumb { width:44px; height:44px; flex-basis:44px; font-size:20px; }
+    .stk-avail { min-width:0; }
+    .stk-acts { grid-column:1 / -1; }
+    .stk-add { flex:1; justify-content:center; min-height:46px; }
+    .stk-dots { min-height:46px; min-width:46px; }
+    .stk-total { font-size:12px; }
+    .stk-dlg { width:calc(100vw - 20px); max-width:calc(100vw - 20px); }
+  }
+
+  /* ===== Categories page ===== */
+  .cat-thumb { background:var(--brand-soft); color:var(--brand-dark); font-weight:800; font-size:16px !important; }
+  .cat-form { display:grid; grid-template-columns:78px 1fr 1fr; gap:14px; align-items:start; }
+  .cat-photo { position:relative; width:78px; height:78px; border:1.5px dashed var(--brand-line); border-radius:11px; background:var(--brand-soft); color:var(--brand-dark); font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; }
+  .cat-photo:focus-within { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+  .cat-photo img { width:100%; height:100%; object-fit:cover; }
+  .cat-photo input { position:absolute; inset:0; opacity:0; cursor:pointer; font-size:0; }
+  .cat-check { margin-top:12px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#344054; cursor:pointer; }
+  .cat-check input { width:16px; height:16px; accent-color:var(--brand); }
+  .cat-btns { display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  .iact:disabled { opacity:.35; cursor:default; pointer-events:none; }
   .viewtoggle { display:flex; border:1.5px solid var(--line); border-radius:9px; overflow:hidden; background:#fff; }
   .viewtoggle button { border:0; background:#fff; padding:8px 11px; cursor:pointer; color:#667085; display:flex; align-items:center; }
   .viewtoggle button.on { background: var(--brand); color:#fff; }
@@ -405,13 +479,14 @@
     .form-side { position: static; }
     .ostat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; }
     .ostat { padding:11px 12px; }
+    .cat-form { grid-template-columns:78px 1fr; }
+    .cat-form .frow2:last-child { grid-column:1 / -1; }
     .ostat .oval { font-size:19px; }
     .cust-name { max-width: 150px; }
     .od-cols { grid-template-columns: 1fr; gap:0; }
     .od-events { flex: 1 1 100%; border-left:0; border-top:1.5px solid var(--line); padding-left:0; padding-top:11px; }
     .od-due { margin-left:auto; }
     #title .ostatus { font-size:10.5px; vertical-align:3px; }
-    .stk-edit input { width:62px; }
     .sh-time { display: none; }
     .dd-menu { max-width: 78vw; }
     .form-grid { grid-template-columns: 1fr; }
@@ -585,6 +660,7 @@ NAV.forEach(function(gr){
     var a = document.createElement('a');
     a.className = 'navitem'; a.dataset.id = it.id; a.href = '#/' + it.id;
     var badge = it.id === 'orders' ? '<span class="badge" data-badge="orders" style="display:none"></span>'
+      : it.id === 'stock' ? '<span class="badge" data-badge="stock" style="display:none"></span>'
       : it.badge === 'Paid' ? '<span class="badge paid">Paid</span>' : (it.badge ? '<span class="badge">' + it.badge + '</span>' : '');
     a.innerHTML = '<span class="ic">' + I[it.icon] + '</span><span class="lbl">' + it.name + '</span>' + badge;
     navEl.appendChild(a);
@@ -669,6 +745,7 @@ function render(){
   }
   if (sel.id === 'orders') { renderOrdersPage(parts[1]); return; }
   if (sel.id === 'stock') { renderStockPage(); return; }
+  if (sel.id === 'categories') { renderCategoriesPage(); return; }
   showPage('Shop Admin › ' + sel.name, sel.name, sel.desc,
     placeholder(sel.icon, sel.name, 'This screen design comes next — includes:', sel.subs, null, ''), sel.id);
 }
@@ -694,7 +771,7 @@ function api(path, opts){
             msg = ((d0.loc && d0.loc[d0.loc.length - 1]) ? d0.loc[d0.loc.length - 1] + ': ' : '') + (d0.msg || 'Validation failed');
           }
         }
-        throw new Error(msg);
+        var e = new Error(msg); e.status = r.status; throw e;
       }
       return data;
     });
@@ -770,7 +847,11 @@ function pickDD(id, val){
 document.addEventListener('click', function(e){ if (!e.target.closest('.dd')) closeAllDD(); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAllDD(); });
 function fmtTk(n){ return 'Tk ' + Number(n||0).toLocaleString('en-IN'); }
-function stockOf(p){ return p.stock <= 0 ? ['out','Out of stock'] : (p.stock <= 3 ? ['low','Low stock'] : ['in','In stock']); }
+function stockOf(p){
+  var n = typeof p.available === 'number' ? p.available : p.stock;
+  var low = typeof p.low_stock_at === 'number' ? p.low_stock_at : 3;
+  return n <= 0 ? ['out','Out of stock'] : (n <= low ? ['low','Low stock'] : ['in','In stock']);
+}
 function toast(msg){
   var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
@@ -819,6 +900,7 @@ function bulkAction(act){
   api('/api/products/bulk', { method: 'POST', body: { action: act, ids: ids } }).then(function(res){
     var n = res.affected || ids.length;
     toast(n + ' product' + (n > 1 ? 's' : '') + (act === 'delete' ? ' deleted' : act === 'publish' ? ' published ✓' : ' moved to draft'));
+    if (act === 'delete') refreshStockBadge();
     pState.sel = {}; renderProductsList();
   }).catch(function(err){ toast('Bulk ' + act + ' failed: ' + err.message); });
 }
@@ -984,24 +1066,24 @@ function slugify(s){ return (s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'
 function openProductForm(id){
   var target = id ? ('#/products/edit/' + id) : '#/products/new';
   if (location.hash !== target) { location.hash = target; return; }
-  if (!id) { buildProductForm(null, null); return; }
-  var meta = pMeta.categories.length ? Promise.resolve(null) : api('/api/products?per=1');
-  Promise.all([api('/api/products/' + id), meta]).then(function(res){
+  /* Always fetch the category list: it may have changed on the Categories page */
+  Promise.all([id ? api('/api/products/' + id) : null, api('/api/products?per=1')]).then(function(res){
+    if (location.hash !== target) return;
     var p = res[0], m = res[1];
-    if (m) pMeta = { total: m.total, pages: m.pages, categories: m.categories || [], brands: m.brands || [] };
-    buildProductForm(id, fromApi(p));
+    pMeta = { total: m.total, pages: m.pages, categories: m.categories || [], brands: m.brands || [] };
+    buildProductForm(id, p && fromApi(p));
   }).catch(function(err){
     toast('Couldn\u2019t open product: ' + err.message);
     backToProductsList();
   });
 }
 function buildProductForm(id, p){
-  var d0 = p ? JSON.parse(JSON.stringify(p)) : { name:'', bn:'', brand:'', cat:'Face', price:'', compare:'', stock:0, emoji:'🛍️', img:'', desc:'', slug:'', seoTitle:'', seoDesc:'', featured:false, status:'draft', bg:'#f0edff', variants:[], photos:[] };
+  var d0 = p ? JSON.parse(JSON.stringify(p)) : { name:'', bn:'', brand:'', cat:'', price:'', compare:'', stock:0, emoji:'🛍️', img:'', desc:'', slug:'', seoTitle:'', seoDesc:'', featured:false, status:'draft', bg:'#f0edff', variants:[], photos:[] };
   window._formProductName = d0.name || '';
+  window._formStock0 = p ? d0.stock : null;
   if (!d0.variants) d0.variants = [];
   if (!d0.photos) d0.photos = [];
-  var cats = (pMeta.categories || []).slice().sort();
-  if (cats.indexOf(d0.cat) === -1) cats.push(d0.cat);
+  var cats = [''].concat(pMeta.categories || []);
   var brands = (pMeta.brands || []).slice();
   var f = function(k){ return d0[k] !== undefined && d0[k] !== null ? String(d0[k]).replace(/"/g,'&quot;') : ''; };
   var esc = function(s){ return String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
@@ -1120,7 +1202,7 @@ function buildProductForm(id, p){
       (off ? '<span class="off" style="position:absolute;top:8px;left:8px;background:#e4572e;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:8px">-' + off + '%</span>' : '') +
       '<span style="position:absolute;top:8px;right:8px;background:' + st[1] + ';color:#fff;font-size:9.5px;font-weight:800;padding:2.5px 8px;border-radius:8px">' + st[0] + '</span></div>' +
       '<div class="mini-body"><div class="mname">' + esc(d.name || 'Product name') + '</div>' +
-      '<div class="mmeta">' + esc(d.brand || 'Brand') + ' · ' + esc(d.cat) + '</div>' + vars +
+      '<div class="mmeta">' + esc(d.brand || 'Brand') + (d.cat ? ' · ' + esc(d.cat) : '') + '</div>' + vars +
       '<div class="mini-price">' + fmtTk(d.price||0) + (off ? '<s>' + fmtTk(d.compare) + '</s>' : '') + '</div>' +
       '<div class="mini-btn">Add to cart</div></div></div>' +
       '<div style="margin-top:12px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;max-width:300px">' +
@@ -1155,13 +1237,13 @@ function buildProductForm(id, p){
       '<div class="fg2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
         '<div class="frow2"><label>Bangla name</label><input id="f-bn" value="' + f('bn') + '" placeholder="বাংলা নাম (optional)"></div>' +
         '<div class="frow2"><label>Brand</label><input id="f-brand" value="' + f('brand') + '" placeholder="e.g. Keshwood" list="brandlist"><datalist id="brandlist">' + brands.map(function(b){ return '<option value="' + esc(b) + '">'; }).join('') + '</datalist></div></div>' +
-      '<div class="frow2"><label>Category</label><select id="f-cat">' + cats.map(function(c){ return '<option' + (c===d0.cat?' selected':'') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+      '<div class="frow2"><label>Category</label><select id="f-cat">' + cats.map(function(c){ return '<option value="' + escH(c) + '"' + (c===d0.cat?' selected':'') + '>' + escH(c || 'No category') + '</option>'; }).join('') + '</select></div>' +
       '<div class="frow2"><label>Description</label><textarea id="f-desc" rows="3" placeholder="Short description customers read on the product page…">' + esc(d0.desc) + '</textarea></div></div>' +
     '<div class="form-panel" style="margin-top:16px"><h3>Price &amp; stock</h3>' +
       '<div class="fg2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
         '<div class="frow2"><label>Selling price (Tk) *</label><input id="f-price" type="number" min="0" value="' + f('price') + '" placeholder="850"><span class="hint" id="e-price" style="color:#d92d20"></span></div>' +
         '<div class="frow2"><label>Compare price (Tk)</label><input id="f-compare" type="number" min="0" value="' + f('compare') + '" placeholder="1050"><span class="hint" id="e-compare" style="color:#d92d20"></span><span class="hint">Higher than selling price = shows discount badge</span></div></div>' +
-      '<div class="frow2"><label>Total stock quantity</label><input id="f-stock" type="number" min="0" value="' + f('stock') + '" style="max-width:170px"><span class="hint">0 = Out of stock on storefront · 3 or less = Low stock badge · Variants below override per-option stock</span></div></div>' +
+      '<div class="frow2"><label>Total stock quantity</label><input id="f-stock" type="number" min="0" value="' + f('stock') + '" style="max-width:170px"><span class="hint">0 = Out of stock on storefront · Set the low stock warning on the Stock page · Variants below override per-option stock</span></div></div>' +
     '<div class="form-panel" style="margin-top:16px"><h3>Variants — sizes &amp; colours</h3>' +
       '<div id="variants"></div>' +
       '<button type="button" class="pbtn" style="flex:0 0 auto;margin-top:2px" onclick="varAdd()">+ Add variant</button>' +
@@ -1200,10 +1282,12 @@ function saveProduct(id, status){
   if (!d.slug) d.slug = slugify(d.name);
   d.status = status;
   var body = toApi(d);
+  if (id && window._formStock0 != null && d.stock === window._formStock0) delete body.stock;
   var req = id ? api('/api/products/' + id, { method: 'PUT', body: body }) : api('/api/products', { method: 'POST', body: body });
   req.then(function(saved){
     toast(id ? ('“' + saved.name + '” updated ✓') : ('“' + saved.name + '” ' + (status === 'published' ? 'published ✓' : 'saved as draft')));
     if (!id) pState.page = 1;
+    refreshStockBadge();
     backToProductsList();
   }).catch(function(err){ toast('Couldn\u2019t save: ' + err.message); });
 }
@@ -1213,6 +1297,7 @@ function deleteProduct(id){
   if (!window.confirm('Delete “' + nm + '”? This cannot be undone.')) return;
   api('/api/products/' + id, { method: 'DELETE' }).then(function(){
     toast('“' + nm + '” deleted');
+    refreshStockBadge();
     backToProductsList();
   }).catch(function(err){ toast('Couldn\u2019t delete: ' + err.message); });
 }
@@ -1544,9 +1629,15 @@ function renderOrderDetailView(o, keepScroll){
 
   var deliveryInfo = (o.status === 'shipped' || o.status === 'delivered')
     ? '<div class="od-muted-box">' + (o.status === 'delivered' ? 'Parcel delivered — COD collected ' + fmtTk(o.total) + ' from the customer.' : 'Parcel is with the courier — collect ' + fmtTk(o.total) + ' on delivery.') + '</div>'
-    : '<div class="od-muted-box">' + (o.status === 'pending' ? 'No consignment yet. Confirm the order, then hand it to the courier.' : o.status === 'cancelled' ? 'This order was cancelled — nothing to deliver.' : o.status === 'returned' ? 'Parcel returned — restock the items.' : 'No consignment yet. Hand the parcel to your courier once it is packed.') + '</div>';
+    : '<div class="od-muted-box">' + (o.status === 'pending' ? 'No consignment yet. Confirm the order, then hand it to the courier.' : o.status === 'cancelled' ? 'This order was cancelled — nothing to deliver.' : o.status === 'returned' ? (o.restockable > 0 ? 'Parcel returned — check the items, then return them to stock.' : 'Parcel returned.') : 'No consignment yet. Hand the parcel to your courier once it is packed.') + '</div>';
 
-  var rightHtml = '<div class="od-card"><h3>' + OD_ICONS.user + 'Customer information</h3>' +
+  var restockHtml = o.restockable > 0
+    ? '<div class="od-card"><h3>' + OD_ICONS.box + 'Return items to stock</h3>' +
+        '<div class="od-progress"><div class="od-progress-text">Check the parcel first. This puts <b style="display:inline">' + o.restockable + ' unit' + (o.restockable === 1 ? '' : 's') + '</b> back on hand.</div>' +
+        '<div class="od-progress-actions"><button type="button" class="btn-primary" onclick="restockOrder(' + o.id + ')">Return to stock</button></div></div></div>'
+    : '';
+
+  var rightHtml = restockHtml + '<div class="od-card"><h3>' + OD_ICONS.user + 'Customer information</h3>' +
       '<div class="od-cust-top"><span class="od-avatar">' + escH(odInitials(o.customer_name)) + '</span><div class="od-cust-name">' + escH(o.customer_name) + '</div></div>' +
       '<div class="od-cust-line"><a href="tel:' + escH(phoneClean) + '">' + escH(o.customer_phone) + '</a></div>' +
       '<div class="od-cust-line">' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</div>' +
@@ -1608,16 +1699,31 @@ function renderOrderDetailView(o, keepScroll){
   if (tEl) tEl.innerHTML = 'Order #' + escH(o.order_no) + ' <span class="ostatus ' + st.cls + '">' + st.label + '</span>';
   if (sy != null) window.scrollTo(0, sy);
 }
-function saveOrderStatus(orderId){
+function saveOrderStatus(orderId, force){
   var next = _odStatusPick || (_od ? _od.status : null);
   if (!next) return;
   if (_od && next === _od.status) { toast('Order is already ' + (ORDER_STATUS[next] ? ORDER_STATUS[next].label : next)); return; }
-  api('/api/orders/' + orderId + '/status', { method: 'PATCH', body: { status: next } }).then(function(o){
+  api('/api/orders/' + orderId + '/status', { method: 'PATCH', body: { status: next, force: !!force } }).then(function(o){
     _od = o;
     toast('Order #' + o.order_no + ' → ' + (ORDER_STATUS[o.status] ? ORDER_STATUS[o.status].label : o.status));
     renderOrderDetailView(o, true);
     refreshOrdersBadge();
-  }).catch(function(err){ toast('Couldn’t update status: ' + err.message); });
+    refreshStockBadge();
+  }).catch(function(err){
+    if (err.status === 409 && !force) {
+      if (window.confirm(err.message + '\n\nContinue anyway?')) saveOrderStatus(orderId, true);
+      return;
+    }
+    toast('Couldn’t update status: ' + err.message);
+  });
+}
+function restockOrder(orderId){
+  api('/api/orders/' + orderId + '/restock', { method: 'POST' }).then(function(o){
+    _od = o;
+    toast('Items returned to stock ✓');
+    renderOrderDetailView(o, true);
+    refreshStockBadge();
+  }).catch(function(err){ toast('Couldn’t return items to stock: ' + err.message); });
 }
 function recordOrderPayment(orderId){
   var amtEl = document.getElementById('od-pay-amt'), noteEl = document.getElementById('od-pay-note');
@@ -1637,14 +1743,14 @@ function saveOrderLine(orderId, itemId){
   if (!(price > 0)) { toast('Unit price must be above 0'); pEl.focus(); return; }
   if (!(qty > 0)) { toast('Quantity must be at least 1'); qEl.focus(); return; }
   api('/api/orders/' + orderId + '/items/' + itemId, { method: 'PATCH', body: { price: price, qty: qty } }).then(function(o){
-    _od = o; toast('Line updated ✓'); renderOrderDetailView(o, true);
+    _od = o; toast('Line updated ✓'); renderOrderDetailView(o, true); refreshStockBadge();
   }).catch(function(err){ toast('Couldn’t update line: ' + err.message); });
 }
 function removeOrderLine(orderId, itemId){
   var it = ((_od && _od.items) || []).filter(function(x){ return x.id === itemId; })[0];
   if (!window.confirm('Remove “' + (it ? it.name : 'this item') + '” from order #' + (_od ? _od.order_no : '') + '?')) return;
   api('/api/orders/' + orderId + '/items/' + itemId, { method: 'DELETE' }).then(function(o){
-    _od = o; toast('Item removed'); renderOrderDetailView(o, true);
+    _od = o; toast('Item removed'); renderOrderDetailView(o, true); refreshStockBadge();
   }).catch(function(err){ toast('Couldn’t remove item: ' + err.message); });
 }
 function toggleOrderProductPicker(){
@@ -1680,7 +1786,7 @@ function loadOrderProductPicker(q){
 function addOrderProduct(orderId, productId, btn){
   if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; }
   api('/api/orders/' + orderId + '/items', { method: 'POST', body: { product_id: productId, qty: 1 } }).then(function(o){
-    _od = o; toast('Product added to order ✓'); renderOrderDetailView(o, true);
+    _od = o; toast('Product added to order ✓'); renderOrderDetailView(o, true); refreshStockBadge();
   }).catch(function(err){
     toast('Couldn’t add product: ' + err.message);
     if (btn) { btn.disabled = false; btn.textContent = 'Add'; }
@@ -1753,165 +1859,595 @@ function printOrderReceipt(){
 }
 
 /* ===== Stock page ===== */
-var sState = { q:'', cat:'All', status:'all', sort:'priority', page:1, per:10, _focus:false, _caret:null };
 var STOCK = [];
 var sMeta = { total:0, pages:1, counts:{}, summary:{}, categories:[] };
-var STOCK_HISTORY = [];
-var _stockReq = 0;
-var _stockKeepY = null;
-
-function stockChip(stock){
-  if (stock <= 0) return ['out', 'Out of stock'];
-  if (stock <= 3) return ['low', 'Low stock'];
-  return ['in', 'In stock'];
+var sState = { q:'', cat:'All', status:'all', page:1, per:10, dlg:null };
+var _stockReq = 0, _stockMovReq = 0, _stockBadgeReq = 0, _stkSearchTimer = null;
+var STOCK_REASONS = {
+  opening:'Opening stock', restock:'New stock', sale:'Sold', order_undo:'Order changed',
+  return:'Customer return', sold_elsewhere:'Sold somewhere else', damaged:'Damaged or lost', correction:'Count fixed'
+};
+function onStockPage(){ return location.hash.indexOf('#/stock') === 0; }
+function stockItem(id){ return STOCK.filter(function(x){ return x.id === id; })[0]; }
+function stockReasonLabel(r){ return STOCK_REASONS[r] || r || 'Adjustment'; }
+function stockAvail(p){ return typeof p.available === 'number' ? p.available : p.stock; }
+function updateStockBadge(n){
+  var b = document.querySelector('[data-badge="stock"]'); if (!b) return;
+  n = Number(n) || 0;
+  b.textContent = n > 99 ? '99+' : n;
+  b.style.display = n > 0 ? '' : 'none';
 }
-function renderStockPage(){ loadStockView(); }
+function refreshStockBadge(){
+  var req = ++_stockBadgeReq;
+  return api('/api/stock?per=1').then(function(res){
+    if (req !== _stockBadgeReq) return;
+    var s = res.summary || {};
+    updateStockBadge((s.low || 0) + (s.out || 0));
+  }).catch(function(){});
+}
+function stockCatDd(cats){
+  return ddHtml('scat', sState.cat, cats.map(function(c){ return [c, c === 'All' ? 'All categories' : c]; }), '', function(v){
+    sState.cat = v; sState.page = 1; loadStockView();
+  });
+}
+function renderStockPage(){
+  sState = { q:'', cat:'All', status:'all', page:1, per:10, dlg:null };
+  sMeta = { total:0, pages:1, counts:{}, summary:{}, categories:[] };
+  var toolbar = '<div class="p-tools">' +
+    '<div class="p-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      '<input id="sq" placeholder="Search products…" aria-label="Search products" value="' + escH(sState.q || '') + '"></div>' +
+    '<span id="stk-cat">' + stockCatDd(['All']) + '</span>' +
+  '</div>';
+  showPage('Shop Admin › Stock', 'Stock', 'See what is running out and add new stock.',
+    '<div id="stk-tabs"></div>' + toolbar +
+    '<div id="stk-list"></div>' +
+    '<div id="stk-total" class="stk-total"></div>' +
+    '<dialog id="stk-dlg" class="stk-dlg" aria-labelledby="stk-dlg-t"></dialog>', 'stock');
+  var sq = document.getElementById('sq');
+  if (sq) sq.addEventListener('input', function(){
+    var v = this.value;
+    clearTimeout(_stkSearchTimer);
+    _stkSearchTimer = setTimeout(function(){
+      if (!onStockPage()) return;
+      sState.q = v; sState.page = 1; loadStockView();
+    }, 200);
+  });
+  var dlg = document.getElementById('stk-dlg');
+  if (dlg) {
+    dlg.addEventListener('cancel', function(e){ if (sState.dlg && sState.dlg.busy) e.preventDefault(); });
+    dlg.addEventListener('close', function(){
+      if (sState.dlg && !sState.dlg.busy) { sState.dlg = null; _stockMovReq++; }
+    });
+  }
+  loadStockView();
+}
 function loadStockView(){
   var req = ++_stockReq;
   var params = new URLSearchParams();
   params.set('q', sState.q || '');
   params.set('category', sState.cat || 'All');
-  params.set('status', sState.status === 'in_stock' ? 'in' : (sState.status || 'all'));
-  params.set('sort', sState.sort || 'priority');
+  params.set('status', sState.status || 'all');
+  params.set('sort', 'priority');
   params.set('page', String(sState.page || 1));
   params.set('per', String(sState.per || 10));
-  api('/api/stock?' + params.toString()).then(function(res){
-    if (req !== _stockReq) return;
+  return api('/api/stock?' + params.toString()).then(function(res){
+    if (req !== _stockReq || !onStockPage()) return;
     STOCK = res.items || [];
     sMeta = { total: res.total, pages: res.pages, counts: res.counts || {}, summary: res.summary || {}, categories: res.categories || [] };
-    sState.page = res.page;
-    renderStockView();
+    sState.page = res.page || 1;
+    var catBox = document.getElementById('stk-cat');
+    if (catBox) catBox.innerHTML = stockCatDd(['All'].concat(sMeta.categories));
+    drawStockTabs(); drawStockList(); drawStockTotal();
   }).catch(function(err){
-    if (req !== _stockReq) return;
-    STOCK = []; sMeta = { total: 0, pages: 1, counts: {}, summary: {}, categories: [] };
-    showPage('Shop Admin › Stock', 'Stock', 'Track and adjust stock across your catalogue.',
-      '<div class="emptybox"><b>Couldn’t load stock</b>' + escH(err.message || 'API unreachable') + '</div>', 'stock');
+    if (req !== _stockReq || !onStockPage()) return;
+    STOCK = [];
+    sMeta = { total: 0, pages: 1, counts: {}, summary: {}, categories: [] };
+    drawStockTabs(); drawStockTotal();
+    var list = document.getElementById('stk-list');
+    if (list) list.innerHTML = '<div class="emptybox"><b>Couldn’t load stock</b>' + escH(err.message || 'API unreachable') + '</div>';
   });
 }
-function stockHistoryHtml(){
-  if (!STOCK_HISTORY.length) return '<div class="stk-history-empty">No stock changes yet — adjustments you make will show up here.</div>';
-  return STOCK_HISTORY.map(function(m){
-    var cls = m.delta > 0 ? 'plus' : 'minus';
-    var sign = m.delta > 0 ? '+' : '−';
-    return '<div class="sh-row">' +
-      '<span class="pthumb"><span>📦</span></span>' +
-      '<div class="sh-main"><div class="sh-name">' + escH(m.product_name) + '</div>' +
-        '<div class="sh-meta">' + m.stock_before + ' → ' + m.stock_after + (m.note ? ' · ' + escH(m.note) : '') + '</div></div>' +
-      '<span class="sh-delta ' + cls + '">' + sign + Math.abs(m.delta) + '</span>' +
-      '<span class="sh-time">' + fmtOrderShortDate(m.created_at) + '</span>' +
-    '</div>';
+function drawStockTabs(){
+  var box = document.getElementById('stk-tabs'); if (!box) return;
+  var counts = sMeta.counts || {};
+  box.innerHTML = [['all','All products',''],['low','Running low','amber'],['out','Finished','red']].map(function(t){
+    var on = sState.status === t[0];
+    return '<button type="button" class="stk-tab' + (t[2] ? ' ' + t[2] : '') + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="setStockTab(\'' + t[0] + '\')"><b>' + (counts[t[0]] || 0) + '</b><span>' + t[1] + '</span></button>';
   }).join('');
 }
-function loadStockHistory(){
-  api('/api/stock/movements?per=6').then(function(res){
-    STOCK_HISTORY = res.items || [];
-    var box = document.getElementById('stock-history');
-    if (box) box.innerHTML = stockHistoryHtml();
-  }).catch(function(){});
-}
-function stockRow(p){
-  var chip = stockChip(p.stock);
+function setStockTab(key){ sState.status = key; sState.page = 1; loadStockView(); }
+function goStockPage(n){ sState.page = n; loadStockView(); }
+function stockCard(p){
+  var id = Number(p.id);
+  var avail = stockAvail(p);
+  var low = typeof p.low_stock_at === 'number' ? p.low_stock_at : 3;
+  var held = p.held || 0;
   var cover = prodCover(p);
-  var dotCol = chip[0] === 'in' ? '#12805c' : chip[0] === 'low' ? '#d97b2f' : '#98a2b3';
-  return '<tr>' +
-    '<td><div style="display:flex;align-items:center;gap:10px">' +
-      '<span class="pthumb" style="background:' + (p.bg || '#f0edff') + '"><span>' + (p.emoji || '🛍️') + '</span>' + (cover ? '<img src="' + imgVariant(cover, 160) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
-      '<div style="min-width:0"><button type="button" class="plink" onclick="openProductForm(' + p.id + ')" title="Edit product">' + escH(p.name) + '</button>' +
-      '<div class="psub">' + escH(p.brand || '—') + (p.category ? ' · ' + escH(p.category) : '') + '</div></div></div></td>' +
-    '<td class="hide-sm" style="color:#475467;font-size:12.5px;white-space:nowrap">' + escH(p.category || '—') + '</td>' +
-    '<td style="white-space:nowrap;color:#344054;font-size:12.5px">' + fmtTk(p.price) + '</td>' +
-    '<td><span class="stk-qty"><span class="stkdot" style="background:' + dotCol + '"></span>' + p.stock + '</span></td>' +
-    '<td><span class="schip ' + chip[0] + '">' + chip[1] + '</span></td>' +
-    '<td><div class="stk-edit"><input type="number" min="0" id="stk-' + p.id + '" value="' + p.stock + '" aria-label="Stock for ' + escH(p.name) + '"><button type="button" class="mini-act" onclick="saveStock(' + p.id + ')">Save</button></div></td>' +
-  '</tr>';
+  var num;
+  if (avail > 0) {
+    num = '<div class="stk-num"><b>' + avail + '</b><span>left to sell</span></div>' +
+      (avail <= low ? '<span class="schip low">Running low</span>' : '');
+  } else if (avail === 0) {
+    num = '<span class="schip out">Finished</span>';
+  } else {
+    num = '<span class="schip out">Short by ' + Math.abs(avail) + '</span>';
+  }
+  return '<div class="stk-card">' +
+    '<span class="pthumb" style="background:' + escH(p.bg || '#f0edff') + '"><span>' + escH(p.emoji || '🛍️') + '</span>' + (cover ? '<img src="' + escH(imgVariant(cover, 160)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+    '<div class="stk-info"><div class="stk-name">' + escH(p.name) + '</div>' +
+      '<div class="stk-cat">' + escH(p.category || 'No category') + '</div></div>' +
+    '<div class="stk-avail">' + num + (held > 0 ? '<div class="stk-held">' + held + ' kept for orders</div>' : '') + '</div>' +
+    '<div class="stk-acts">' +
+      '<button type="button" class="btn-primary stk-add" data-fk="add-' + id + '" onclick="openStockDlg(' + id + ',\'add\')">+ Add stock</button>' +
+      '<button type="button" class="stk-dots" data-fk="more-' + id + '" aria-label="More for ' + escH(p.name) + '" onclick="openStockDlg(' + id + ',\'more\')">⋯</button>' +
+    '</div>' +
+  '</div>';
 }
-function renderStockView(){
-  var counts = sMeta.counts || {};
-  var s = sMeta.summary || {};
+function drawStockList(){
+  var box = document.getElementById('stk-list'); if (!box) return;
+  var active = document.activeElement;
+  var fk = active && box.contains(active) && active.getAttribute ? active.getAttribute('data-fk') : null;
   var per = sState.per || 10;
   var total = sMeta.total || 0;
   var totalPages = Math.max(1, sMeta.pages || 1);
   if (sState.page > totalPages) sState.page = totalPages;
   if (sState.page < 1) sState.page = 1;
-  var start = (sState.page - 1) * per;
   var filtered = !!(sState.q || sState.cat !== 'All' || sState.status !== 'all');
   var body;
   if (!STOCK.length) {
     body = '<div class="emptybox"><b>No products found</b>' + (filtered ? 'Try a different search, category or tab.' : 'Add a product to start tracking stock.') + '</div>';
   } else {
-    body = '<div class="ptable-wrap"><table class="ptable"><thead><tr>' +
-      '<th>Product</th><th class="hide-sm">Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Adjust</th></tr></thead><tbody>' +
-      STOCK.map(stockRow).join('') + '</tbody></table></div>';
+    body = '<div class="stk-cards">' + STOCK.map(stockCard).join('') + '</div>';
   }
   var pager = '';
-  if (total) {
-    var from = start + 1, to = Math.min(start + per, total);
-    var nums = totalPages > 1 ? pageNums(sState.page, totalPages).map(function(n){
+  if (totalPages > 1) {
+    var nums = pageNums(sState.page, totalPages).map(function(n){
       return n === '…' ? '<span style="padding:0 2px">…</span>'
         : '<button type="button" class="pgbtn" style="' + (n === sState.page ? 'background:var(--brand);color:#fff;border-color:var(--brand)' : '') + '" onclick="goStockPage(' + n + ')">' + n + '</button>';
-    }).join('') : '';
-    pager = '<div class="pager">' +
-      '<span style="margin-right:auto">Showing <b>' + from + '–' + to + '</b> of <b>' + total + '</b> product' + (total === 1 ? '' : 's') + '</span>' +
-      ddHtml('sper', String(per), [10, 25, 50].map(function(n){ return [String(n), n + ' / page']; }), 'dd-sm', function(v){ setStockPer(+v || 10); }) +
+    }).join('');
+    pager = '<div class="pager stk-pager">' +
       '<button type="button" class="pgbtn" ' + (sState.page <= 1 ? 'disabled ' : '') + 'onclick="goStockPage(' + (sState.page - 1) + ')">← Prev</button>' + nums +
       '<button type="button" class="pgbtn" ' + (sState.page >= totalPages ? 'disabled ' : '') + 'onclick="goStockPage(' + (sState.page + 1) + ')">Next →</button></div>';
   }
-  var tabs = '<div class="otabs">' + [['all','All'],['in_stock','In stock'],['low','Low stock'],['out','Out of stock']].map(function(t){
-    return '<button type="button" class="otab' + (sState.status === t[0] ? ' on' : '') + '" onclick="setStockTab(\'' + t[0] + '\')">' + t[1] + ' <span class="cnt">' + (counts[t[0]] || 0) + '</span></button>';
-  }).join('') + '</div>';
-  var stats = '<div class="ostat-grid">' +
-    '<div class="ostat"><div class="olbl">Units on hand</div><div class="oval">' + Number(s.units || 0).toLocaleString('en-IN') + '</div><div class="osub">' + (s.products || 0) + ' products tracked</div></div>' +
-    '<div class="ostat amber"><div class="olbl">Low stock</div><div class="oval">' + (s.low || 0) + '</div><div class="osub">' + (s.low_threshold || 3) + ' or fewer units left</div></div>' +
-    '<div class="ostat red"><div class="olbl">Out of stock</div><div class="oval">' + (s.out || 0) + '</div><div class="osub">Needs restocking</div></div>' +
-    '<div class="ostat green"><div class="olbl">Stock value</div><div class="oval">' + fmtTk(s.value || 0) + '</div><div class="osub">At selling price</div></div>' +
-  '</div>';
-  var cats = ['All'].concat(sMeta.categories || []);
-  var toolbar = '<div class="p-tools">' +
-    '<div class="p-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-      '<input id="sq" placeholder="Search products, brands, categories…" value="' + escH(sState.q || '') + '"></div>' +
-    ddHtml('scat', sState.cat, cats.map(function(c){ return [c, c === 'All' ? 'All categories' : c]; }), '', function(v){ sState.cat = v; sState.page = 1; loadStockView(); }) +
-    ddHtml('ssort', sState.sort, [['priority','Needs restock first'],['stock_asc','Stock: low → high'],['stock_desc','Stock: high → low'],['value_desc','Stock value: high → low'],['value_asc','Stock value: low → high'],['name','Name: A → Z'],['name_desc','Name: Z → A']], '', function(v){ sState.sort = v; sState.page = 1; loadStockView(); }) +
-    '</div>';
-  var history = '<div class="od-card" style="margin-top:16px"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/></svg>Recent stock changes<span class="hright">Latest 6</span></h3><div id="stock-history">' + stockHistoryHtml() + '</div></div>';
-  showPage('Shop Admin › Stock', 'Stock', 'Track and adjust stock across your catalogue — out-of-stock and low-stock items come first.', stats + tabs + toolbar + body + pager + history, 'stock');
-  document.getElementById('sq').addEventListener('input', function(e){
-    sState.q = e.target.value; sState.page = 1; sState._focus = true; sState._caret = e.target.selectionStart;
-    loadStockView();
-  });
-  if (sState._focus) {
-    sState._focus = false;
-    var el = document.getElementById('sq');
-    if (el) {
-      el.focus();
-      var pos = sState._caret == null ? el.value.length : Math.min(sState._caret, el.value.length);
-      el.setSelectionRange(pos, pos);
-    }
-    sState._caret = null;
+  box.innerHTML = body + pager;
+  if (fk) {
+    var again = box.querySelector('[data-fk="' + fk + '"]');
+    if (again) again.focus({ preventScroll: true });
   }
-  if (_stockKeepY != null) { window.scrollTo(0, _stockKeepY); _stockKeepY = null; }
-  STOCK.forEach(function(p){
-    var inp = document.getElementById('stk-' + p.id);
-    if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); saveStock(p.id); } });
-  });
-  loadStockHistory();
 }
-function setStockTab(key){ sState.status = key; sState.page = 1; loadStockView(); }
-function goStockPage(n){ sState.page = n; loadStockView(); }
-function setStockPer(n){ sState.per = n; sState.page = 1; loadStockView(); }
-function saveStock(id){
-  var inp = document.getElementById('stk-' + id); if (!inp) return;
-  var raw = inp.value.trim();
-  if (raw === '' || isNaN(+raw) || +raw % 1 !== 0) { toast('Enter a whole number for stock'); inp.focus(); return; }
-  var n = +raw;
-  if (n < 0) { toast('Stock cannot be negative'); inp.focus(); return; }
-  var p = STOCK.filter(function(x){ return x.id === id; })[0];
-  _stockKeepY = window.scrollY;
-  api('/api/stock/' + id, { method: 'PATCH', body: { stock: n } }).then(function(res){
-    var mv = res.movement;
-    if (mv) toast('“' + mv.product_name + '” stock ' + mv.stock_before + ' → ' + mv.stock_after + ' (' + (mv.delta > 0 ? '+' : '−') + Math.abs(mv.delta) + ') ✓');
-    else toast('Stock unchanged for “' + (p ? p.name : 'product') + '”');
-    loadStockView();
-  }).catch(function(err){ _stockKeepY = null; toast('Couldn’t update stock: ' + err.message); });
+function drawStockTotal(){
+  var box = document.getElementById('stk-total'); if (!box) return;
+  var s = sMeta.summary || {};
+  var units = Number(s.units || 0);
+  box.innerHTML = '<span>' + units.toLocaleString('en-IN') + ' item' + (units === 1 ? '' : 's') + ' in your shop · worth ' + escH(fmtTk(s.value || 0)) + '</span>' +
+    '<button type="button" class="stk-allbtn" onclick="openStockDlg(null,\'history\')">See all stock changes</button>';
+}
+function stockDlgLive(d){
+  var raw = String(d.qty == null ? '' : d.qty).trim();
+  var n = Number(raw);
+  if (raw === '' || !isFinite(n) || Math.floor(n) !== n) return '';
+  var target = d.view === 'add' ? d.stock + n : d.stock - n;
+  return target < 0 ? '' : 'You will have ' + target + '.';
+}
+function openStockDlg(id, view){
+  if (sState.dlg && sState.dlg.busy) return;
+  var p = id == null ? null : stockItem(Number(id));
+  if (id != null && !p) return;
+  view = view || 'more';
+  var low = p ? (typeof p.low_stock_at === 'number' ? p.low_stock_at : 3) : 3;
+  sState.dlg = {
+    id: p ? Number(p.id) : null, name: p ? p.name : '', stock: p ? (p.stock || 0) : 0, held: p ? (p.held || 0) : 0,
+    low: low, view: view, qty: '', reason: '', limit: p ? low : '', busy: false, page: 1
+  };
+  if (view === 'limit') sState.dlg.qty = String(low);
+  _stockMovReq++;
+  var dlg = document.getElementById('stk-dlg'); if (!dlg) { sState.dlg = null; return; }
+  drawStockDlg();
+  if (!dlg.open) dlg.showModal();
+  var q = document.getElementById('stk-qty');
+  if (q) q.focus();
+}
+function closeStockDlg(){
+  var d = sState.dlg; if (!d || d.busy) return;
+  sState.dlg = null; _stockMovReq++;
+  var dlg = document.getElementById('stk-dlg');
+  if (dlg && dlg.open) dlg.close();
+}
+function setStockDlgView(view){
+  var d = sState.dlg; if (!d || d.busy || d.view === view) return;
+  d.view = view;
+  if (view === 'limit') d.qty = String(d.limit);
+  else if (view === 'remove') { d.qty = ''; d.reason = ''; }
+  else if (view === 'add' || view === 'count') d.qty = '';
+  _stockMovReq++;
+  drawStockDlg();
+  var q = document.getElementById('stk-qty');
+  if (q) q.focus();
+}
+function setStockDlgReason(r){
+  var d = sState.dlg; if (!d || d.busy) return;
+  d.reason = r;
+  var dlg = document.getElementById('stk-dlg'); if (!dlg) return;
+  dlg.querySelectorAll('[data-reason]').forEach(function(b){
+    var on = b.getAttribute('data-reason') === r;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function drawStockDlg(){
+  var d = sState.dlg; if (!d) return;
+  var dlg = document.getElementById('stk-dlg'); if (!dlg) return;
+  var view = d.view;
+  var titles = { add:'Add stock', more:'What do you want to do?', remove:'Take stock out', count:'Fix a wrong count', limit:'Warn me when low', history:'Stock history' };
+  var hasSave = view === 'add' || view === 'remove' || view === 'count' || view === 'limit';
+  var back = d.id != null && view !== 'add' && view !== 'more';
+  var content = '';
+  if (view === 'add') {
+    content = '<p class="stk-dlg-line">You have ' + d.stock + ' in the shop now.</p>' +
+      '<div class="frow2"><label for="stk-qty">How many came in?</label>' +
+      '<input id="stk-qty" type="number" min="1" max="10000000" step="1" inputmode="numeric" value="' + escH(d.qty) + '" placeholder="e.g. 12"></div>' +
+      '<div class="stk-live" id="stk-live" aria-live="polite">' + escH(stockDlgLive(d)) + '</div>';
+  } else if (view === 'remove') {
+    content = '<p class="stk-dlg-line">You have ' + d.stock + ' in the shop now.</p>' +
+      '<div class="frow2"><label for="stk-qty">How many?</label>' +
+      '<input id="stk-qty" type="number" min="1" max="10000000" step="1" inputmode="numeric" value="' + escH(d.qty) + '" placeholder="e.g. 5"></div>' +
+      '<div class="stk-live" id="stk-live" aria-live="polite">' + escH(stockDlgLive(d)) + '</div>' +
+      '<div class="frow2"><div class="stk-glabel">Why?</div><div class="od-zone stk-reasons">' +
+      [['sold_elsewhere','Sold somewhere else'],['damaged','Damaged or lost']].map(function(r){
+        var on = d.reason === r[0];
+        return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-reason="' + r[0] + '" onclick="setStockDlgReason(\'' + r[0] + '\')">' + r[1] + '</button>';
+      }).join('') + '</div></div>';
+  } else if (view === 'count') {
+    content = '<div class="frow2"><label for="stk-qty">How many do you really have?</label>' +
+      '<input id="stk-qty" type="number" min="0" max="10000000" step="1" inputmode="numeric" value="' + escH(d.qty) + '">' +
+      (d.held > 0 ? '<span class="hint">Count everything, including the ' + d.held + ' kept for orders.</span>' : '') + '</div>';
+  } else if (view === 'limit') {
+    content = '<div class="frow2"><label for="stk-qty">Warn me when this many or fewer are left</label>' +
+      '<input id="stk-qty" type="number" min="0" max="100000" step="1" inputmode="numeric" value="' + escH(d.qty) + '"></div>';
+  } else if (view === 'more') {
+    content = '<div class="stk-morelist">' + [
+      ['remove','Take stock out','Sold somewhere else, damaged or lost'],
+      ['count','Fix a wrong count','Type how many you really have'],
+      ['limit','Warn me when low','Now: at ' + d.low + ' or less'],
+      ['history','See history','What changed and when']
+    ].map(function(o){
+      return '<button type="button" class="stk-morebtn" onclick="setStockDlgView(\'' + o[0] + '\')"><b>' + o[1] + '</b><span>' + o[2] + '</span></button>';
+    }).join('') + '</div>';
+  } else {
+    content = '<div id="stk-dlg-hist"><div class="stk-history-empty">Loading…</div></div>';
+  }
+  var foot = '<div class="stk-dlg-foot">' +
+    (back ? '<button type="button" class="stk-back" onclick="setStockDlgView(\'more\')">← Back</button>' : '') +
+    (hasSave
+      ? '<button type="submit" class="btn-primary stk-save" id="stk-save">Save</button><button type="button" class="stk-cancel" onclick="closeStockDlg()">Cancel</button>'
+      : '<button type="button" class="stk-cancel" onclick="closeStockDlg()">Close</button>') +
+    '</div>';
+  var err = '<div class="stk-err" id="stk-err" role="alert"></div>';
+  dlg.innerHTML = '<div class="stk-dlg-in">' +
+    '<h3 id="stk-dlg-t">' + titles[view] + '</h3>' +
+    (d.name ? '<div class="stk-dlg-name">' + escH(d.name) + '</div>' : '') +
+    (hasSave
+      ? '<form id="stk-dlg-form" onsubmit="saveStockDlg(); return false" novalidate>' + content + err + foot + '</form>'
+      : content + err + foot) +
+  '</div>';
+  var q = document.getElementById('stk-qty');
+  if (q) q.addEventListener('input', function(){
+    d.qty = this.value;
+    var live = document.getElementById('stk-live');
+    if (live) live.textContent = stockDlgLive(d);
+  });
+  if (view === 'history') loadStockDlgHist();
+}
+function saveStockDlg(){
+  var d = sState.dlg; if (!d || d.busy) return;
+  var view = d.view;
+  if (view !== 'add' && view !== 'remove' && view !== 'count' && view !== 'limit') return;
+  var raw = String(d.qty == null ? '' : d.qty).trim();
+  var n = Number(raw);
+  var fail = function(msg){
+    var box = document.getElementById('stk-err'); if (box) box.textContent = msg;
+    var q = document.getElementById('stk-qty'); if (q) q.focus();
+  };
+  if (raw === '' || !isFinite(n) || Math.floor(n) !== n) { fail('Type a number, like 12.'); return; }
+  if (view === 'add' || view === 'remove') {
+    if (n < 1) { fail('Type 1 or more.'); return; }
+  } else if (n < 0) { fail('Type 0 or more.'); return; }
+  if (n > (view === 'limit' ? 100000 : 10000000)) { fail('That number is too big.'); return; }
+  if (view === 'remove') {
+    if (n > d.stock) { fail('You only have ' + d.stock + ' in the shop.'); return; }
+    if (!d.reason) { fail('Choose why.'); return; }
+  }
+  var errBox = document.getElementById('stk-err'); if (errBox) errBox.textContent = '';
+  d.busy = true;
+  var save = document.getElementById('stk-save'); if (save) save.disabled = true;
+  var done = function(msg){
+    toast(msg);
+    if (sState.dlg === d) {
+      sState.dlg = null;
+      var dlg = document.getElementById('stk-dlg');
+      if (dlg && dlg.open) dlg.close();
+    }
+    if (onStockPage()) loadStockView();
+    refreshStockBadge();
+  };
+  var failed = function(err){
+    var msg = err.message || 'Couldn’t save this change.', open = document.getElementById('stk-dlg');
+    d.busy = false;
+    if (sState.dlg !== d || !open || !open.open) { // popup already gone: still tell the user
+      if (sState.dlg === d) sState.dlg = null;
+      toast('Not saved: ' + msg);
+      return;
+    }
+    var s = document.getElementById('stk-save'); if (s) s.disabled = false;
+    var box = document.getElementById('stk-err'); if (box) box.textContent = msg;
+    var q = document.getElementById('stk-qty'); if (q) q.focus();
+  };
+  if (view === 'limit') {
+    api('/api/stock/' + d.id + '/settings', { method: 'PATCH', body: { low_stock_at: n } }).then(function(){
+      done('Warning saved for ' + d.name + ' ✓');
+    }).catch(failed);
+    return;
+  }
+  var mode = view === 'add' ? 'add' : (view === 'remove' ? 'remove' : 'set');
+  var reason = view === 'add' ? 'restock' : (view === 'remove' ? d.reason : 'correction');
+  api('/api/stock/' + d.id + '/adjust', { method: 'POST', body: { mode: mode, qty: n, reason: reason, note: '' } }).then(function(){
+    var msg = view === 'add' ? (n + ' added to ' + d.name + ' ✓')
+      : view === 'remove' ? (n + ' taken out of ' + d.name + ' ✓')
+      : (d.name + ' now has ' + n + ' ✓');
+    done(msg);
+  }).catch(failed);
+}
+function stockMoveRow(m, showName){
+  var cls = m.delta > 0 ? 'plus' : 'minus';
+  var sign = m.delta > 0 ? '+' : '−';
+  var order = m.order_id ? ' · <a class="stk-olink" href="#/orders/' + Number(m.order_id) + '" onclick="closeStockDlg()">Order #' + escH(m.order_no != null ? m.order_no : m.order_id) + '</a>' : '';
+  return '<div class="sh-row">' +
+    '<span class="pthumb"><span>📦</span></span>' +
+    '<div class="sh-main">' +
+      (showName ? '<div class="sh-name">' + escH(m.product_name) + '</div>' : '') +
+      '<div class="sh-meta">' + escH(stockReasonLabel(m.reason)) + (m.note ? ' · ' + escH(m.note) : '') + order + '</div>' +
+      '<div class="sh-meta">' + escH(m.stock_before) + ' → ' + escH(m.stock_after) + '</div></div>' +
+    '<span class="sh-delta ' + cls + '">' + sign + Math.abs(m.delta) + '</span>' +
+    '<span class="sh-time">' + escH(fmtOrderShortDate(m.created_at)) + '</span>' +
+  '</div>';
+}
+function loadStockDlgHist(){
+  var d = sState.dlg; if (!d) return;
+  var req = ++_stockMovReq;
+  var params = new URLSearchParams();
+  if (d.id != null) params.set('product_id', String(d.id));
+  params.set('per', '10');
+  params.set('page', String(d.page || 1));
+  api('/api/stock/movements?' + params.toString()).then(function(res){
+    if (req !== _stockMovReq || sState.dlg !== d || d.view !== 'history') return;
+    var box = document.getElementById('stk-dlg-hist'); if (!box) return;
+    var items = res.items || [];
+    var total = typeof res.total === 'number' ? res.total : items.length;
+    var pages = Math.max(1, res.pages || Math.ceil(total / 10));
+    d.page = Math.min(Math.max(1, res.page || d.page || 1), pages);
+    var showName = d.id == null;
+    var rows = items.length ? items.map(function(m){ return stockMoveRow(m, showName); }).join('')
+      : '<div class="stk-history-empty">' + (showName ? 'No stock changes yet — movements from orders and adjustments will show up here.' : 'No changes recorded for this product yet.') + '</div>';
+    var pager = '';
+    if (pages > 1) {
+      pager = '<div class="pager stk-hist-pager">' +
+        '<button type="button" class="pgbtn" ' + (d.page <= 1 ? 'disabled ' : '') + 'onclick="goStockDlgHistPage(' + (d.page - 1) + ')">← Prev</button>' +
+        '<span>Page ' + d.page + ' of ' + pages + '</span>' +
+        '<button type="button" class="pgbtn" ' + (d.page >= pages ? 'disabled ' : '') + 'onclick="goStockDlgHistPage(' + (d.page + 1) + ')">Next →</button></div>';
+    }
+    box.innerHTML = rows + pager;
+  }).catch(function(err){
+    if (req !== _stockMovReq || sState.dlg !== d || d.view !== 'history') return;
+    var box = document.getElementById('stk-dlg-hist');
+    if (box) box.innerHTML = '<div class="stk-history-empty">Couldn’t load stock changes: ' + escH(err.message || '') + '</div>';
+  });
+}
+function goStockDlgHistPage(n){
+  var d = sState.dlg; if (!d || d.busy || d.view !== 'history') return;
+  d.page = Math.max(1, n);
+  loadStockDlgHist();
+}
+
+/* ===== Categories page ===== */
+var CATS = [];
+var cMeta = { uncategorized: 0 };
+var cState = { q: '', form: null, del: null, busy: false };   /* form: {id,name,bn,img,visible} while adding/editing; del: {id,to} */
+var _catReq = 0;
+var CAT_ICONS = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+function catById(id){ return CATS.filter(function(c){ return c.id === id; })[0]; }
+function onCatPage(){ return /^#\/categories(\/|$)/.test(location.hash); }
+function renderCategoriesPage(){
+  cState = { q: '', form: null, del: null, busy: false };
+  loadCategories();
+}
+function loadCategories(){
+  var req = ++_catReq;
+  return api('/api/categories').then(function(res){
+    if (req !== _catReq || !onCatPage()) return;
+    CATS = res.items; cMeta = { uncategorized: res.uncategorized };
+    renderCategoriesView();
+  }).catch(function(err){
+    if (req !== _catReq || !onCatPage()) return;
+    showPage('Shop Admin › Categories', 'Categories', 'Shop sections so customers find things in seconds.',
+      '<div class="emptybox"><b>Couldn’t load categories</b>' + escH(err.message || 'API unreachable') + '</div>', 'categories');
+  });
+}
+function catThumb(c){
+  return '<span class="pthumb cat-thumb"><span>' + escH(Array.from(c.name || '?')[0].toUpperCase()) + '</span>' +
+    (c.img ? '<img src="' + escH(imgVariant(c.img, 160)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+}
+function catRow(c){
+  var i = CATS.indexOf(c), nm = escH(c.name), locked = !!cState.q;
+  var arrow = function(dir, off){
+    return '<button type="button" class="iact" ' + (off || locked ? 'disabled ' : '') + 'onclick="moveCategory(' + c.id + ',' + dir + ')" title="' +
+      (locked ? 'Clear the search to reorder' : dir < 0 ? 'Move up' : 'Move down') + '" aria-label="Move ' + nm + (dir < 0 ? ' up' : ' down') + '">' + CAT_ICONS[dir < 0 ? 'up' : 'down'] + '</button>';
+  };
+  return '<tr>' +
+    '<td style="white-space:nowrap">' + arrow(-1, i === 0) + ' ' + arrow(1, i === CATS.length - 1) + '</td>' +
+    '<td><div style="display:flex;align-items:center;gap:10px">' + catThumb(c) +
+      '<div style="min-width:0"><button type="button" class="plink" onclick="openCategoryForm(' + c.id + ')" title="' + nm + '">' + nm + '</button>' +
+      (c.bn ? '<div class="psub">' + escH(c.bn) + '</div>' : '') + '</div></div></td>' +
+    '<td style="white-space:nowrap">' + (c.products
+      ? '<button type="button" class="plink" onclick="showCategoryProducts(' + c.id + ')" title="See these products">' + c.products + ' product' + (c.products === 1 ? '' : 's') + '</button>'
+      : '<span style="color:var(--faint)">Empty</span>') + '</td>' +
+    '<td><span class="chip2 ' + (c.visible ? 'pub' : 'draft') + '">' + (c.visible ? 'Shown' : 'Hidden') + '</span></td>' +
+    '<td style="white-space:nowrap"><button type="button" class="mini-act" onclick="toggleCategory(' + c.id + ')" aria-label="' + (c.visible ? 'Hide ' : 'Show ') + nm + '">' + (c.visible ? 'Hide' : 'Show') + '</button> ' +
+      '<button type="button" class="iact" onclick="openCategoryForm(' + c.id + ')" title="Edit" aria-label="Edit ' + nm + '">' + CAT_ICONS.edit + '</button> ' +
+      '<button type="button" class="iact danger" onclick="askDeleteCategory(' + c.id + ')" title="Delete" aria-label="Delete ' + nm + '">' + CAT_ICONS.trash + '</button></td></tr>';
+}
+function catFormHtml(){
+  var f = cState.form; if (!f) return '';
+  return '<form class="od-card" id="cat-form" onsubmit="saveCategory(); return false"><h3>' + (f.id ? 'Edit category' : 'Add category') + '</h3>' +
+    '<div class="cat-form">' +
+      '<label class="cat-photo" title="Category photo">' + (f.img ? '<img src="' + escH(imgVariant(f.img, 160)) + '" alt="">' : '<span>+ Photo</span>') +
+        '<input type="file" id="cf-file" accept="image/*" aria-label="Category photo"></label>' +
+      '<div class="frow2"><label for="cf-name">Name *</label><input id="cf-name" maxlength="80" value="' + escH(f.name) + '" placeholder="e.g. Hair Care"><span class="hint" id="cf-err" role="alert" style="color:#d92d20"></span></div>' +
+      '<div class="frow2"><label for="cf-bn">Bangla name</label><input id="cf-bn" maxlength="80" value="' + escH(f.bn) + '" placeholder="বাংলা নাম (optional)"></div>' +
+    '</div>' +
+    '<label class="cat-check"><input type="checkbox" id="cf-vis" ' + (f.visible ? 'checked' : '') + '> Show this category in my shop</label>' +
+    '<div class="cat-btns"><button type="submit" class="btn-primary" id="cf-save">' + (f.id ? 'Save changes' : 'Add category') + '</button>' +
+      '<button type="button" class="mini-act" onclick="closeCategoryPanel()">Cancel</button>' +
+      (f.img ? '<button type="button" class="mini-act" onclick="removeCategoryPhoto()">Remove photo</button>' : '') + '</div></form>';
+}
+function catDeleteHtml(){
+  var d = cState.del, c = d && catById(d.id); if (!c) return '';
+  var opts = [['', 'Leave without a category']].concat(CATS.filter(function(x){ return x.id !== c.id; }).map(function(x){ return [String(x.id), x.name]; }));
+  return '<div class="od-card" id="cat-del"><h3>Delete “' + escH(c.name) + '”?</h3>' +
+    '<p style="font-size:13px;color:#475467;line-height:1.55;margin-bottom:11px">Its <b>' + c.products + ' product' + (c.products === 1 ? '' : 's') + '</b> won’t be deleted. Where should ' + (c.products === 1 ? 'it' : 'they') + ' go?</p>' +
+    '<div class="cat-btns" style="margin-top:0">' + ddHtml('catmove', d.to, opts, '', function(v){ cState.del.to = v; }) +
+      '<button type="button" class="pbtn danger" style="flex:0 0 auto" onclick="deleteCategory()">Delete category</button>' +
+      '<button type="button" class="mini-act" onclick="closeCategoryPanel()">Cancel</button></div></div>';
+}
+function drawCategoryPanel(scroll){
+  var box = document.getElementById('cat-panel'); if (!box) return;
+  box.innerHTML = catFormHtml() || catDeleteHtml();
+  var f = cState.form;
+  if (f) {
+    document.getElementById('cf-name').addEventListener('input', function(){ f.name = this.value; document.getElementById('cf-err').textContent = ''; });
+    document.getElementById('cf-bn').addEventListener('input', function(){ f.bn = this.value; });
+    document.getElementById('cf-vis').addEventListener('change', function(){ f.visible = this.checked; });
+    document.getElementById('cf-file').addEventListener('change', function(){
+      var file = this.files[0]; if (!file) return;
+      toast('Uploading photo…');
+      uploadImage(file).then(function(url){
+        f.img = url; if (cState.form === f) drawCategoryPanel();
+        toast('Photo uploaded ✓ — save to keep it');
+      }).catch(function(err){ toast('Upload failed: ' + err.message); });
+    });
+  }
+  if (scroll) {
+    box.scrollIntoView({ block: 'center' });
+    var nm = document.getElementById('cf-name'); if (nm) nm.focus({ preventScroll: true });
+  }
+}
+function drawCategoryList(){
+  var box = document.getElementById('cat-list'); if (!box) return;
+  var q = cState.q.trim().toLowerCase();
+  var items = CATS.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q) > -1 || c.bn.toLowerCase().indexOf(q) > -1; });
+  box.innerHTML = items.length
+    ? '<div class="ptable-wrap"><table class="ptable"><thead><tr><th style="width:80px">Order</th><th>Category</th><th>Products</th><th>In shop</th><th>Actions</th></tr></thead><tbody>' + items.map(catRow).join('') + '</tbody></table></div>'
+    : '<div class="emptybox"><b>' + (q ? 'No matching categories' : 'No categories yet') + '</b>' + (q ? 'Try a different search.' : 'Add your first category to group your products.') + '</div>';
+}
+function renderCategoriesView(){
+  var hidden = CATS.filter(function(c){ return !c.visible; }).length;
+  var empty = CATS.filter(function(c){ return !c.products; }).length;
+  var stat = function(cls, label, n, sub){ return '<div class="ostat ' + cls + '"><div class="olbl">' + label + '</div><div class="oval">' + n + '</div><div class="osub">' + sub + '</div></div>'; };
+  showPage('Shop Admin › Categories', 'Categories', 'Group your products so customers find things in seconds. The order here is the order in your shop.',
+    '<div class="ostat-grid">' + stat('purple', 'Categories', CATS.length, (CATS.length - hidden) + ' shown in shop') +
+      stat('', 'Hidden', hidden, 'Not shown to customers') + stat('', 'Empty', empty, 'No products inside') +
+      stat(cMeta.uncategorized ? 'amber' : '', 'Uncategorised', cMeta.uncategorized, 'Products without a category') + '</div>' +
+    '<div class="p-tools"><div class="p-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      '<input id="cq" placeholder="Search categories…" aria-label="Search categories" value="' + escH(cState.q) + '"></div>' +
+      '<button type="button" class="btn-primary" onclick="openCategoryForm(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add category</button></div>' +
+    '<div id="cat-panel"></div><div id="cat-list"></div>', 'categories');
+  document.getElementById('cq').addEventListener('input', function(){ cState.q = this.value; drawCategoryList(); });
+  drawCategoryPanel(); drawCategoryList();
+}
+function openCategoryForm(id){
+  var c = id ? catById(id) : { id: 0, name: '', bn: '', img: '', visible: true }; if (!c) return;
+  cState.del = null;
+  cState.form = { id: c.id, name: c.name, bn: c.bn, img: c.img, visible: c.visible };
+  drawCategoryPanel(true);
+}
+function closeCategoryPanel(){ cState.form = null; cState.del = null; drawCategoryPanel(); }
+function removeCategoryPhoto(){ cState.form.img = ''; drawCategoryPanel(); }
+/* A filter still pointing at a renamed or deleted category would show an empty list */
+function forgetCategoryFilter(name){
+  if (pState.cat === name) pState.cat = 'All';
+  if (sState.cat === name) sState.cat = 'All';
+}
+function saveCategory(){
+  var f = cState.form; if (!f || cState.busy) return;
+  var err = document.getElementById('cf-err');
+  if (!f.name.trim()) { err.textContent = 'Category name is required'; document.getElementById('cf-name').focus(); return; }
+  var old = f.id ? catById(f.id) : null;
+  var body = { name: f.name, bn: f.bn, img: f.img, visible: f.visible };
+  cState.busy = true; document.getElementById('cf-save').disabled = true;
+  api('/api/categories' + (f.id ? '/' + f.id : ''), { method: f.id ? 'PATCH' : 'POST', body: body }).then(function(c){
+    cState.busy = false;
+    if (old && old.name !== c.name) forgetCategoryFilter(old.name);
+    if (cState.form === f) cState.form = null;
+    toast('“' + c.name + '” ' + (f.id ? 'updated ✓' : 'added ✓'));
+    if (onCatPage()) loadCategories();
+  }).catch(function(e){
+    cState.busy = false;
+    var box = document.getElementById('cf-err'), btn = document.getElementById('cf-save');
+    if (btn) btn.disabled = false;
+    if (box) box.textContent = e.message; else toast('Couldn’t save: ' + e.message);
+  });
+}
+function toggleCategory(id){
+  var c = catById(id); if (!c) return;
+  api('/api/categories/' + id, { method: 'PATCH', body: { visible: !c.visible } }).then(function(u){
+    toast('“' + u.name + '” is now ' + (u.visible ? 'shown in' : 'hidden from') + ' your shop');
+    if (onCatPage()) loadCategories();
+  }).catch(function(err){ toast('Couldn’t update: ' + err.message); });
+}
+function moveCategory(id, dir){
+  if (cState.busy) return;
+  var i = CATS.indexOf(catById(id)), j = i + dir;
+  if (i < 0 || j < 0 || j >= CATS.length) return;
+  var t = CATS[i]; CATS[i] = CATS[j]; CATS[j] = t;
+  cState.busy = true; drawCategoryList();
+  api('/api/categories/order', { method: 'PUT', body: { ids: CATS.map(function(c){ return c.id; }) } }).then(function(){
+    cState.busy = false;
+  }, function(err){
+    cState.busy = false; toast('Couldn’t reorder: ' + err.message);
+    if (onCatPage()) loadCategories();
+  });
+}
+function askDeleteCategory(id){
+  var c = catById(id); if (!c) return;
+  if (!c.products) {
+    if (window.confirm('Delete “' + c.name + '”? This cannot be undone.')) removeCategory(c, '');
+    return;
+  }
+  cState.form = null; cState.del = { id: id, to: '' };
+  drawCategoryPanel(true);
+}
+function deleteCategory(){
+  var d = cState.del, c = d && catById(d.id); if (!c) return;
+  removeCategory(c, d.to ? '?move_to=' + d.to : '?uncategorize=true');
+}
+function removeCategory(c, query){
+  if (cState.busy) return;
+  cState.busy = true;
+  api('/api/categories/' + c.id + query, { method: 'DELETE' }).then(function(){
+    cState.busy = false; cState.del = null; if (cState.form && cState.form.id === c.id) cState.form = null;
+    forgetCategoryFilter(c.name);
+    toast('“' + c.name + '” deleted');
+    if (onCatPage()) loadCategories();
+  }).catch(function(err){ cState.busy = false; toast('Couldn’t delete: ' + err.message); });
+}
+function showCategoryProducts(id){
+  var c = catById(id); if (!c) return;
+  pState.q = ''; pState.status = 'all'; pState.cat = c.name; pState.page = 1; pState.sel = {};
+  location.hash = '#/products';
 }
 
 /* ===== Mobile: drawer + bottom tab bar ===== */
@@ -1945,6 +2481,7 @@ window.addEventListener('hashchange', render);
 if (!location.hash) location.hash = '#/overview';
 render();
 refreshOrdersBadge();
+refreshStockBadge();
 
 /* ===== Quick feature search (Ctrl+K) ===== */
 var INDEX = [];

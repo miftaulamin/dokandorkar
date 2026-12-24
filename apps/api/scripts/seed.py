@@ -16,6 +16,7 @@ if str(API_DIR) not in sys.path:
 
 from sqlalchemy import delete, func, select  # noqa: E402
 
+from app.categories import resolve_category  # noqa: E402
 from app.db import SessionLocal  # noqa: E402
 from app.deps import DEFAULT_MERCHANT_ID  # noqa: E402
 from app.models import Merchant, Product  # noqa: E402
@@ -51,6 +52,7 @@ def main() -> None:
         # Insert in reverse so the default "newest first" listing shows the catalogue in its natural order.
         for row in reversed(rows):
             data = ProductCreate(**row).model_dump()
+            data["category"] = resolve_category(db, merchant.id, data["category"])
             db.add(Product(merchant_id=merchant.id, **data))
         db.commit()
 

@@ -20,7 +20,7 @@ def test_stock_list_counts_and_summary(client):
     assert summary["units"] == 32
     assert summary["low"] == 1 and summary["out"] == 1
     assert summary["value"] == 0 * 100 + 2 * 200 + 10 * 300 + 20 * 400
-    assert summary["low_threshold"] == 3
+    assert summary["held"] == 0
     # priority sort: out first, then low, then in stock (lowest stock first)
     assert [i["name"] for i in body["items"]] == ["Out Item", "Low Item", "In Item A", "In Item B"]
 
@@ -89,11 +89,12 @@ def test_stock_update_records_movement(client):
     assert mv2["delta"] == -25 and mv2["stock_before"] == 25 and mv2["stock_after"] == 0
 
     movements = client.get("/api/stock/movements").json()
-    assert movements["total"] == 2
-    assert [m["delta"] for m in movements["items"]] == [-25, 15]
+    assert movements["total"] == 3
+    assert [m["delta"] for m in movements["items"]] == [-25, 15, 10]
+    assert movements["items"][-1]["reason"] == "opening"
 
     filtered = client.get("/api/stock/movements", params={"product_id": pid, "per": 1}).json()
-    assert filtered["total"] == 2 and len(filtered["items"]) == 1
+    assert filtered["total"] == 3 and len(filtered["items"]) == 1
 
     assert client.patch(f"/api/stock/{pid}", json={"stock": -1}).status_code == 422
     assert client.patch("/api/stock/999999", json={"stock": 5}).status_code == 404

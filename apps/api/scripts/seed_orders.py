@@ -182,6 +182,7 @@ def main() -> None:
                         image=prod.img or (prod.photos[0] if prod.photos else ""),
                         price=prod.price,
                         qty=qty,
+                        deducted_qty=qty if status in ("shipped", "delivered") else 0,
                     )
                 )
 

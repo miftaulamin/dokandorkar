@@ -46,8 +46,8 @@ uv run python scripts/seed_stock.py   # 18 demo stock movements (--reset to re-s
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-- Dashboard: **http://localhost:8000/** (Products, Orders, Order detail and Stock pages are backed by Postgres)
-- APIs: `/api/products` (CRUD, bulk, status, uploads), `/api/orders` (list with tabs/counts/summary, detail, status, payment, delivery edit, internal note, line-item edit/add/remove, status event log) and `/api/stock` (stock list with restock tabs/counts/summary, adjust stock, movement history)
+- Dashboard: **http://localhost:8000/** (Products, Categories, Orders, Order detail and Stock pages are backed by Postgres)
+- APIs: `/api/products` (CRUD, bulk, status, uploads), `/api/categories` (list with product counts, add, rename, hide, reorder, delete with product move), `/api/orders` (list with tabs/counts/summary, detail, status, payment, delivery edit, internal note, line-item edit/add/remove, status event log) and `/api/stock` (stock list with available/hold tabs/counts/summary, add/remove/set adjust with reasons, per-product low-stock setting, movement history)
 - Order detail page: **http://localhost:8000/#/orders/&lt;id&gt;** (or click any row in Orders)
 - API docs (Swagger): **http://localhost:8000/docs**
 - Tests: `cd apps/api && uv run pytest` (uses the `dokandar_test` database)

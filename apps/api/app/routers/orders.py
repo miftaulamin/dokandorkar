@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from ..db import get_db
 from ..deps import get_merchant_id
+from ..inventory import apply_order_status, restock_order, sync_order_line
 from ..models import ORDER_STATUSES, Order, OrderItem, Product
 from ..schemas import (
     OrderCounts,
@@ -64,6 +65,19 @@ def _get_or_404(db: Session, order_id: int, merchant_id: int) -> Order:
         select(Order)
         .options(selectinload(Order.items))
         .where(Order.id == order_id, Order.merchant_id == merchant_id)
+    ).scalar_one_or_none()
+    if order is None:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return order
+
+
+def _lock_order(db: Session, order_id: int, merchant_id: int) -> Order:
+    order = db.execute(
+        select(Order)
+        .options(selectinload(Order.items))
+        .where(Order.id == order_id, Order.merchant_id == merchant_id)
+        .with_for_update(of=Order)
+        .execution_options(populate_existing=True)
     ).scalar_one_or_none()
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")
@@ -162,11 +176,23 @@ def update_order_status(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
+    order = _lock_order(db, order_id, merchant_id)
     if order.status != payload.status:
-        order.status = payload.status
+        apply_order_status(db, order, payload.status, payload.force)
         _add_event(order, STATUS_EVENT_LABELS[payload.status])
         db.commit()
+    return _get_or_404(db, order_id, merchant_id)
+
+
+@router.post("/{order_id}/restock", response_model=OrderOut)
+def restock_order_items(
+    order_id: int,
+    db: Session = Depends(get_db),
+    merchant_id: int = Depends(get_merchant_id),
+):
+    order = _lock_order(db, order_id, merchant_id)
+    restock_order(db, order)
+    db.commit()
     return _get_or_404(db, order_id, merchant_id)
 
 
@@ -224,8 +250,10 @@ def update_order_item(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
+    order = _lock_order(db, order_id, merchant_id)
     item = _get_item(order, item_id)
+    if payload.qty != item.qty:
+        sync_order_line(db, order, item, item.qty, payload.qty)
     item.price = payload.price
     item.qty = payload.qty
     _recalc(order)
@@ -240,8 +268,11 @@ def delete_order_item(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
+    order = _lock_order(db, order_id, merchant_id)
     item = _get_item(order, item_id)
+    if order.restockable and item.product_id is not None and item.deducted_qty:
+        raise HTTPException(status_code=409, detail="Return this item to stock first")
+    sync_order_line(db, order, item, item.qty, 0)
     order.items.remove(item)
     _recalc(order)
     db.commit()
@@ -255,19 +286,19 @@ def add_order_item(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
+    order = _lock_order(db, order_id, merchant_id)
     product = db.execute(
         select(Product).where(Product.id == payload.product_id, Product.merchant_id == merchant_id)
     ).scalar_one_or_none()
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
     image = product.img or (product.photos[0] if product.photos else "")
-    order.items.append(
-        OrderItem(
-            product_id=product.id, name=product.name, variant="", image=image,
-            price=product.price, qty=payload.qty,
-        )
+    item = OrderItem(
+        product_id=product.id, name=product.name, variant="", image=image,
+        price=product.price, qty=payload.qty,
     )
+    sync_order_line(db, order, item, 0, payload.qty)
+    order.items.append(item)
     _recalc(order)
     db.commit()
     return _get_or_404(db, order_id, merchant_id)

@@ -34,6 +34,7 @@ class Product(Base):
         CheckConstraint("status IN ('draft','published')", name="ck_products_status"),
         CheckConstraint("price > 0", name="ck_products_price_positive"),
         CheckConstraint("stock >= 0", name="ck_products_stock_nonnegative"),
+        CheckConstraint("low_stock_at >= 0", name="ck_products_low_stock_at_nonnegative"),
         Index("ix_products_merchant_status", "merchant_id", "status"),
         Index("ix_products_merchant_category", "merchant_id", "category"),
         Index(
@@ -56,6 +57,7 @@ class Product(Base):
     price: Mapped[int] = mapped_column(Integer)
     compare_price: Mapped[int] = mapped_column(Integer, server_default="0", default=0)
     stock: Mapped[int] = mapped_column(Integer, server_default="0", default=0)
+    low_stock_at: Mapped[int] = mapped_column(Integer, server_default="3", default=3)
     status: Mapped[str] = mapped_column(String(12), server_default="draft", default="draft")
     emoji: Mapped[str] = mapped_column(String(16), server_default="🛍️", default="🛍️")
     bg: Mapped[str] = mapped_column(String(16), server_default="#f0edff", default="#f0edff")
@@ -70,6 +72,27 @@ class Product(Base):
     seo_title: Mapped[str] = mapped_column(String(200), server_default=text("''"), default="")
     seo_desc: Mapped[str] = mapped_column(String(400), server_default=text("''"), default="")
     featured: Mapped[bool] = mapped_column(Boolean, server_default="false", default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class Category(Base):
+    __tablename__ = "categories"
+    __table_args__ = (
+        UniqueConstraint("merchant_id", "slug", name="uq_categories_merchant_slug"),
+        Index("uq_categories_merchant_name", "merchant_id", text("lower(name)"), unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    merchant_id: Mapped[int] = mapped_column(ForeignKey("merchants.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(80))
+    bn: Mapped[str] = mapped_column(String(80), server_default=text("''"), default="")
+    slug: Mapped[str] = mapped_column(String(100))
+    img: Mapped[str] = mapped_column(Text, server_default=text("''"), default="")
+    position: Mapped[int] = mapped_column(Integer, server_default="0", default=0)
+    visible: Mapped[bool] = mapped_column(Boolean, server_default="true", default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -126,25 +149,32 @@ class Order(Base):
         back_populates="order", cascade="all, delete-orphan", order_by="OrderItem.id", lazy="selectin"
     )
 
+    @property
+    def restockable(self) -> int:
+        if self.status not in ("returned", "cancelled"):
+            return 0
+        return sum(int(i.deducted_qty or 0) for i in self.items if i.product_id is not None)
+
 
 class OrderItem(Base):
     __tablename__ = "order_items"
+    __table_args__ = (
+        CheckConstraint("deducted_qty >= 0", name="ck_order_items_deducted_nonnegative"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), index=True)
     product_id: Mapped[int | None] = mapped_column(
-        ForeignKey("products.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("products.id", ondelete="SET NULL"), nullable=True, index=True
     )
     name: Mapped[str] = mapped_column(String(200))
     variant: Mapped[str] = mapped_column(String(120), server_default=text("''"), default="")
     image: Mapped[str] = mapped_column(Text, server_default=text("''"), default="")
     price: Mapped[int] = mapped_column(Integer)
     qty: Mapped[int] = mapped_column(Integer, server_default="1", default=1)
+    deducted_qty: Mapped[int] = mapped_column(Integer, server_default="0", default=0)
 
     order: Mapped["Order"] = relationship(back_populates="items")
-
-
-LOW_STOCK_THRESHOLD = 3
 
 
 class StockMovement(Base):
@@ -164,5 +194,9 @@ class StockMovement(Base):
     delta: Mapped[int] = mapped_column(Integer)
     stock_before: Mapped[int] = mapped_column(Integer)
     stock_after: Mapped[int] = mapped_column(Integer)
+    reason: Mapped[str] = mapped_column(String(20), server_default="correction", default="correction")
     note: Mapped[str] = mapped_column(String(240), server_default=text("''"), default="")
+    order_id: Mapped[int | None] = mapped_column(
+        ForeignKey("orders.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

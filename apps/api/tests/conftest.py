@@ -45,7 +45,7 @@ def _schema():
             db.commit()
     yield
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE order_items, orders, products RESTART IDENTITY CASCADE"))
+        conn.execute(text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE"))
         conn.execute(text("DELETE FROM merchants"))
     engine.dispose()
 
@@ -53,7 +53,7 @@ def _schema():
 @pytest.fixture(autouse=True)
 def _clean_products():
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE order_items, orders, products RESTART IDENTITY CASCADE"))
+        conn.execute(text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE"))
     yield
 
 

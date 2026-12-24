@@ -84,11 +84,13 @@ def main() -> None:
                 before = rng.randint(2, 8)
                 after = product.stock
                 note = "Sold out — reorder from supplier"
+                reason = "sold_elsewhere"
             elif product.stock <= 3:
                 cut = rng.choice([6, 8, 10, 12, 15])
                 before = product.stock + cut
                 after = product.stock
                 note = rng.choice(NEGATIVE_NOTES)
+                reason = "damaged" if "damaged" in note else "correction"
             else:
                 added = min(product.stock, rng.choice([10, 12, 15, 20, 24, 30, 40]))
                 if added == 0:
@@ -96,6 +98,7 @@ def main() -> None:
                 before = product.stock - added
                 after = product.stock
                 note = rng.choice(RESTOCK_NOTES)
+                reason = "restock"
 
             created = now - timedelta(minutes=rng.randint(5, 12 * 24 * 60))
             db.add(
@@ -106,6 +109,7 @@ def main() -> None:
                     delta=after - before,
                     stock_before=before,
                     stock_after=after,
+                    reason=reason,
                     note=note,
                     created_at=created,
                 )

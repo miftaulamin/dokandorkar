@@ -50,5 +50,5 @@ uv run uvicorn app.main:app --reload --port 8000
 - APIs: `/api/products` (CRUD, bulk, status, uploads), `/api/categories` (list with product counts, add, rename, hide, reorder, delete with product move), `/api/orders` (list with tabs/counts/summary, detail, status, payment, delivery edit, internal note, line-item edit/add/remove, status event log) and `/api/stock` (stock list with available/hold tabs/counts/summary, add/remove/set adjust with reasons, per-product low-stock setting, movement history)
 - Order detail page: **http://localhost:8000/#/orders/&lt;id&gt;** (or click any row in Orders)
 - API docs (Swagger): **http://localhost:8000/docs**
-- Tests: `cd apps/api && uv run pytest` (uses the `dokandar_test` database)
+- Tests: `cd apps/api && uv run pytest` (uses the `dokandar_test` database; the product form test also needs Node 22+ and Chrome, and is skipped without them)
 - Service: `uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`

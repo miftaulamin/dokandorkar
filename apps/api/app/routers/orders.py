@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from ..db import get_db
@@ -21,6 +21,7 @@ from ..schemas import (
     OrderPaymentIn,
     OrderStatusUpdate,
     OrderSummary,
+    OrderTodo,
 )
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
@@ -34,14 +35,42 @@ STATUS_EVENT_LABELS = {
     "returned": "Parcel returned",
 }
 
-SortKey = Literal["newest", "oldest", "total_desc", "total_asc"]
-StatusFilter = Literal["all", "pending", "confirmed", "shipped", "delivered", "cancelled", "returned"]
+SortKey = Literal[
+    "newest", "oldest", "total_desc", "total_asc", "name_asc", "name_desc", "status_asc", "status_desc"
+]
+StatusFilter = Literal[
+    "all", "pending", "confirmed", "shipped", "delivered", "cancelled", "returned", "money", "putback"
+]
+
+MONEY_CONDS = (Order.status == "delivered", Order.paid_amount != Order.total)
+PUTBACK_CONDS = (
+    Order.status.in_(("cancelled", "returned")),
+    select(OrderItem.id)
+    .where(
+        OrderItem.order_id == Order.id,
+        OrderItem.deducted_qty > 0,
+        OrderItem.product_id.is_not(None),
+    )
+    .exists(),
+)
+
+# Status sorts along the path of an order, not by the alphabet.
+STATUS_STEP = case(
+    {"pending": 0, "confirmed": 1, "shipped": 2, "delivered": 3, "returned": 4, "cancelled": 5},
+    value=Order.status,
+    else_=6,
+)
+NAME_KEY = func.lower(func.trim(Order.customer_name))
 
 SORT_MAP = {
     "newest": (Order.created_at.desc(), Order.id.desc()),
     "oldest": (Order.created_at.asc(), Order.id.asc()),
     "total_desc": (Order.total.desc(), Order.id.desc()),
     "total_asc": (Order.total.asc(), Order.id.desc()),
+    "name_asc": (NAME_KEY.asc(), Order.created_at.desc(), Order.id.desc()),
+    "name_desc": (NAME_KEY.desc(), Order.created_at.desc(), Order.id.desc()),
+    "status_asc": (STATUS_STEP.asc(), Order.created_at.desc(), Order.id.desc()),
+    "status_desc": (STATUS_STEP.desc(), Order.created_at.desc(), Order.id.desc()),
 }
 
 
@@ -114,7 +143,12 @@ def list_orders(
     merchant_id: int = Depends(get_merchant_id),
 ):
     q_conds = _search_conds(merchant_id, q)
-    conds = q_conds + ([Order.status == status] if status != "all" else [])
+    if status == "money":
+        conds = q_conds + list(MONEY_CONDS)
+    elif status == "putback":
+        conds = q_conds + list(PUTBACK_CONDS)
+    else:
+        conds = q_conds + ([Order.status == status] if status != "all" else [])
 
     total = db.scalar(select(func.count()).select_from(Order).where(*conds)) or 0
     pages = max(1, (total + per - 1) // per)
@@ -147,6 +181,28 @@ def list_orders(
         cancelled_returned=row[5] or 0,
     )
 
+    left = func.greatest(Order.total - Order.paid_amount, 0)
+    trow = db.execute(
+        select(
+            func.count().filter(Order.status == "pending"),
+            func.count().filter(Order.status == "confirmed"),
+            func.count().filter(Order.status == "shipped"),
+            func.count().filter(*MONEY_CONDS),
+            func.count().filter(*PUTBACK_CONDS),
+            func.coalesce(func.sum(left).filter(Order.status == "delivered"), 0),
+            func.coalesce(func.sum(left).filter(Order.status == "shipped"), 0),
+        ).where(Order.merchant_id == merchant_id)
+    ).one()
+    todo = OrderTodo(
+        call=trow[0] or 0,
+        pack=trow[1] or 0,
+        courier=trow[2] or 0,
+        money=trow[3] or 0,
+        putback=trow[4] or 0,
+        money_due=int(trow[5] or 0),
+        courier_due=int(trow[6] or 0),
+    )
+
     items = db.scalars(
         select(Order)
         .options(selectinload(Order.items))
@@ -157,7 +213,8 @@ def list_orders(
     ).all()
 
     return OrderList(
-        items=list(items), total=total, page=page, per=per, pages=pages, counts=counts, summary=summary
+        items=list(items), total=total, page=page, per=per, pages=pages,
+        counts=counts, summary=summary, todo=todo,
     )
 
 

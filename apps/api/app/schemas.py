@@ -237,6 +237,16 @@ class OrderSummary(BaseModel):
     cancelled_returned: int = 0
 
 
+class OrderTodo(BaseModel):
+    call: int = 0
+    pack: int = 0
+    courier: int = 0
+    money: int = 0
+    putback: int = 0
+    money_due: int = 0
+    courier_due: int = 0
+
+
 class OrderList(BaseModel):
     items: list[OrderOut]
     total: int
@@ -245,6 +255,7 @@ class OrderList(BaseModel):
     pages: int
     counts: OrderCounts
     summary: OrderSummary
+    todo: OrderTodo
 
 
 class OrderStatusUpdate(BaseModel):

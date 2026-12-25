@@ -206,24 +206,8 @@
   .ostat.amber { border-color:#fde3c3; background:#fffbf5; } .ostat.amber .oval { color:#b54708; }
   .ostat.purple { border-color: var(--brand-line); background:#faf9ff; } .ostat.purple .oval { color: var(--brand-dark); }
   .ostat.green .oval { color:#12805c; }
-  .otabs { display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px; margin-bottom:10px; scrollbar-width:thin; }
-  .otab { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font:inherit; font-size:12.5px; font-weight:700; color:#475467; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; }
-  .otab:hover { border-color: var(--brand); color: var(--brand-dark); }
-  .otab.on { background: var(--brand); border-color: var(--brand); color:#fff; }
-  .otab .cnt { background:#f2f4f7; color:#475467; border-radius:999px; padding:1px 7px; font-size:11px; font-weight:800; }
-  .otab.on .cnt { background:rgba(255,255,255,.24); color:#fff; }
   .ostatus { font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:9px; white-space:nowrap; display:inline-block; }
   .os-pending { background:#fef3e2; color:#b54708; } .os-confirmed { background:#eaf2ff; color:#1d4ed8; } .os-shipped { background:#f0edff; color:#3B1EFF; } .os-delivered { background:#e6f4ea; color:#137333; } .os-cancelled { background:#fee4e2; color:#b42318; } .os-returned { background:#f2f4f7; color:#475467; }
-  .ord-id { font-weight:800; font-size:13px; color:#101828; white-space:nowrap; }
-  .ord-date { font-size:11px; color:var(--faint); margin-top:1px; white-space:nowrap; }
-  .cust-name { font-weight:700; font-size:13px; color:#101828; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .cust-phone { font-size:11.5px; color:var(--muted); white-space:nowrap; }
-  .oitems { display:flex; align-items:center; gap:5px; }
-  .oitems .pthumb, .oitem-thumb { width:34px; height:34px; flex:0 0 34px; border-radius:7px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; font-size:16px; background:#f5f3ff; }
-  .oitems .pthumb img, .oitem-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .omore { font-size:11px; color:var(--muted); font-weight:700; white-space:nowrap; }
-  .ord-total { font-weight:800; font-size:13px; color:#101828; white-space:nowrap; }
-  .cod-chip { font-size:9.5px; font-weight:800; color:#475467; background:#f2f4f7; border-radius:6px; padding:1.5px 6px; margin-left:5px; vertical-align:1px; }
   /* Order detail page */
   .odp { max-width:1120px; }
   .odp-back { display:inline-flex; align-items:center; gap:6px; color:var(--brand-dark); font-size:13px; font-weight:700; text-decoration:none; padding:4px 0; margin-bottom:10px; }
@@ -298,6 +282,103 @@
     .odm-paper { padding:19px 16px 32px; } .odm-reach { flex:1 1 100%; } .odm-reach a, .odm-tools button { flex:1; justify-content:center; }
     .odm-sums { max-width:none; flex-basis:100%; } .odm-bottom { justify-content:center; }
   }
+  /* Orders list: one violet strip of steps, then one slim row per order, grouped by day */
+  .ol { max-width:1180px; padding-bottom:70px; }
+  .ol-piles { display:flex; background:var(--brand); border-radius:16px; padding:6px; margin:2px 0 16px; }
+  .ol-pile { position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:1px; padding:10px 12px 11px 16px; border:0; border-radius:11px; background:transparent; color:#fff; font:inherit; text-align:left; cursor:pointer; }
+  .ol-pile b { font-family:'Bricolage Grotesque',sans-serif; font-size:23px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .ol-pile strong { font-size:13px; font-weight:700; line-height:1.3; }
+  .ol-pile span { font-size:11.5px; line-height:1.35; color:#e0dbff; }
+  .ol-pile:hover { background:var(--brand-dark); }
+  .ol-pile.on, .ol-pile.on:hover { background:#fff; color:var(--brand-dark); }
+  .ol-pile.on span { color:#5b5480; }
+  .ol-pile:focus-visible { outline:3px solid #fff; outline-offset:-4px; }
+  .ol-pile.on:focus-visible { outline-color:var(--amber); }
+  .ol-bar { display:flex; align-items:center; gap:12px 16px; margin-bottom:6px; }
+  .ol-head { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:10px 14px; }
+  .ol-head h2 { min-width:0; font-size:18px; font-weight:800; line-height:1.3; color:var(--ink); }
+  .ol-sort .dd-btn { width:42px; min-height:42px; justify-content:center; padding:0; border-radius:10px; }
+  .ol-sort .dd-btn svg, .ol-sort.open .dd-btn svg { width:18px; height:18px; flex:0 0 18px; color:var(--ink); transform:none; }
+  .ol-sort .dd-btn:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  .ol-sort .dd-menu { min-width:210px; max-height:none; padding:6px; }
+  .ol-sort-t { padding:7px 10px 5px; font-size:12px; font-weight:600; color:var(--muted); }
+  .ol-sort-t + div + .ol-sort-t { margin-top:6px; padding-top:11px; border-top:1px solid var(--line); }
+  .ol-sort .dd-opt { min-height:36px; padding:0 10px; font-size:13.5px; }
+  .ol-sort .dd-opt span { display:inline-flex; align-items:center; gap:9px; }
+  .ol-sort .dd-opt span svg { width:15px; height:15px; flex:0 0 15px; color:inherit; }
+  .ol-tools { flex:0 1 330px; min-width:0; }
+  .ol-tools .p-search { min-height:42px; }
+  .ol-tools .p-search:focus-within { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+  .ol-day { margin:14px 0 7px 2px; font-family:inherit; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .ol-day b { color:var(--ink); font-weight:800; }
+  .ol-sheet { background:#fff; border:1.5px solid var(--line); border-radius:14px; }
+  .ol-sheet.flat { margin-top:14px; }
+  .ols { position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 108px 334px; align-items:center; gap:0 16px; padding:10px 14px 10px 16px; min-height:64px; }
+  .ols + .ols { border-top:1px solid var(--line); }
+  .ols:first-child { border-radius:13px 13px 0 0; } .ols:last-child { border-radius:0 0 13px 13px; } .ols:only-child { border-radius:13px; }
+  .ols:hover { background:#faf9ff; }
+  .ols-who { min-width:0; }
+  .ols-name { display:block; font-size:14.5px; font-weight:800; line-height:1.35; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
+  .ols-name::after { content:''; position:absolute; inset:0; border-radius:inherit; }
+  .ols:hover .ols-name { color:var(--brand-dark); }
+  .ols-name:focus-visible { outline:0; } .ols-name:focus-visible::after { outline:3px solid var(--brand); outline-offset:-3px; }
+  .ols-meta { display:flex; align-items:center; flex-wrap:wrap; gap:3px 8px; margin-top:2px; font-size:12px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+  .ols-items { display:flex; align-items:center; gap:9px; min-width:0; }
+  .ols-pics { display:flex; flex:0 0 auto; }
+  .ols-pic { position:relative; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9px; overflow:hidden; background:var(--brand-soft); border:1.5px solid #fff; font-size:15px; }
+  .ols-pic + .ols-pic { margin-left:-12px; }
+  .ols-pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ols-text { flex:1 1 0; min-width:0; font-size:12.5px; line-height:1.4; color:#475467; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  .ols-money { text-align:right; font-variant-numeric:tabular-nums; }
+  .ols-money b { display:block; font-size:15px; font-weight:800; line-height:1.3; color:var(--ink); }
+  .ols-money span { display:block; font-size:11.5px; color:var(--muted); }
+  .ols-money.paid b { color:#137333; } .ols-money.back b { color:#b42318; } .ols-money.off b { color:var(--muted); font-weight:700; }
+  .ols-acts { position:relative; z-index:1; display:flex; align-items:center; gap:6px; pointer-events:none; }
+  .ols-acts > :only-child { margin-left:auto; }
+  .ols-acts > * { pointer-events:auto; display:inline-flex; align-items:center; justify-content:center; min-height:40px; border-radius:10px; border:1.5px solid transparent; background:transparent; font:inherit; font-size:13px; font-weight:700; line-height:1.2; text-align:center; text-decoration:none; cursor:pointer; }
+  .ols-acts svg { width:18px; height:18px; flex:0 0 18px; }
+  .ols-go { order:-1; flex:0 0 138px; padding:0 6px; background:var(--brand); color:#fff; }
+  .ols-go:hover { background:var(--brand-dark); }
+  .ols-ico { flex:0 0 40px; border-color:var(--brand-line); background:#fff; color:var(--brand-dark); }
+  .ols-ico.wa { color:#157347; }
+  .ols-ico:hover { background:var(--brand-soft); }
+  .ols-alt { padding:0 10px; color:#475467; }
+  .ols-alt:hover { background:var(--brand-soft); color:var(--brand-dark); }
+  .ols-acts > :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  .ols-acts button:disabled { background:#e4e7ec; color:#475467; cursor:default; }
+  .ol .pager { justify-content:flex-end; margin-top:14px; }
+  .ol .pager .ol-shown { margin-right:auto; font-size:13px; }
+  .ol .pgbtn { min-height:40px; min-width:40px; }
+  .ol .pgbtn.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .ol-total { padding:14px 2px 0; font-size:12.5px; color:var(--muted); }
+  .ol-undo { position:fixed; right:28px; bottom:24px; z-index:90; display:flex; align-items:center; gap:14px; width:min(430px,calc(100vw - 28px)); padding:8px 8px 8px 18px; border-radius:14px; background:#1b1147; color:#fff; box-shadow:0 12px 32px rgba(27,17,71,.35); font-size:14px; font-weight:700; line-height:1.35; }
+  .ol-undo:empty { display:none; }
+  .ol-undo:focus { outline:0; } .ol-undo:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  .ol-undo-text { flex:1 1 auto; min-width:0; padding:10px 0; overflow-wrap:anywhere; }
+  .ol-undo-btn { flex:0 0 auto; min-height:44px; padding:0 20px; border:0; border-radius:10px; background:var(--amber); color:#2b1204; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+  .ol-undo-btn:hover { background:#ffab7d; }
+  .ol-undo-btn:focus-visible { outline:3px solid #fff; outline-offset:-5px; }
+  @media (max-width:1180px){
+    .ols { grid-template-columns:minmax(0,1fr) 96px 334px; gap:5px 12px; }
+    .ols-items { grid-row:2; grid-column:1 / 3; } .ols-money { grid-row:1; grid-column:2; } .ols-acts { grid-row:1 / 3; grid-column:3; }
+  }
+  @media (max-width:700px){
+    .ol-piles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; padding:5px; margin-bottom:14px; }
+    .ol-pile { padding:9px 8px 10px 11px; }
+    .ol-pile b { font-size:20px; } .ol-pile strong { font-size:12.5px; } .ol-pile span { font-size:11px; }
+    .ol-piles.five .ol-pile.all { grid-column:span 2; }
+    .ol-bar { flex-direction:column-reverse; align-items:stretch; gap:12px; }
+    .ol-tools { flex:0 0 auto; } .ol-tools .p-search { min-height:46px; } .ol-tools input { font-size:16px; }
+    .ol-head { justify-content:space-between; } .ol-head h2 { flex:1 1 auto; font-size:16.5px; } .ol-head .dd-btn, .ol-sort .dd-opt { min-height:44px; } .ol-sort .dd-btn { width:44px; }
+    .ols { grid-template-columns:minmax(0,1fr) auto; gap:7px 12px; padding:13px 13px 12px; }
+    .ols-name { font-size:15.5px; } .ols-money b { font-size:16px; }
+    .ols-items { grid-row:auto; grid-column:1 / -1; } .ols-acts { grid-row:auto; grid-column:1 / -1; justify-content:flex-start; margin-top:2px; }
+    .ols-pic { width:28px; height:28px; border-radius:7px; } .ols-text { -webkit-line-clamp:1; }
+    .ols-acts > * { min-height:44px; } .ols-go { flex:1 1 auto; font-size:14px; } .ols-ico { flex-basis:46px; }
+    .ols-acts > .ols-open:only-child { display:none; }
+    .ol .pgbtn { min-height:44px; min-width:44px; } .ol .pager .ol-shown { flex:1 1 100%; }
+    .ol-undo { right:14px; bottom:74px; }
+  }
   .od-card { background:#fff; border:1.5px solid var(--line); border-radius:13px; padding:15px 17px; margin-bottom:14px; }
   .od-card h3 { font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#344054; margin-bottom:11px; display:flex; align-items:center; gap:7px; }
   .iact.danger { color:#b42318; border-color:#f0c9c4; }
@@ -314,7 +395,6 @@
   .od-zone button { flex:1 1 90px; border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:8px 10px; font:inherit; font-size:12px; font-weight:700; color:#475467; cursor:pointer; }
   .od-zone button.on { border-color:var(--brand); background:var(--brand-soft); color:var(--brand-dark); }
   .od-empty { text-align:center; padding:30px 16px; color:var(--muted); font-size:13px; }
-  .otable tbody tr:hover td { background:#fafaff; }
 
   /* ===== Stock page ===== */
   #stk-tabs { display:flex; gap:8px; margin-bottom:12px; }
@@ -472,7 +552,6 @@
     .cat-form { grid-template-columns:78px 1fr; }
     .cat-form .frow2:last-child { grid-column:1 / -1; }
     .ostat .oval { font-size:19px; }
-    .cust-name { max-width: 150px; }
     .sh-time { display: none; }
     .dd-menu { max-width: 78vw; }
     .form-grid { grid-template-columns: 1fr; }
@@ -1297,15 +1376,6 @@ var ORDER_STATUS = {
   cancelled: { label:'Cancelled',   cls:'os-cancelled', next:[], danger:null },
   returned:  { label:'Returned',    cls:'os-returned',  next:[], danger:null }
 };
-var ORDER_TABS = [
-  { key:'all', label:'All' }, { key:'pending', label:'Pending' }, { key:'confirmed', label:'Confirmed' },
-  { key:'shipped', label:'In courier' }, { key:'delivered', label:'Delivered' }, { key:'cancelled', label:'Cancelled' }, { key:'returned', label:'Returned' }
-];
-var oState = { q:'', status:'all', sort:'newest', page:1, per:10, _focus:false, _caret:null };
-var ORDERS = [];
-var oMeta = { total:0, pages:1, counts:{}, summary:{} };
-var _ordReq = 0;
-
 function fmtOrderShortDate(iso){
   var d = new Date(iso); if (isNaN(d.getTime())) return '';
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1337,115 +1407,490 @@ function refreshOrdersBadge(){
     updateOrdersBadge(res.summary && res.summary.needs_action);
   }).catch(function(){});
 }
-function renderOrdersPage(orderIdParam){
+/* Orders list: steps, rows and search. */
+var oState = { pile: '', view: 'all', show: 'all', q: '', page: 1, per: 25,
+  // All orders (and search) start with the newest, a step starts with whoever has waited longest.
+  sortAll: { by: 'date', dir: 'desc' }, sortStep: { by: 'date', dir: 'asc' } };
+try { oState.per = { 50: 50, 100: 100 }[localStorage.getItem('dk-orders-per')] || 25; } catch (e) {}
+var ORDERS = [], oMeta = { total: 0, pages: 1, counts: {}, summary: {}, todo: {} }, _ordReq = 0, _olTimer = null;
+var OL_PILES = [
+  { key: 'call', status: 'pending', name: 'Call to confirm', line: 'New orders', empty: 'No one to call right now.' },
+  { key: 'pack', status: 'confirmed', name: 'Pack and send', line: 'Ready to go', empty: 'Nothing to pack.' },
+  { key: 'courier', status: 'shipped', name: 'With courier', line: '', empty: 'No parcels on the way.' },
+  { key: 'money', status: 'money', name: 'Get the money', line: '', empty: 'All money received.' },
+  { key: 'putback', status: 'putback', name: 'Put back', line: 'Came back', empty: 'Nothing to put back.' }
+];
+var OL_WORDS = { pending: 'New', confirmed: 'To pack', shipped: 'With courier', delivered: 'Delivered', returned: 'Came back', cancelled: 'Cancelled' };
+
+function onOrdersList() {
+  var h = location.hash;
+  return h === '#/orders' || h === '#/orders/';
+}
+function olSort() { return olSearching() || oState.view === 'all' ? oState.sortAll : oState.sortStep; }
+function olSortKey() {
+  var s = olSort();
+  return s.by === 'date' ? (s.dir === 'desc' ? 'newest' : 'oldest') : { name: 'name', amount: 'total', status: 'status' }[s.by] + '_' + s.dir;
+}
+function setOrderSort(part, value) {
+  closeAllDD();
+  var s = olSort();
+  if (s[part] !== value) {
+    s[part] = value;
+    clearOrderUndo();
+    oState.page = 1;
+    loadOrdersView().then(focusOrderSort);
+  } else focusOrderSort();
+}
+function focusOrderSort() {
+  var b = document.querySelector('#dd-olsort .dd-btn');
+  if (b) b.focus({ preventScroll: true });
+}
+function olSortHtml() {
+  var s = olSort(), by = [['date', 'Order date'], ['name', 'Customer name'], ['amount', 'Amount']];
+  // Inside a step every order has the same status, so sorting by it would do nothing.
+  if (s === oState.sortAll) by.push(['status', 'Status']);
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var opt = function (part, value, label) {
+    var on = s[part] === value;
+    return '<button type="button" class="dd-opt' + (on ? ' on' : '') + '" role="menuitemradio" aria-checked="' + on + '" onclick="setOrderSort(\'' + part + '\',\'' + value + '\')"><span>' + label + '</span>' + (on ? DD_CHECK : '') + '</button>';
+  };
+  return '<div class="dd ol-sort" id="dd-olsort"><button type="button" class="dd-btn" title="Sort" aria-label="Sort orders" aria-haspopup="menu" aria-expanded="false" onclick="toggleDD(\'olsort\')">' + svg('M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5') + '</button>' +
+    '<div class="dd-menu" role="menu" aria-label="Sort orders"><div class="ol-sort-t">Sort by</div><div role="group" aria-label="Sort by">' + by.map(function (b) { return opt('by', b[0], b[1]); }).join('') + '</div>' +
+    '<div class="ol-sort-t">Direction</div><div role="group" aria-label="Direction">' + opt('dir', 'asc', svg('M12 20V4M6 10l6-6 6 6') + 'Ascending') + opt('dir', 'desc', svg('M12 4v16M6 14l6 6 6-6') + 'Descending') + '</div></div></div>';
+}
+function olPile(key) {
+  for (var i = 0; i < OL_PILES.length; i++) if (OL_PILES[i].key === key) return OL_PILES[i];
+  return null;
+}
+function olSearching() { return String(oState.q || '').replace(/^\s+|\s+$/g, '') !== ''; }
+function olAllMode() { return !olSearching() && oState.view === 'all'; }
+function olCurrentPile() {
+  if (olSearching() || oState.view !== 'pile') return null;
+  return olPile(oState.pile);
+}
+
+function renderOrdersPage(orderIdParam) {
   if (orderIdParam) { renderOrderDetailPage(parseInt(orderIdParam, 10)); return; }
+  clearTimeout(_olTimer);
+  var html = '<div id="ol-page" class="ol"><div id="ol-piles" class="ol-piles"></div>' +
+    '<div class="ol-bar"><div id="ol-head" class="ol-head"></div><div class="ol-tools"><div class="p-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+    '<input id="oq" placeholder="Name, phone or order no." aria-label="Search orders" value="' + escH(oState.q || '') + '"></div></div></div>' +
+    '<div id="ol-undo" class="ol-undo" role="status" tabindex="-1"></div><div id="ol-list"></div><div id="ol-total" class="ol-total"></div>' +
+    '<dialog id="ol-dlg" class="stk-dlg" aria-labelledby="ol-dlg-t"></dialog></div>';
+  showPage('Shop Admin › Orders', 'Orders', 'Press a step to see only those orders.', html, 'orders');
+  var oq = document.getElementById('oq');
+  if (oq) oq.addEventListener('input', function () {
+    var v = this.value;
+    clearTimeout(_olTimer);
+    _olTimer = setTimeout(function () {
+      if (!onOrdersList()) return;
+      clearOrderUndo();
+      oState.q = v;
+      oState.page = 1;
+      loadOrdersView();
+    }, 200);
+  });
+  var dlg = document.getElementById('ol-dlg');
+  if (dlg) dlg.addEventListener('cancel', function (e) { if (_olBusy) e.preventDefault(); });
   loadOrdersView();
 }
-function loadOrdersView(){
+function loadOrdersView() {
   var req = ++_ordReq;
+  var q = String(oState.q || '').replace(/^\s+|\s+$/g, '');
+  var searching = q !== '';
+  var pile = olPile(oState.pile);
+  var status;
+  if (searching) status = 'all';
+  else if (oState.view === 'all') status = oState.show || 'all';
+  else status = pile ? pile.status : 'pending';
   var params = new URLSearchParams();
-  params.set('q', oState.q || '');
-  params.set('status', oState.status || 'all');
-  params.set('sort', oState.sort || 'newest');
+  params.set('q', q);
+  params.set('status', status);
+  params.set('sort', olSortKey());
   params.set('page', String(oState.page || 1));
-  params.set('per', String(oState.per || 10));
-  api('/api/orders?' + params.toString()).then(function(res){
-    if (req !== _ordReq) return;
+  params.set('per', String(oState.per || 25));
+  return api('/api/orders?' + params.toString()).then(function (res) {
+    if (req !== _ordReq || !onOrdersList()) return;
+    res = res || {};
     ORDERS = res.items || [];
-    oMeta = { total: res.total, pages: res.pages, counts: res.counts || {}, summary: res.summary || {} };
-    oState.page = res.page;
+    oMeta = { total: res.total || 0, pages: res.pages || 1, counts: res.counts || {}, summary: res.summary || {}, todo: res.todo || {} };
+    oState.page = res.page || 1;
     updateOrdersBadge(oMeta.summary.needs_action);
-    renderOrdersListView();
-  }).catch(function(err){
-    if (req !== _ordReq) return;
-    ORDERS = []; oMeta = { total: 0, pages: 1, counts: {}, summary: {} };
-    showPage('Shop Admin › Orders', 'Orders', 'Every order in one pipeline — confirm, ship and deliver COD parcels.',
-      '<div class="emptybox"><b>Couldn’t load orders</b>' + escH(err.message || 'API unreachable') + '</div>', 'orders');
+    drawOrderPiles(); drawOrderHead(); drawOrderList(); drawOrderTotal();
+  }).catch(function (err) {
+    if (req !== _ordReq || !onOrdersList()) return;
+    ORDERS = [];
+    var list = document.getElementById('ol-list');
+    if (list) list.innerHTML = '<div class="emptybox"><b>Couldn’t load orders</b>' + escH((err && err.message) || 'API unreachable') + '</div>';
   });
 }
-function orderRow(o){
-  var st = ORDER_STATUS[o.status] || { label:o.status, cls:'' };
-  var items = o.items || [];
-  var qty = items.reduce(function(s, it){ return s + (it.qty || 0); }, 0);
-  var thumbs = items.slice(0, 3).map(function(it){
-    return '<span class="pthumb"><span>🛍️</span>' + (it.image ? '<img src="' + imgVariant(it.image, 160) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
-  }).join('');
-  var more = items.length > 3 ? '<span class="omore">+' + (items.length - 3) + '</span>' : '';
-  var go = 'location.hash=\'#/orders/' + o.id + '\'';
-  return '<tr onclick="' + go + '" style="cursor:pointer">' +
-    '<td><div class="ord-id">#' + escH(o.order_no) + '</div><div class="ord-date">' + fmtOrderShortDate(o.created_at) + '</div></td>' +
-    '<td><div class="cust-name" title="' + escH(o.customer_name) + '">' + escH(o.customer_name) + '</div><div class="cust-phone">' + escH(o.customer_phone) + '</div></td>' +
-    '<td class="hide-sm"><div class="oitems">' + thumbs + more + '<span class="omore">· ' + qty + ' pc' + (qty === 1 ? '' : 's') + '</span></div></td>' +
-    '<td><span class="ord-total">' + fmtTk(o.total) + '</span><span class="cod-chip">COD</span></td>' +
-    '<td><span class="ostatus ' + st.cls + '">' + st.label + '</span></td>' +
-    '<td style="white-space:nowrap"><button type="button" class="mini-act" onclick="event.stopPropagation();' + go + '">View</button></td>' +
-  '</tr>';
+
+function pickOrderPile(key) {
+  if (!olPile(key)) return;
+  clearOrderUndo();
+  oState.pile = key;
+  oState.view = 'pile';
+  oState.q = '';
+  oState.page = 1;
+  var oq = document.getElementById('oq');
+  if (oq) oq.value = '';
+  loadOrdersView();
 }
-function renderOrdersListView(){
-  var counts = oMeta.counts || {};
-  var s = oMeta.summary || {};
-  var per = oState.per || 10;
-  var total = oMeta.total || 0;
-  var totalPages = Math.max(1, oMeta.pages || 1);
-  if (oState.page > totalPages) oState.page = totalPages;
-  if (oState.page < 1) oState.page = 1;
-  var start = (oState.page - 1) * per;
-  var filtered = !!(oState.q || oState.status !== 'all');
-  var body;
+function showAllOrders() {
+  clearOrderUndo();
+  oState.view = 'all';
+  oState.show = 'all';
+  oState.q = '';
+  oState.page = 1;
+  var oq = document.getElementById('oq');
+  if (oq) oq.value = '';
+  loadOrdersView();
+}
+function setOrderShow(v) {
+  clearOrderUndo();
+  oState.show = v || 'all';
+  oState.page = 1;
+  loadOrdersView();
+}
+function goOrderPage(n) {
+  n = parseInt(n, 10) || 1;
+  if (n < 1) n = 1;
+  clearOrderUndo();
+  oState.page = n;
+  loadOrdersView().then(function () {
+    var head = document.getElementById('ol-head');
+    if (head && head.scrollIntoView) head.scrollIntoView({ block: 'start' });
+  });
+}
+function setOrderPer(v) {
+  oState.per = Number(v) || 25;
+  try { localStorage.setItem('dk-orders-per', String(oState.per)); } catch (e) {}
+  goOrderPage(1);
+}
+function drawOrderPiles() {
+  var box = document.getElementById('ol-piles');
+  if (!box) return;
+  var todo = oMeta.todo || {};
+  var chosenKey = olCurrentPile() ? oState.pile : '';
+  var s = oMeta.summary || {}, allOn = olAllMode();
+  var all = ['needs_action', 'to_ship', 'in_courier', 'delivered', 'cancelled_returned'].reduce(function (n, k) { return n + (Number(s[k]) || 0); }, 0);
+  var html = '<button type="button" class="ol-pile all' + (allOn ? ' on' : '') + '" aria-pressed="' + (allOn ? 'true' : 'false') + '" onclick="showAllOrders()">' +
+    '<b>' + all + '</b><strong>All orders</strong><span>Every order</span></button>';
+  for (var i = 0; i < OL_PILES.length; i++) {
+    var p = OL_PILES[i];
+    var count = Number(todo[p.key]) || 0;
+    if (p.key === 'putback' && !(count > 0 || chosenKey === 'putback')) continue;
+    var on = chosenKey === p.key;
+    var line = p.line;
+    if (p.key === 'courier') line = fmtTk(Number(todo.courier_due) || 0) + ' to collect';
+    if (p.key === 'money') line = fmtTk(Number(todo.money_due) || 0) + ' to get';
+    html += '<button type="button" class="ol-pile' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="pickOrderPile(\'' + p.key + '\')">' +
+      '<b>' + count + '</b><strong>' + escH(p.name) + '</strong><span>' + escH(line) + '</span></button>';
+  }
+  var hadFocus = box.contains(document.activeElement);
+  box.innerHTML = html;
+  box.className = 'ol-piles' + (box.children.length === 5 ? ' five' : '');
+  // Redrawing removes the pressed button, so give keyboard users their place back.
+  var on2 = hadFocus && box.querySelector('.ol-pile.on');
+  if (on2) on2.focus();
+}
+
+function drawOrderHead() {
+  var box = document.getElementById('ol-head');
+  if (!box) return;
+  var total = Number(oMeta.total) || 0;
+  var many = total === 1 ? ' order' : ' orders';
+  var title;
+  if (olSearching()) title = 'Found ' + total + many;
+  else if (oState.view === 'all') title = 'All orders · ' + total + many;
+  else { var p = olPile(oState.pile); title = (p ? p.name : 'Orders') + ' · ' + total + many; }
+  var dd = '';
+  if (olAllMode()) dd = ddHtml('olshow', oState.show || 'all', [['all', 'Everything'], ['delivered', 'Delivered'], ['returned', 'Came back'], ['cancelled', 'Cancelled']], '', setOrderShow);
+  box.innerHTML = '<h2>' + escH(title) + '</h2>' + dd + olSortHtml();
+}
+
+function drawOrderList() {
+  var box = document.getElementById('ol-list');
+  if (!box) return;
+  var pile = olCurrentPile();
   if (!ORDERS.length) {
-    body = '<div class="emptybox"><b>No orders found</b>' + (filtered ? 'Try a different search or status tab.' : 'Orders placed on your storefront will appear here.') + '</div>';
-  } else {
-    body = '<div class="ptable-wrap"><table class="ptable otable"><thead><tr>' +
-      '<th>Order</th><th>Customer</th><th class="hide-sm">Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
-      ORDERS.map(orderRow).join('') + '</tbody></table></div>';
+    var msg = olSearching() ? 'No orders found. Try the phone number.'
+      : (oState.view === 'all' ? 'Orders from your shop will appear here.' : (pile ? pile.empty : 'Orders from your shop will appear here.'));
+    box.innerHTML = '<div class="emptybox">' + escH(msg) + '</div>';
+    return;
   }
-  var pager = '';
-  if (total) {
-    var from = start + 1, to = Math.min(start + per, total);
-    var nums = totalPages > 1 ? pageNums(oState.page, totalPages).map(function(n){
-      return n === '…' ? '<span style="padding:0 2px">…</span>'
-        : '<button type="button" class="pgbtn" style="' + (n === oState.page ? 'background:var(--brand);color:#fff;border-color:var(--brand)' : '') + '" onclick="goOrderPage(' + n + ')">' + n + '</button>';
-    }).join('') : '';
-    pager = '<div class="pager">' +
-      '<span style="margin-right:auto">Showing <b>' + from + '–' + to + '</b> of <b>' + total + '</b> order' + (total === 1 ? '' : 's') + '</span>' +
-      ddHtml('oper', String(per), [10, 25, 50].map(function(n){ return [String(n), n + ' / page']; }), 'dd-sm', function(v){ setOrdersPer(+v || 10); }) +
-      '<button type="button" class="pgbtn" ' + (oState.page <= 1 ? 'disabled ' : '') + 'onclick="goOrderPage(' + (oState.page - 1) + ')">← Prev</button>' + nums +
-      '<button type="button" class="pgbtn" ' + (oState.page >= totalPages ? 'disabled ' : '') + 'onclick="goOrderPage(' + (oState.page + 1) + ')">Next →</button></div>';
-  }
-  var tabs = '<div class="otabs">' + ORDER_TABS.map(function(t){
-    var c = t.key === 'all' ? (counts.all || 0) : (counts[t.key] || 0);
-    return '<button type="button" class="otab' + (oState.status === t.key ? ' on' : '') + '" onclick="setOrderStatusTab(\'' + t.key + '\')">' + t.label + ' <span class="cnt">' + c + '</span></button>';
-  }).join('') + '</div>';
-  var stats = '<div class="ostat-grid">' +
-    '<div class="ostat amber"><div class="olbl">Needs action</div><div class="oval">' + (s.needs_action || 0) + '</div><div class="osub">Pending confirmation</div></div>' +
-    '<div class="ostat"><div class="olbl">To ship</div><div class="oval">' + (s.to_ship || 0) + '</div><div class="osub">Confirmed, ready for courier</div></div>' +
-    '<div class="ostat purple"><div class="olbl">In courier</div><div class="oval">' + (s.in_courier || 0) + '</div><div class="osub">On the way to customer</div></div>' +
-    '<div class="ostat green"><div class="olbl">Delivered revenue</div><div class="oval">' + fmtTk(s.revenue || 0) + '</div><div class="osub">' + (s.delivered || 0) + ' delivered order' + ((s.delivered || 0) === 1 ? '' : 's') + '</div></div>' +
-  '</div>';
-  var toolbar = '<div class="p-tools">' +
-    '<div class="p-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-      '<input id="oq" placeholder="Search order #, customer name or phone…" value="' + escH(oState.q || '') + '"></div>' +
-    ddHtml('osort', oState.sort, [['newest','Newest first'],['oldest','Oldest first'],['total_desc','Total: high → low'],['total_asc','Total: low → high']], '', function(v){ oState.sort = v; oState.page = 1; loadOrdersView(); }) +
-    '</div>';
-  showPage('Shop Admin › Orders', 'Orders', 'Every order in one pipeline — confirm, pack, ship and deliver COD parcels.', stats + tabs + toolbar + body + pager, 'orders');
-  document.getElementById('oq').addEventListener('input', function(e){
-    oState.q = e.target.value; oState.page = 1; oState._focus = true; oState._caret = e.target.selectionStart;
-    loadOrdersView();
-  });
-  if (oState._focus) {
-    oState._focus = false;
-    var el = document.getElementById('oq');
-    if (el) {
-      el.focus();
-      var pos = oState._caret == null ? el.value.length : Math.min(oState._caret, el.value.length);
-      el.setSelectionRange(pos, pos);
+  // One white sheet per day; the day carries the age, so rows can stay short.
+  // Sorted another way the days would be mixed, so then it is one sheet and each row shows its date.
+  var html = '', day = null, byDay = olSort().by === 'date';
+  if (!byDay) html = '<div class="ol-sheet flat">';
+  ORDERS.forEach(function (o) {
+    var d = byDay ? olDay(o.created_at) : { key: null };
+    if (d.key !== day) {
+      html += (day === null ? '' : '</div>') + '<h3 class="ol-day"><b>' + escH(d.name) + '</b>' + (d.ago ? ' · ' + escH(d.ago) : '') + '</h3><div class="ol-sheet">';
+      day = d.key;
     }
-    oState._caret = null;
+    html += orderSlip(o);
+  });
+  html += '</div>';
+  var pages = Number(oMeta.pages) || 1, total = Number(oMeta.total) || 0, page = oState.page;
+  if (pages > 1 || total > 25) {
+    var from = (page - 1) * oState.per + 1;
+    var nums = pages < 2 ? '' : pageNums(page, pages).map(function (n) {
+      if (n === '…') return '<span style="padding:0 2px">…</span>';
+      return '<button type="button" class="pgbtn' + (n === page ? ' on" aria-current="page' : '') + '" onclick="goOrderPage(' + Number(n) + ')">' + Number(n) + '</button>';
+    }).join('');
+    html += '<div class="pager ol-pager"><span class="ol-shown">' + from + '–' + (from + ORDERS.length - 1) + ' of ' + total + ' orders</span>' +
+      ddHtml('olper', String(oState.per), [['25', '25 per page'], ['50', '50 per page'], ['100', '100 per page']], '', setOrderPer) +
+      (pages < 2 ? '' : '<button type="button" class="pgbtn" ' + (page <= 1 ? 'disabled ' : '') + 'onclick="goOrderPage(' + (page - 1) + ')">← Prev</button>' + nums +
+      '<button type="button" class="pgbtn" ' + (page >= pages ? 'disabled ' : '') + 'onclick="goOrderPage(' + (page + 1) + ')">Next →</button>') + '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function olDay(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return { key: '', name: 'No date', ago: '' };
+  var now = new Date(), a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var n = Math.round((b - a) / 86400000), name = fmtOrderShortDate(iso).replace(/, [^,]*$/, '');
+  return { key: a.getTime(), name: name, ago: n > 1 ? n + ' days ago' : '' };
+}
+function olTime(iso) {
+  var d = new Date(iso); if (isNaN(d.getTime())) return '';
+  var m = d.getMinutes();
+  return (d.getHours() % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (d.getHours() < 12 ? ' AM' : ' PM');
+}
+
+function drawOrderTotal() {
+  var box = document.getElementById('ol-total');
+  if (!box) return;
+  var s = oMeta.summary || {};
+  var delivered = Number(s.delivered) || 0;
+  var revenue = Number(s.revenue) || 0;
+  box.innerHTML = escH(delivered + (delivered === 1 ? ' order delivered' : ' orders delivered') + ' · ' + fmtTk(revenue) + ' sold');
+}
+
+function olMoney(o) {
+  var st = o.status, total = Number(o.total) || 0, due = total - (Number(o.paid_amount) || 0);
+  var cls = '', big = fmtTk(due), small = st === 'delivered' ? 'to get' : 'to collect';
+  if (st === 'returned' || st === 'cancelled') { cls = ' off'; big = fmtTk(total); small = ''; }
+  else if (due < 0) { cls = ' back'; big = fmtTk(-due); small = 'give back'; }
+  else if (due === 0) { cls = ' paid'; big = fmtTk(total); small = 'Paid'; }
+  return '<div class="ols-money' + cls + '"><b>' + escH(big) + '</b>' + (small ? '<span>' + small + '</span>' : '') + '</div>';
+}
+
+function orderSlip(o) {
+  o = o || {};
+  var id = parseInt(o.id, 10) || 0;
+  var st = o.status || '';
+  var info = (typeof ORDER_STATUS !== 'undefined' && ORDER_STATUS[st]) || {};
+  var items = o.items || [];
+  var chip = '';
+  if (olSearching() || oState.view === 'all') {
+    chip = '<span class="ostatus ' + escH(info.cls || '') + '">' + escH(OL_WORDS[st] || st) + '</span>';
+  }
+  var meta = '#' + escH(o.order_no) + ' · ' + escH(olSort().by === 'date' ? olTime(o.created_at) : olDay(o.created_at).name) + (o.city ? ' · ' + escH(o.city) : '');
+  var pics = '';
+  for (var i = 0; i < items.length && i < 3; i++) {
+    var it = items[i] || {};
+    pics += '<span class="ols-pic"><span>🛍️</span>' +
+      (it.image ? '<img src="' + escH(String(imgVariant(it.image, 160))) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+  }
+  var names = [];
+  for (var j = 0; j < items.length && j < 2; j++) {
+    var it2 = items[j] || {};
+    names.push((Number(it2.qty) || 0) + '× ' + String(it2.name == null ? '' : it2.name));
+  }
+  var text = names.join(', ');
+  if (items.length > 2) text += (text ? ' ' : '') + '+' + (items.length - 2) + ' more';
+  return '<article class="ols">' +
+    '<div class="ols-who"><a class="ols-name" href="#/orders/' + id + '">' + escH(o.customer_name || 'No name') + '</a>' +
+      '<div class="ols-meta">' + chip + '<span>' + meta + '</span></div></div>' +
+    '<div class="ols-items"><div class="ols-pics">' + pics + '</div><div class="ols-text">' + escH(text) + '</div></div>' +
+    olMoney(o) +
+    '<div class="ols-acts">' + orderSlipButtons(o) + '</div></article>';
+}
+
+/* Orders list: slip buttons, saving a change, undo bar (ES5, global) */
+var _olBusy = false, _olUndo = null;
+
+function orderSlipButtons(o){
+  var id = Number(o.id), main = '', alt = [];
+  var who = escH(o.customer_name || 'customer');
+  var tel = '<a class="ols-ico" title="Call" aria-label="Call ' + who + '" href="tel:' + escH(odPhone(o)) + '">' + OD_ICONS.phone + '</a>';
+  var wa = '<a class="ols-ico wa" title="WhatsApp" aria-label="WhatsApp ' + who + '" target="_blank" rel="noopener" href="https://wa.me/' + escH(odWa(o)) + '">' + OD_ICONS.wa + '</a>';
+  var open = '<a class="ols-alt ols-open" href="#/orders/' + id + '">Open order</a>';
+  if (o.status === 'pending') {
+    main = '<button type="button" class="ols-go" onclick="setOrderFromList(' + id + ',\'confirmed\')">Confirm</button>';
+    alt = [tel, wa, '<button type="button" class="ols-alt" onclick="setOrderFromList(' + id + ',\'cancelled\')">Cancel</button>'];
+  } else if (o.status === 'confirmed') {
+    main = '<button type="button" class="ols-go" onclick="setOrderFromList(' + id + ',\'shipped\')">Given to courier</button>';
+    alt = [tel, wa, '<button type="button" class="ols-alt" onclick="setOrderFromList(' + id + ',\'cancelled\')">Cancel</button>'];
+  } else if (o.status === 'shipped') {
+    main = '<button type="button" class="ols-go" onclick="setOrderFromList(' + id + ',\'delivered\')">Delivered</button>';
+    alt = [tel, wa, '<button type="button" class="ols-alt" onclick="setOrderFromList(' + id + ',\'returned\')">Came back</button>'];
+  } else if (o.status === 'delivered') {
+    var due = odDue(o);
+    if (Number(o.paid_amount) > Number(o.total)) {
+      alt = [open];
+    } else if (due > 0) {
+      main = '<button type="button" class="ols-go" onclick="payFromList(' + id + ')">Got ' + escH(fmtTk(due)) + '</button>';
+      alt = ['<a class="ols-alt" href="#/orders/' + id + '">Other amount</a>'];
+    } else {
+      alt = [open];
+    }
+  } else if (o.status === 'returned' || o.status === 'cancelled') {
+    if (Number(o.restockable) > 0) {
+      main = '<button type="button" class="ols-go" onclick="restockFromList(' + id + ')">Put back in stock</button>';
+    }
+    alt = [open];
+  } else {
+    alt = [open];
+  }
+  return main + alt.join('');
+}
+
+function olFind(id){
+  for (var i = 0; i < ORDERS.length; i++) if (String(ORDERS[i].id) === String(id)) return ORDERS[i];
+  return null;
+}
+
+function olSetButtons(on){
+  var page = document.getElementById('ol-page');
+  if (!page) return;
+  var list = page.querySelectorAll('button');
+  // Only switch back on what we switched off, so "Prev" on page 1 stays off.
+  for (var i = 0; i < list.length; i++) {
+    if (!on && !list[i].disabled) { list[i].disabled = true; list[i].setAttribute('data-ol-off', '1'); }
+    else if (on && list[i].getAttribute('data-ol-off')) { list[i].disabled = false; list[i].removeAttribute('data-ol-off'); }
   }
 }
-function setOrderStatusTab(key){ oState.status = key; oState.page = 1; loadOrdersView(); }
-function goOrderPage(n){ oState.page = n; loadOrdersView(); }
-function setOrdersPer(n){ oState.per = n; oState.page = 1; loadOrdersView(); }
+
+function olUndoHtml(text, showBtn){
+  return '<span class="ol-undo-text">' + escH(text) + '</span>' +
+    (showBtn ? '<button type="button" class="ol-undo-btn" onclick="undoOrderChange()">Undo</button>' : '');
+}
+
+function olSend(o, path, method, body, undo, onErr){
+  _olBusy = true;
+  olSetButtons(false);
+  var orderNo = o.order_no;
+  var opts = { method: method };
+  if (body) opts.body = body;
+  api('/api/orders/' + o.id + path, opts).then(function(){
+    _olBusy = false;
+    if (!onOrdersList()) {
+      toast('Order #' + orderNo + ': ' + undo.words);
+      refreshOrdersBadge(); refreshStockBadge();
+      return;
+    }
+    closeOrderShort();
+    var bar = document.getElementById('ol-undo');
+    if (undo.restored) {
+      _olUndo = null;
+      if (bar) bar.innerHTML = olUndoHtml('Put back as it was', false);
+    } else {
+      _olUndo = undo.kind ? { id: o.id, order_no: o.order_no, kind: undo.kind, old: undo.old } : null;
+      if (bar) bar.innerHTML = olUndoHtml(undo.text, !!_olUndo);
+    }
+    refreshOrdersBadge(); refreshStockBadge();
+    var done = function(){
+      olSetButtons(true);
+      var b = document.getElementById('ol-undo');
+      if (b) b.focus({ preventScroll: true });
+    };
+    Promise.resolve(loadOrdersView()).then(done, done);
+  }, function(err){
+    _olBusy = false;
+    if (!onOrdersList()) {
+      toast('Order #' + orderNo + ': ' + (err.message || 'not saved'));
+      refreshOrdersBadge(); refreshStockBadge();
+      return;
+    }
+    olSetButtons(true);
+    if (onErr && onErr(err)) return;
+    closeOrderShort();
+    toast('Not saved: ' + (err.message || 'Unknown error'));
+  });
+}
+
+function setOrderFromList(id, status, force){
+  var o = olFind(id);
+  if (!o || _olBusy) return;
+  if (o.status === status && !force) return;
+  var idn = Number(o.id);
+  var map = { confirmed: 'Pack and send', shipped: 'With the courier', delivered: 'Delivered', returned: 'Came back', cancelled: 'Cancelled' };
+  var word = map[status] || status;
+  var info = { kind: 'status', id: idn, old: o.status, text: o.customer_name + ' → ' + word, words: word };
+  var body = { status: status };
+  if (force) body.force = true;
+  olSend(o, '/status', 'PATCH', body, info, function(err){
+    if (err.status === 409 && !force) {
+      openOrderShort(idn, status, err.message || '');
+      return true;
+    }
+    return false;
+  });
+}
+
+function payFromList(id){
+  var o = olFind(id);
+  if (!o || _olBusy) return;
+  var due = odDue(o);
+  if (due <= 0) return;
+  var oldPaid = Number(o.paid_amount) || 0;
+  var idn = Number(o.id);
+  var got = fmtTk(due) + ' received';
+  var info = { kind: 'payment', id: idn, old: oldPaid, text: o.customer_name + ': ' + got, words: got };
+  olSend(o, '/payment', 'POST', { amount: due, note: '' }, info, null);
+}
+
+function restockFromList(id){
+  var o = olFind(id);
+  if (!o || _olBusy) return;
+  var info = { kind: '', text: o.customer_name + ': items are back in stock', words: 'items are back in stock' };
+  olSend(o, '/restock', 'POST', null, info, null);
+}
+
+function undoOrderChange(){
+  if (_olBusy || !_olUndo) return;
+  // The order has usually left the pile by now, so use what was remembered, not ORDERS.
+  var u = _olUndo;
+  var o = { id: u.id, order_no: u.order_no };
+  var info = { restored: true, kind: '', words: 'put back as it was' };
+  if (u.kind === 'payment') {
+    olSend(o, '/payment', 'PUT', { paid_amount: u.old }, info, null);
+  } else {
+    olSend(o, '/status', 'PATCH', { status: u.old, force: true }, info, null);
+  }
+}
+
+function clearOrderUndo(){
+  _olUndo = null;
+  var bar = document.getElementById('ol-undo');
+  if (bar) bar.innerHTML = '';
+}
+
+function openOrderShort(id, status, message){
+  var dlg = document.getElementById('ol-dlg');
+  if (!dlg) return;
+  var msg = String(message || '').replace(/^Not enough stock:\s*/i, '');
+  dlg.innerHTML = '<form class="stk-dlg-in" novalidate onsubmit="return false">' +
+    '<h3 id="ol-dlg-t" tabindex="-1" style="outline:0">Not enough stock</h3>' +
+    '<p>' + escH(msg) + '</p>' +
+    '<div class="stk-dlg-foot">' +
+      '<button type="button" class="btn-primary stk-save" onclick="setOrderFromList(' + Number(id) + ',\'' + status + '\',true)">Continue anyway</button>' +
+      '<button type="button" class="stk-cancel" onclick="closeOrderShort()">Go back</button>' +
+    '</div></form>';
+  dlg.oncancel = function(e){ if (_olBusy) e.preventDefault(); };
+  if (!dlg.open) dlg.showModal();
+  var t = document.getElementById('ol-dlg-t');
+  if (t) t.focus();
+}
+
+function closeOrderShort(){
+  var dlg = document.getElementById('ol-dlg');
+  if (dlg && dlg.open) dlg.close();
+}
 
 /* ===== Order detail page (#/orders/:id) ===== */
 var _od = null;

@@ -13,6 +13,7 @@ def make_order(
     city="Dhaka",
     minutes_ago=0,
     items=None,
+    paid_amount=0,
 ):
     placed = datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
     with SessionLocal() as db:
@@ -30,6 +31,7 @@ def make_order(
             delivery_fee=0,
             discount=0,
             total=total,
+            paid_amount=paid_amount,
             created_at=placed,
             updated_at=placed,
             items=items
@@ -232,3 +234,77 @@ def test_paying_twice_from_two_tabs_counts_once(client):
     assert r.status_code == 409 and r.json()["detail"] == "Only Tk 600 is still to get"
     assert client.post(url, json={"amount": 600}).json()["paid_amount"] == 1000
     assert client.post(url, json={"amount": 1}).status_code == 409
+
+
+def test_orders_money_filter(client):
+    make_order("5001", status="delivered", total=1000, paid_amount=0, minutes_ago=50)
+    make_order("5002", status="delivered", total=1000, paid_amount=400, minutes_ago=40)
+    make_order("5003", status="delivered", total=1000, paid_amount=1200, minutes_ago=30)
+    make_order("5004", status="delivered", total=1000, paid_amount=1000, minutes_ago=20)
+    make_order("5005", status="shipped", total=1000, paid_amount=0, minutes_ago=10)
+
+    body = client.get("/api/orders", params={"status": "money"}).json()
+    assert body["total"] == 3
+    assert {i["order_no"] for i in body["items"]} == {"5001", "5002", "5003"}
+
+
+def test_orders_putback_filter(client):
+    pid = client.post(
+        "/api/products", json={"name": "Sandalwood Brush", "price": 250, "category": "Combs"}
+    ).json()["id"]
+    def item(deducted_qty=1, product_id=pid):
+        return OrderItem(
+            product_id=product_id, name="Sandalwood Brush", variant="", image="",
+            price=250, qty=1, deducted_qty=deducted_qty,
+        )
+
+    make_order("5101", status="returned", items=[item()], minutes_ago=50)
+    make_order("5102", status="cancelled", items=[item()], minutes_ago=40)
+    make_order("5103", status="returned", items=[item(deducted_qty=0)], minutes_ago=30)
+    make_order("5104", status="cancelled", items=[item(product_id=None)], minutes_ago=20)
+    make_order("5105", status="delivered", items=[item()], minutes_ago=10)
+
+    body = client.get("/api/orders", params={"status": "putback"}).json()
+    assert body["total"] == 2
+    assert {i["order_no"] for i in body["items"]} == {"5101", "5102"}
+
+
+def test_orders_todo(client):
+    make_order("6001", status="pending", total=500, minutes_ago=110)
+    make_order("6002", status="pending", total=500, minutes_ago=100)
+    make_order("6003", status="confirmed", total=300, minutes_ago=90)
+    make_order("6004", status="shipped", total=1000, paid_amount=300, minutes_ago=80)
+    make_order("6005", status="shipped", total=500, paid_amount=0, minutes_ago=70)
+    make_order("6006", status="delivered", total=1000, paid_amount=0, minutes_ago=60)
+    make_order("6007", status="delivered", total=800, paid_amount=800, minutes_ago=50)
+    make_order("6008", status="delivered", total=500, paid_amount=560, minutes_ago=40)
+    make_order("6009", status="cancelled", total=400, paid_amount=0, minutes_ago=30)
+
+    body = client.get("/api/orders").json()
+    assert body["todo"] == {
+        "call": 2, "pack": 1, "courier": 2, "money": 2, "putback": 0,
+        "money_due": 1000, "courier_due": 1200,
+    }
+
+    filtered = client.get("/api/orders", params={"q": "zzzzz", "status": "delivered"}).json()
+    assert filtered["total"] == 0
+    assert filtered["todo"] == body["todo"]
+
+
+def test_orders_sort_by_name_and_status(client):
+    make_order("7001", status="delivered", name="karim", minutes_ago=50)
+    make_order("7002", status="pending", name="Zara", minutes_ago=40)
+    make_order("7003", status="shipped", name="Anika", minutes_ago=30)
+    make_order("7004", status="cancelled", name="Karim", minutes_ago=20)
+    make_order("7005", status="confirmed", name="Babul", minutes_ago=10)
+
+    def numbers(sort):
+        res = client.get("/api/orders", params={"sort": sort})
+        assert res.status_code == 200, res.text
+        return [i["order_no"] for i in res.json()["items"]]
+
+    assert numbers("name_asc") == ["7003", "7005", "7004", "7001", "7002"]
+    assert numbers("name_desc") == ["7002", "7004", "7001", "7005", "7003"]
+    assert numbers("status_asc") == ["7002", "7005", "7003", "7001", "7004"]
+    assert numbers("status_desc") == ["7004", "7001", "7003", "7005", "7002"]
+    assert client.get("/api/orders", params={"sort": "nope"}).status_code == 422

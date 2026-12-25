@@ -1,31 +1,39 @@
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from sqlalchemy import delete, func, or_, select, update
+from sqlalchemy import Date, cast, delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from ..categories import category_names, resolve_category
 from ..db import get_db
 from ..deps import get_merchant_id
-from ..inventory import change_stock, lock_products
-from ..models import Product, StockMovement
+from ..inventory import change_stock, held_subquery, lock_products
+from ..models import Order, OrderItem, Product, StockMovement
 from ..schemas import (
     BulkAction,
     BulkResult,
+    ProductCounts,
     ProductCreate,
+    ProductDay,
     ProductList,
+    ProductOrderRow,
     ProductOut,
+    ProductOverview,
+    ProductPieces,
+    ProductRow,
     ProductUpdate,
     StatusUpdate,
     slugify,
 )
+from .stock import _one_item, _status_cond
 
 router = APIRouter(prefix="/api/products", tags=["products"])
 
 SORT_COLUMNS = {
-    "name": Product.name,
+    "date": Product.created_at,
+    "name": func.lower(Product.name),
     "price": Product.price,
-    "stock": Product.stock,
     "status": Product.status,
     "category": Product.category,
 }
@@ -57,15 +65,23 @@ def _unique_slug(db: Session, merchant_id: int, base: str, exclude_id: int | Non
 def list_products(
     q: str = "",
     category: str = "All",
-    status: Literal["all", "published", "draft"] = "all",
-    sort: Literal["default", "name", "price", "stock", "status", "category"] = "default",
+    status: Literal["all", "published", "draft", "low", "out"] = "all",
+    sort: Literal["default", "date", "name", "price", "stock", "status", "category"] = "default",
     direction: Literal["asc", "desc"] = Query("asc", alias="dir"),
     page: int = Query(1, ge=1),
     per: int = Query(10, ge=1, le=100),
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    query = select(Product).where(Product.merchant_id == merchant_id)
+    held = held_subquery(merchant_id)
+    held_qty = func.coalesce(held.c.qty, 0)
+    available = Product.stock - held_qty
+    query = (
+        select(Product, held_qty)
+        .select_from(Product)
+        .outerjoin(held, held.c.product_id == Product.id)
+        .where(Product.merchant_id == merchant_id)
+    )
 
     term = q.strip()
     if term:
@@ -80,21 +96,51 @@ def list_products(
         )
     if category and category != "All":
         query = query.where(Product.category == category)
-    if status != "all":
+
+    # Counted before the status filter, so each number is what that filter would show.
+    crow = db.execute(
+        query.with_only_columns(
+            func.count(),
+            func.count().filter(Product.status == "published"),
+            func.count().filter(_status_cond("low", available)),
+            func.count().filter(_status_cond("out", available)),
+        )
+    ).one()
+    counts = ProductCounts(
+        all=crow[0], shown=crow[1], hidden=crow[0] - crow[1], low=crow[2], out=crow[3]
+    )
+    total = {
+        "all": counts.all,
+        "published": counts.shown,
+        "draft": counts.hidden,
+        "low": counts.low,
+        "out": counts.out,
+    }[status]
+    if status in ("low", "out"):
+        query = query.where(_status_cond(status, available))
+    elif status != "all":
         query = query.where(Product.status == status)
 
-    total = db.scalar(select(func.count()).select_from(query.subquery())) or 0
     pages = max(1, (total + per - 1) // per)
     page = min(page, pages)
 
     if sort == "default":
         order = (Product.id.desc(),)
     else:
-        col = SORT_COLUMNS[sort]
-        primary = col.asc() if direction == "asc" else col.desc()
-        order = (primary, Product.id.desc())
+        col = available if sort == "stock" else SORT_COLUMNS[sort]
+        up = direction == "asc"
+        # Imported products share one created_at, so the id has to follow the direction.
+        by_id = Product.id.asc() if sort == "date" and up else Product.id.desc()
+        order = (col.asc() if up else col.desc(), by_id)
 
-    items = db.scalars(query.order_by(*order).offset((page - 1) * per).limit(per)).all()
+    items = []
+    for product, kept in db.execute(
+        query.order_by(*order).offset((page - 1) * per).limit(per)
+    ).all():
+        row = ProductRow.model_validate(product)
+        row.held = int(kept)
+        row.available = product.stock - row.held
+        items.append(row)
     brands = db.scalars(
         select(Product.brand)
         .where(Product.merchant_id == merchant_id, Product.brand != "")
@@ -108,6 +154,7 @@ def list_products(
         page=page,
         per=per,
         pages=pages,
+        counts=counts,
         categories=category_names(db, merchant_id),
         brands=list(brands),
     )
@@ -120,6 +167,105 @@ def get_product(
     merchant_id: int = Depends(get_merchant_id),
 ):
     return _get_or_404(db, product_id, merchant_id)
+
+
+@router.get("/{product_id}/overview", response_model=ProductOverview)
+def product_overview(
+    product_id: int,
+    db: Session = Depends(get_db),
+    merchant_id: int = Depends(get_merchant_id),
+):
+    product = _one_item(db, merchant_id, product_id)
+
+    base = (
+        select(
+            func.coalesce(func.sum(OrderItem.qty).filter(Order.status == "pending"), 0),
+            func.coalesce(func.sum(OrderItem.qty).filter(Order.status == "confirmed"), 0),
+            func.coalesce(func.sum(OrderItem.qty).filter(Order.status == "shipped"), 0),
+            func.coalesce(func.sum(OrderItem.qty).filter(Order.status == "delivered"), 0),
+            func.coalesce(func.sum(OrderItem.qty).filter(Order.status == "returned"), 0),
+            func.coalesce(
+                func.sum(OrderItem.price * OrderItem.qty).filter(Order.status == "delivered"), 0
+            ),
+            func.count(func.distinct(Order.id)),
+        )
+        .select_from(OrderItem)
+        .join(Order, Order.id == OrderItem.order_id)
+        .where(Order.merchant_id == merchant_id, OrderItem.product_id == product_id)
+    )
+    row = db.execute(base).one()
+    pieces = ProductPieces(
+        waiting=int(row[0] or 0),
+        pack=int(row[1] or 0),
+        courier=int(row[2] or 0),
+        delivered=int(row[3] or 0),
+        came_back=int(row[4] or 0),
+    )
+    earned = int(row[5] or 0)
+    orders_total = int(row[6] or 0)
+
+    dhaka_date = cast(func.timezone("Asia/Dhaka", Order.created_at), Date)
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    start = today - timedelta(days=29)
+    day_rows = db.execute(
+        select(dhaka_date, func.coalesce(func.sum(OrderItem.qty), 0))
+        .select_from(OrderItem)
+        .join(Order, Order.id == OrderItem.order_id)
+        .where(
+            Order.merchant_id == merchant_id,
+            OrderItem.product_id == product_id,
+            Order.status.in_(("shipped", "delivered")),
+            dhaka_date >= start,
+            dhaka_date <= today,
+        )
+        .group_by(dhaka_date)
+    ).all()
+    by_day = {d: int(q or 0) for d, q in day_rows}
+    days = [
+        ProductDay(date=(start + timedelta(days=i)).isoformat(), qty=by_day.get(start + timedelta(days=i), 0))
+        for i in range(30)
+    ]
+
+    order_rows = db.execute(
+        select(
+            Order.id,
+            Order.order_no,
+            Order.customer_name,
+            Order.status,
+            Order.created_at,
+            func.coalesce(func.sum(OrderItem.qty), 0),
+            func.coalesce(func.sum(OrderItem.price * OrderItem.qty), 0),
+        )
+        .select_from(OrderItem)
+        .join(Order, Order.id == OrderItem.order_id)
+        .where(Order.merchant_id == merchant_id, OrderItem.product_id == product_id)
+        .group_by(
+            Order.id, Order.order_no, Order.customer_name, Order.status, Order.created_at
+        )
+        .order_by(Order.created_at.desc(), Order.id.desc())
+        .limit(6)
+    ).all()
+    orders = [
+        ProductOrderRow(
+            id=oid,
+            order_no=order_no,
+            customer_name=customer_name,
+            status=status,
+            created_at=created_at,
+            qty=int(qty or 0),
+            amount=int(amount or 0),
+        )
+        for oid, order_no, customer_name, status, created_at, qty, amount in order_rows
+    ]
+
+    return ProductOverview(
+        product=product,
+        pieces=pieces,
+        earned=earned,
+        days=days,
+        orders=orders,
+        orders_total=orders_total,
+    )
 
 
 @router.post("", response_model=ProductOut, status_code=201)

@@ -90,12 +90,26 @@ class ProductOut(ProductBase):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ProductRow(ProductOut):
+    held: int = 0
+    available: int = 0
+
+
+class ProductCounts(BaseModel):
+    all: int = 0
+    shown: int = 0
+    hidden: int = 0
+    low: int = 0
+    out: int = 0
+
+
 class ProductList(BaseModel):
-    items: list[ProductOut]
+    items: list[ProductRow]
     total: int
     page: int
     per: int
     pages: int
+    counts: ProductCounts
     categories: list[str]
     brands: list[str] = Field(default_factory=list)
 
@@ -331,6 +345,38 @@ class StockItemOut(ProductOut):
     held: int = 0
     available: int = 0
     sold_30d: int = 0
+
+
+class ProductPieces(BaseModel):
+    waiting: int = 0
+    pack: int = 0
+    courier: int = 0
+    delivered: int = 0
+    came_back: int = 0
+
+
+class ProductDay(BaseModel):
+    date: str
+    qty: int = 0
+
+
+class ProductOrderRow(BaseModel):
+    id: int
+    order_no: str
+    customer_name: str
+    status: str
+    created_at: datetime
+    qty: int = 0
+    amount: int = 0
+
+
+class ProductOverview(BaseModel):
+    product: StockItemOut
+    pieces: ProductPieces
+    earned: int = 0
+    days: list[ProductDay] = Field(default_factory=list)
+    orders: list[ProductOrderRow] = Field(default_factory=list)
+    orders_total: int = 0
 
 
 class StockSummary(BaseModel):

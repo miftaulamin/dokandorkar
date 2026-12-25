@@ -84,7 +84,7 @@ try {
   await until('form opens', "!!document.getElementById('f-name') && !!document.querySelector('[data-vname]')");
   if (await run("document.querySelector('[data-vname]').value") !== product.variants[0].name) problems.push('variant name is not shown in full');
   if (!(await run("!!document.querySelector('.vphoto.has-img img')"))) problems.push('variant photo is not shown');
-  await run("[...document.querySelectorAll('button')].find(b => b.textContent === 'Publish').click()");
+  await run("document.getElementById('pf-save').click()");
   await until('product saved', 'window.saved.length === 1');
   const saved = await run('window.saved[0]');
   for (const key of ['name', 'bn', 'brand', 'category', 'description', 'price', 'compare_price', 'status', 'emoji', 'bg', 'img', 'photos', 'variants', 'slug', 'seo_title', 'seo_desc', 'featured']) {

@@ -546,3 +546,34 @@ def test_two_orders_cannot_both_confirm_the_last_piece(client):
 
 def test_unknown_movement_reason_is_rejected(client):
     assert client.get("/api/stock/movements", params={"reason": "bogus"}).status_code == 422
+
+
+def line_url(client, oid):
+    return f"/api/orders/{oid}/items/{client.get(f'/api/orders/{oid}').json()['items'][0]['id']}"
+
+
+def test_confirmed_order_cannot_grow_into_stock_held_for_others(client):
+    pid = mk_product(client, stock=5)
+    a, b = mk_order("6401", items=[(pid, 3)]), mk_order("6402", items=[(pid, 1)])
+    assert set_status(client, a, "confirmed").status_code == 200
+    assert set_status(client, b, "confirmed").status_code == 200
+    url = line_url(client, a)
+    r = client.patch(url, json={"price": 100, "qty": 5})
+    assert r.status_code == 409 and "need 5, 4 available" in r.json()["detail"]
+    assert client.patch(url, json={"price": 100, "qty": 4}).status_code == 200
+    assert client.post(f"/api/orders/{a}/items", json={"product_id": pid, "qty": 1}).status_code == 409
+    assert client.patch(url, json={"price": 100, "qty": 1}).status_code == 200
+    assert client.post(f"/api/orders/{a}/items", json={"product_id": pid, "qty": 3}).status_code == 200
+
+
+def test_returned_line_qty_is_locked_until_restocked(client):
+    pid = mk_product(client, stock=5)
+    oid = mk_order("6501", items=[(pid, 3)])
+    set_status(client, oid, "shipped")
+    set_status(client, oid, "returned")
+    url = line_url(client, oid)
+    assert client.patch(url, json={"price": 90, "qty": 1}).status_code == 409
+    assert client.patch(url, json={"price": 90, "qty": 3}).status_code == 200
+    client.post(f"/api/orders/{oid}/restock")
+    assert client.patch(url, json={"price": 90, "qty": 1}).status_code == 200
+    assert stock_item(client, pid)["stock"] == 5

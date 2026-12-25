@@ -17,6 +17,7 @@ from ..schemas import (
     OrderList,
     OrderNoteIn,
     OrderOut,
+    OrderPaidIn,
     OrderPaymentIn,
     OrderStatusUpdate,
     OrderSummary,
@@ -203,8 +204,29 @@ def record_order_payment(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
-    order.paid_amount = int(order.paid_amount or 0) + payload.amount
+    order = _lock_order(db, order_id, merchant_id)
+    paid = int(order.paid_amount or 0)
+    left = max(0, order.total - paid)
+    if payload.amount > left:
+        detail = f"Only Tk {left} is still to get" if left else "This order is already paid"
+        raise HTTPException(status_code=409, detail=detail)
+    order.paid_amount = paid + payload.amount
+    db.commit()
+    return _get_or_404(db, order_id, merchant_id)
+
+
+@router.put("/{order_id}/payment", response_model=OrderOut)
+def correct_order_payment(
+    order_id: int,
+    payload: OrderPaidIn,
+    db: Session = Depends(get_db),
+    merchant_id: int = Depends(get_merchant_id),
+):
+    """Replace the received total, to fix a wrong entry."""
+    order = _lock_order(db, order_id, merchant_id)
+    if payload.paid_amount > order.total:
+        raise HTTPException(status_code=422, detail="Received cannot be more than the order total")
+    order.paid_amount = payload.paid_amount
     db.commit()
     return _get_or_404(db, order_id, merchant_id)
 
@@ -216,7 +238,7 @@ def update_order_delivery(
     db: Session = Depends(get_db),
     merchant_id: int = Depends(get_merchant_id),
 ):
-    order = _get_or_404(db, order_id, merchant_id)
+    order = _lock_order(db, order_id, merchant_id)
     order.customer_name = payload.customer_name
     order.customer_phone = payload.customer_phone
     order.customer_address = payload.customer_address
@@ -253,6 +275,8 @@ def update_order_item(
     order = _lock_order(db, order_id, merchant_id)
     item = _get_item(order, item_id)
     if payload.qty != item.qty:
+        if order.restockable and item.product_id is not None and item.deducted_qty:
+            raise HTTPException(status_code=409, detail="Return this item to stock first")
         sync_order_line(db, order, item, item.qty, payload.qty)
     item.price = payload.price
     item.qty = payload.qty

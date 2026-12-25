@@ -225,70 +225,83 @@
   .ord-total { font-weight:800; font-size:13px; color:#101828; white-space:nowrap; }
   .cod-chip { font-size:9.5px; font-weight:800; color:#475467; background:#f2f4f7; border-radius:6px; padding:1.5px 6px; margin-left:5px; vertical-align:1px; }
   /* Order detail page */
-  .od-topbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  .od-backbtn { display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line); background:#fff; color:#344054; border-radius:9px; padding:7px 12px; font-size:12.5px; font-weight:700; text-decoration:none; }
-  .od-backbtn:hover { border-color:var(--brand); color:var(--brand-dark); background:var(--brand-soft); }
-  .od-backbtn svg { width:14px; height:14px; }
-  .od-receipt { display:flex; align-items:center; gap:7px; background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:6px 7px 6px 12px; font-size:12px; color:var(--muted); max-width:100%; flex-wrap:wrap; }
-  .od-receipt a { color:var(--brand-dark); font-weight:700; text-decoration:underline; word-break:break-all; }
-  .od-receipt button { width:28px; height:28px; border-radius:7px; border:1.5px solid var(--line); background:#fff; color:#475467; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:0 0 28px; }
-  .od-receipt button:hover { border-color:var(--brand); color:var(--brand-dark); background:var(--brand-soft); }
-  .od-receipt button svg { width:13px; height:13px; }
-  #title .ostatus { font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; vertical-align:4px; margin-left:8px; letter-spacing:0; }
+  .odp { max-width:1120px; }
+  .odp-back { display:inline-flex; align-items:center; gap:6px; color:var(--brand-dark); font-size:13px; font-weight:700; text-decoration:none; padding:4px 0; margin-bottom:10px; }
+  .odp-back svg { width:15px; height:15px; }
+  .odn { display:flex; align-items:center; gap:18px 28px; flex-wrap:wrap; border-radius:18px; padding:22px 24px; margin-bottom:18px; background:#1b1147; color:#fff; }
+  .odn-words { flex:1 1 320px; min-width:0; }
+  .odn-small { font-size:12.5px; font-weight:700; color:#ffc79f; }
+  .odn h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:25px; font-weight:800; line-height:1.2; margin:4px 0 5px; outline:0; overflow-wrap:anywhere; }
+  .odn p { font-size:13.5px; color:#d6d0f3; line-height:1.5; }
+  .odn-acts { display:flex; flex-wrap:wrap; gap:9px; flex:0 1 auto; max-width:440px; }
+  .odn-btn { flex:1 1 auto; min-height:50px; padding:10px 20px; border-radius:12px; font:inherit; font-size:14.5px; font-weight:800; cursor:pointer; background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.45); }
+  .odn-btn:hover { border-color:#fff; }
+  .odn-btn.odn-go { background:var(--amber); border-color:var(--amber); color:#2b1204; }
+  .odn-btn.odn-go:hover { background:#ffa978; }
+  .odn-btn:disabled { opacity:.55; cursor:default; }
+  .odn-wrong { flex:1 0 100%; background:none; border:0; padding:5px 0; font:inherit; font-size:12px; color:#d6d0f3; text-decoration:underline; cursor:pointer; text-align:left; }
+  .odn.good { background:#0f5a3c; } .odn.good .odn-small { color:#a9ecc9; } .odn.good p, .odn.good .odn-wrong { color:#d5f3e3; }
+  .odn.warn { background:#6b2d0c; } .odn.warn p, .odn.warn .odn-wrong { color:#fbdfcc; }
+  .odn.quiet { background:#e9ecf2; color:#101828; } .odn.quiet .odn-small, .odn.quiet p, .odn.quiet .odn-wrong { color:#475467; } .odn.quiet .odn-btn { color:#101828; border-color:#98a2b3; }
+  .odp-cols { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:22px; align-items:start; }
+  .odm { filter:drop-shadow(0 6px 16px rgba(16,24,40,.10)); min-width:0; }
+  .odm-paper { background:#fffdf6; padding:24px 26px 34px; border-radius:6px 6px 0 0; color:#2a2417;
+    --z:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; -webkit-mask:var(--z); mask:var(--z); }
+  .odm-top { display:flex; justify-content:space-between; gap:12px; border-bottom:2px solid #2a2417; padding-bottom:12px; }
+  .odm-shop { font-family:'Bricolage Grotesque',sans-serif; font-size:21px; font-weight:800; line-height:1.1; }
+  .odm-kind { font-size:12.5px; color:#6d6450; margin-top:3px; }
+  .odm-no { text-align:right; font-size:12px; color:#6d6450; } .odm-no b { display:block; font-size:15px; color:#2a2417; }
+  .odm-to { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:14px 0; border-bottom:1.5px dashed #cfc5a8; }
+  .odm-who { flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:2px; font-size:13.5px; line-height:1.45; overflow-wrap:anywhere; }
+  .odm-who > b { font-size:17px; } .odm-lab { font-size:12px; color:#6d6450; }
+  .odm-link { align-self:flex-start; background:none; border:0; padding:5px 0; font:inherit; font-size:12.5px; font-weight:700; color:var(--brand-dark); text-decoration:underline; cursor:pointer; text-align:left; }
+  .odm-reach { display:flex; gap:8px; align-items:flex-start; }
+  .odm-reach a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 15px; border-radius:999px; font-size:13px; font-weight:700; text-decoration:none; color:#2a2417; border:1.5px solid #2a2417; }
+  .odm-reach a.wa { background:#157347; border-color:#157347; color:#fff; } .odm-reach svg { width:15px; height:15px; }
+  .odm-line { display:flex; align-items:flex-start; gap:11px; padding:13px 0; border-bottom:1px dashed #e2dac2; }
+  .odm-qty { font-family:'Bricolage Grotesque',sans-serif; font-size:17px; font-weight:800; min-width:30px; }
+  .odm-pic { width:46px; height:46px; flex:0 0 46px; border-radius:8px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; background:#f3ecd8; font-size:20px; }
+  .odm-pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .odm-item { flex:1; min-width:0; display:flex; flex-direction:column; font-size:12.5px; color:#6d6450; overflow-wrap:anywhere; } .odm-item b { font-size:14px; color:#2a2417; line-height:1.35; }
+  .odm-amt { font-size:14px; font-weight:800; white-space:nowrap; }
+  .odm-add { margin-top:9px; } .odm-none { font-size:13px; color:#6d6450; padding:12px 0; }
+  .odm-bottom { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:12px; }
+  .odm-stamp { transform:rotate(-7deg); border:3px solid #b3261e; color:#b3261e; border-radius:9px; padding:8px 16px; margin:8px 4px; font-family:'Bricolage Grotesque',sans-serif; font-size:23px; font-weight:800; line-height:1.15; text-align:center; opacity:.88; box-shadow:inset 0 0 0 2px #fffdf6, inset 0 0 0 3.5px currentColor; }
+  .odm-stamp small { display:block; font-size:12px; }
+  .odm-stamp.green { color:#157347; border-color:#157347; } .odm-stamp.grey { color:#667085; border-color:#667085; }
+  .odm-sums { flex:1 1 230px; max-width:330px; margin-left:auto; display:flex; flex-direction:column; }
+  .odm-sum { display:flex; align-items:baseline; gap:7px; font-size:13.5px; padding:3px 0; } .odm-sum i { flex:1; border-bottom:2px dotted #cfc5a8; }
+  .odm-sum .odm-link { margin-left:6px; }
+  .odm-sum.big { font-family:'Bricolage Grotesque',sans-serif; font-size:20px; font-weight:800; padding:6px 0; }
+  .odm-tools { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; }
+  .odm-tools button { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:#344054; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+  .odm-tools button:hover { border-color:var(--brand); color:var(--brand-dark); }
+  .ods { display:flex; flex-direction:column; gap:18px; min-width:0; }
+  .ods-says { background:#fff; border:1.5px solid var(--line); border-radius:16px 16px 16px 3px; padding:12px 15px; font-size:14px; line-height:1.5; overflow-wrap:anywhere; } .ods-says span { display:block; font-size:12px; font-weight:700; color:var(--muted); }
+  .ods-note { background:#fff1a8; border-radius:3px 3px 22px 3px; padding:15px 16px; box-shadow:0 5px 12px rgba(90,70,0,.13); }
+  .ods-note label { display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:800; color:#4a3b00; }
+  .ods-note textarea { width:100%; border:0; background:transparent; padding:6px 0; font:inherit; font-size:14px; line-height:1.55; color:#3a2f00; resize:vertical; }
+  .ods-note textarea::placeholder { color:#7d6a1c; } .ods-note textarea:focus { outline:2px solid #a78600; outline-offset:3px; border-radius:3px; }
+  .ods-note button { min-height:40px; padding:0 15px; border:0; border-radius:9px; background:#4a3b00; color:#fff8d6; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+  .ods-story h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:800; color:#101828; margin-bottom:10px; }
+  .ods-story ol { list-style:none; margin:0; padding:0; }
+  .ods-story li { position:relative; padding:0 0 15px 20px; border-left:2px solid var(--brand-line); margin-left:5px; font-size:12.5px; color:var(--muted); }
+  .ods-story li:last-child { border-color:transparent; padding-bottom:0; }
+  .ods-story li:before { content:''; position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--brand-line); } .ods-story li:first-child:before { background:var(--brand); }
+  .ods-story b { display:block; font-size:13.5px; color:#101828; }
+  #od-dlg h3 { margin-bottom:12px; } #od-dlg .stk-dlg-name { margin-top:-10px; } #od-dlg textarea { font-size:16px; }
+  .odd-remove { background:none; border:0; padding:4px 0 12px; font:inherit; font-size:13px; font-weight:700; color:#b42318; text-decoration:underline; cursor:pointer; }
+  .btn-primary.odd-danger { background:#b42318; } .btn-primary.odd-danger:hover { background:#912018; } .stk-morebtn.odd-on { border-color:var(--brand); background:var(--brand-soft); }
+  @media (max-width:900px) { .odp-cols { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:600px) {
+    .odn { padding:18px 17px; } .odn h2 { font-size:22px; } .odn-acts { flex:1 1 100%; max-width:none; } .odn-btn { flex:1 1 100%; }
+    .odm-paper { padding:19px 16px 32px; } .odm-reach { flex:1 1 100%; } .odm-reach a, .odm-tools button { flex:1; justify-content:center; }
+    .odm-sums { max-width:none; flex-basis:100%; } .odm-bottom { justify-content:center; }
+  }
   .od-card { background:#fff; border:1.5px solid var(--line); border-radius:13px; padding:15px 17px; margin-bottom:14px; }
   .od-card h3 { font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#344054; margin-bottom:11px; display:flex; align-items:center; gap:7px; }
-  .od-card h3 svg { width:14px; height:14px; color:var(--brand); flex:0 0 14px; }
-  .od-card h3 .hright { margin-left:auto; font-weight:600; letter-spacing:0; text-transform:none; font-size:11.5px; color:var(--muted); }
-  .od-progress { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
-  .od-progress-text { flex:1 1 230px; min-width:200px; font-size:12.5px; color:var(--muted); line-height:1.55; }
-  .od-progress-text b { color:#101828; display:block; margin-bottom:2px; font-size:12.5px; }
-  .od-progress-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .od-progress-actions .p-sel { padding:8px 10px; }
-  .od-due { text-align:right; margin-right:4px; }
-  .od-due .lbl { font-size:9.5px; font-weight:800; letter-spacing:.5px; color:var(--muted); text-transform:uppercase; }
-  .od-due .val { font-size:19px; font-weight:800; color:#101828; font-family:'Bricolage Grotesque',sans-serif; white-space:nowrap; }
-  .od-stepper { display:flex; align-items:flex-start; flex:1 1 320px; min-width:250px; }
-  .od-step { flex:1; text-align:center; position:relative; font-size:11.5px; color:var(--muted); font-weight:600; }
-  .od-step:before { content:''; position:absolute; top:14px; left:-50%; width:100%; height:2px; background:#e4e7ec; z-index:0; }
-  .od-step:first-child:before { display:none; }
-  .od-step.done:before, .od-step.now:before { background:var(--brand); }
-  .od-step .dot { width:28px; height:28px; border-radius:50%; border:2px solid #d0d5dd; background:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; position:relative; z-index:1; color:#98a2b3; font-size:11px; font-weight:800; }
-  .od-step .dot svg { width:13px; height:13px; }
-  .od-step.done .dot { background: var(--brand); border-color: var(--brand); color:#fff; }
-  .od-step.now .dot { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
-  .od-step.done, .od-step.now { color:#101828; }
-  .od-step.bad .dot { background:#b42318; border-color:#b42318; color:#fff; }
-  .od-step.bad:before { background:#f0c9c4; }
-  .od-step.bad { color:#b42318; }
-  .od-events { flex:0 1 300px; border-left:1.5px solid var(--line); padding-left:16px; min-width:200px; }
-  .od-events h4 { font-size:10px; font-weight:800; letter-spacing:.5px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; }
-  .od-event { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:11.5px; padding:2.5px 0; color:#344054; white-space:nowrap; }
-  .od-event b { font-weight:700; color:#101828; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-  .od-event span { color:var(--faint); flex:0 0 auto; }
-  .od-cols { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; align-items:start; }
-  .od-col > .od-card:last-child { margin-bottom:0; }
-  .od-line { display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px solid #eef1f6; }
-  .od-line:first-child { padding-top:0; }
-  .od-line .oitem-thumb { width:46px; height:46px; flex:0 0 46px; border-radius:9px; font-size:22px; }
-  .od-line-main { flex:1; min-width:0; }
-  .od-line-head { display:flex; align-items:flex-start; gap:8px; }
-  .od-line-name { font-size:13.5px; font-weight:700; color:#101828; line-height:1.35; flex:1; }
-  .od-line-total { font-size:12.5px; font-weight:800; color:#101828; white-space:nowrap; }
-  .od-line-fields { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-top:8px; }
-  .od-fld { display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:700; color:#475467; }
-  .od-fld input, .od-fld textarea { border:1.5px solid var(--line); border-radius:8px; padding:7px 10px; font:inherit; font-size:13px; font-weight:500; color:var(--ink); background:#fff; }
-  .od-fld input:focus, .od-fld textarea:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
-  .od-fld input[type=number] { width:112px; }
-  .od-fld.full { width:100%; } .od-fld.full input, .od-fld.full textarea { width:100%; }
-  .od-line-fields .pbtn { flex:0 0 auto; padding:8px 14px; border-radius:8px; }
   .iact.danger { color:#b42318; border-color:#f0c9c4; }
   .iact.danger:hover { background:#fef3f2; border-color:#e4a29a; color:#b42318; }
-  .od-addlink { background:none; border:0; padding:0; margin-top:10px; color:var(--brand-dark); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
-  .od-addlink:hover { text-decoration:underline; }
-  .od-picker { margin-top:10px; border:1.5px solid var(--brand-line); background:#faf9ff; border-radius:11px; padding:10px; display:none; }
-  .od-picker.show { display:block; }
-  .od-picker input { width:100%; border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; font-size:13px; background:#fff; }
-  .od-picker input:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
   .od-pres { margin-top:8px; max-height:230px; overflow-y:auto; }
   .od-prow { display:flex; align-items:center; gap:9px; padding:6px 4px; border-bottom:1px solid #ece9ff; }
   .od-prow:last-child { border-bottom:0; }
@@ -297,32 +310,9 @@
   .od-prow .pname { flex:1; min-width:0; font-size:12.5px; font-weight:700; color:#101828; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .od-prow .pprice { font-size:12px; font-weight:700; color:#344054; white-space:nowrap; }
   .od-prow .mini-act { flex:0 0 auto; }
-  .od-sum { display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:4px 0; color:#344054; }
-  .od-sum.total { border-top:1.5px solid var(--line); margin-top:7px; padding-top:10px; font-weight:800; font-size:16px; color:#101828; font-family:'Bricolage Grotesque',sans-serif; }
-  .od-sum.due { border-top:1px solid #eef1f6; margin-top:4px; padding-top:7px; font-weight:700; color:#101828; }
-  .od-chip-paid { font-size:10px; font-weight:800; padding:2px 8px; border-radius:8px; margin-left:auto; background:#e6f4ea; color:#137333; letter-spacing:0; text-transform:none; }
-  .od-chip-due { background:#fef3e2; color:#b54708; } .od-chip-part { background:#eaf2ff; color:#1d4ed8; }
-  .od-paid-box { background:#f0faf3; border:1.5px solid #bfe6cf; color:#0b6b3a; border-radius:10px; padding:10px 12px; font-size:12.5px; font-weight:700; }
   .od-zone { display:flex; gap:6px; flex-wrap:wrap; }
   .od-zone button { flex:1 1 90px; border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:8px 10px; font:inherit; font-size:12px; font-weight:700; color:#475467; cursor:pointer; }
   .od-zone button.on { border-color:var(--brand); background:var(--brand-soft); color:var(--brand-dark); }
-  .od-contact-btns { display:flex; gap:8px; margin-top:10px; }
-  .od-contact-btns a { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:9px; padding:8px 10px; font-size:12.5px; font-weight:700; text-decoration:none; border:1.5px solid var(--line); color:#344054; background:#fff; }
-  .od-contact-btns a:hover { border-color:var(--brand); color:var(--brand-dark); }
-  .od-contact-btns a svg { width:14px; height:14px; }
-  .od-contact-btns a.wa { background:#e8f7ee; border-color:#bfe6cf; color:#0b6b3a; }
-  .od-contact-btns a.wa:hover { background:#d9f2e2; border-color:#9fd9b5; color:#085c30; }
-  .od-avatar { width:34px; height:34px; border-radius:50%; background:var(--brand-soft); border:1.5px solid var(--brand-line); color:var(--brand-dark); font-weight:800; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; }
-  .od-cust-top { display:flex; align-items:center; gap:9px; }
-  .od-cust-name { font-size:14.5px; font-weight:800; color:#101828; }
-  .od-cust-line { font-size:13px; color:#344054; margin-top:4px; line-height:1.45; word-break:break-word; }
-  .od-cust-line a { color:var(--brand-dark); font-weight:700; text-decoration:none; }
-  .od-kv { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; padding:6px 0; border-bottom:1px solid #eef1f6; color:var(--muted); }
-  .od-kv:first-of-type { padding-top:0; }
-  .od-kv:last-child { border-bottom:0; padding-bottom:0; }
-  .od-kv b { color:#101828; font-weight:700; text-align:right; }
-  .od-muted-box { background:#f8f9fc; border:1.5px solid var(--line); border-radius:9px; padding:9px 11px; font-size:12px; color:#475467; line-height:1.5; }
-  .od-note-label { display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:800; letter-spacing:.4px; color:var(--muted); margin-bottom:5px; text-transform:uppercase; }
   .od-empty { text-align:center; padding:30px 16px; color:var(--muted); font-size:13px; }
   .otable tbody tr:hover td { background:#fafaff; }
 
@@ -483,10 +473,6 @@
     .cat-form .frow2:last-child { grid-column:1 / -1; }
     .ostat .oval { font-size:19px; }
     .cust-name { max-width: 150px; }
-    .od-cols { grid-template-columns: 1fr; gap:0; }
-    .od-events { flex: 1 1 100%; border-left:0; border-top:1.5px solid var(--line); padding-left:0; padding-top:11px; }
-    .od-due { margin-left:auto; }
-    #title .ostatus { font-size:10.5px; vertical-align:3px; }
     .sh-time { display: none; }
     .dd-menu { max-width: 78vw; }
     .form-grid { grid-template-columns: 1fr; }
@@ -1465,31 +1451,15 @@ function setOrdersPer(n){ oState.per = n; oState.page = 1; loadOrdersView(); }
 var _od = null;
 var _odZone = 'Dhaka';
 var _odPickTimer = null;
-var _odStatusPick = null;
+var _odPickReq = 0;
 var OD_ICONS = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
-  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3L12 13l8.7-4.7M12 13v8"/></svg>',
-  receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>',
-  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
-  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
-  truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
-  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
   wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.8 9.2c.3 2.4 2.6 4.7 5 5l1.1-1.1-1.7-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.7-1 1.1z"/></svg>',
   share: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   print: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>'
 };
-function odInitials(name){
-  var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return '?';
-  return (parts[0].charAt(0) + (parts[1] ? parts[1].charAt(0) : '')).toUpperCase();
-}
 function odAge(iso){
   var d = new Date(iso); if (isNaN(d.getTime())) return '';
   var mins = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
@@ -1500,323 +1470,296 @@ function odAge(iso){
   var days = Math.floor(hrs / 24);
   return days + 'd' + (hrs % 24 ? ' ' + (hrs % 24) + 'h' : '');
 }
-function odAgeText(iso){
-  var a = odAge(iso);
-  return a === 'just now' ? 'just now' : a + ' ago';
-}
 function odReceiptUrl(o){ return 'freshbazaar.dokandorkar.app/orders/ORD-' + encodeURIComponent(o.order_no); }
 function odZoneOf(city){ return city === 'Dhaka' ? 'Dhaka' : (city === 'Chattogram' ? 'Chattogram' : 'Other districts'); }
-function odZoneLabel(city){ return city === 'Dhaka' || city === 'Chattogram' ? city : 'Other districts'; }
-function odNextHint(status){
-  switch (status) {
-    case 'pending': return { b: 'Next: Confirm the order', t: 'Call the customer and confirm the COD order, then move it to Confirmed so it is ready for the courier.' };
-    case 'confirmed': return { b: 'Next: Hand over to the courier', t: 'Pack the parcel and change the status to In courier once the delivery man picks it up.' };
-    case 'shipped': return { b: 'Next: Confirm delivery', t: 'When the parcel is delivered and cash is collected, mark it Delivered and record the payment.' };
-    case 'delivered': return { b: 'Order complete', t: 'Delivered and COD collected. Nothing left to do — the courier settlement is between you and the courier.' };
-    case 'cancelled': return { b: 'Order cancelled', t: 'This order was cancelled. Restock the items, or change the status above if it was a mistake.' };
-    case 'returned': return { b: 'Parcel returned', t: 'The parcel came back. Restock the items and contact the customer if you want to re-book the delivery.' };
-  }
-  return { b: '', t: '' };
+/* The order page: one question to answer, a cash memo, a sticky note and the story so far. */
+var _odDlg = null, _odBusy = false, _odVisit = 0;
+function onOrderPage(id){ var m = location.hash.match(/^#\/orders\/(\d+)\/?$/); return !!m && Number(m[1]) === Number(id); }
+function odDue(o){ return Math.max(0, o.total - (o.paid_amount || 0)); }
+function odUnits(n){ return n + ' item' + (n === 1 ? '' : 's'); }
+function odSince(o){
+  var label = { pending:'order placed', confirmed:'order confirmed', shipped:'marked as shipped', delivered:'delivered', cancelled:'order cancelled', returned:'parcel returned' }[o.status];
+  var hit = (o.events || []).filter(function(e){ return String(e.label || '').toLowerCase().indexOf(label) === 0; }).pop();
+  var a = odAge(hit ? hit.at : o.created_at).split(' ')[0];
+  if (!a || a === 'just') return 'just now';
+  var n = parseInt(a, 10), unit = { m:'minute', h:'hour', d:'day' }[a.slice(-1)];
+  return n + ' ' + unit + (n === 1 ? '' : 's');
 }
-function odStepper(o){
-  var status = o.status;
-  var reached = {};
-  (o.events || []).forEach(function(ev){
-    var l = String(ev.label || '').toLowerCase();
-    if (l.indexOf('order placed') === 0) reached.placed = true;
-    else if (l.indexOf('order confirmed') === 0) reached.confirmed = true;
-    else if (l.indexOf('marked as shipped') === 0) reached.shipped = true;
-    else if (l.indexOf('delivered') === 0) reached.delivered = true;
-  });
-  if (status === 'confirmed' || status === 'shipped' || status === 'delivered' || status === 'returned') { reached.placed = true; reached.confirmed = true; }
-  if (status === 'shipped' || status === 'delivered' || status === 'returned') reached.shipped = true;
-  if (status === 'delivered') reached.delivered = true;
-  var steps = [{ key:'placed', label:'Placed' }, { key:'confirmed', label:'Confirmed' }, { key:'shipped', label:'Shipped' }, { key:'delivered', label:'Delivered' }];
-  var cur = { pending:0, confirmed:1, shipped:2, delivered:3 }[status];
-  var html = '<div class="od-stepper">' + steps.map(function(s, i){
-    var cls = '';
-    if (cur != null) { if (i < cur) cls = 'done'; else if (i === cur) cls = (status === 'delivered' ? 'done' : 'now'); }
-    else cls = reached[s.key] ? 'done' : '';
-    return '<div class="od-step ' + cls + '"><div class="dot">' + (cls === 'done' ? OD_ICONS.check : (i + 1)) + '</div>' + s.label + '</div>';
-  }).join('');
-  if (status === 'cancelled' || status === 'returned') {
-    html += '<div class="od-step bad now"><div class="dot">' + OD_ICONS.x + '</div>' + (status === 'cancelled' ? 'Cancelled' : 'Returned') + '</div>';
+function odFor(o, words){ var s = odSince(o); return words + (s === 'just now' ? ' just now' : ' for ' + s); }
+function odPhone(o){ return String(o.customer_phone || '').replace(/[^0-9+]/g, ''); }
+function odWa(o){ var n = odPhone(o).replace(/\D/g, ''); return n.indexOf('880') === 0 ? n : '88' + n; }
+/* What the shop owner should do now: { tone, small, big, text, btns:[[label, onclick, style]] } */
+function odNow(o){
+  var due = odDue(o), who = o.customer_name || 'the customer';
+  var got = o.paid_amount > 0 ? 'You already received ' + fmtTk(o.paid_amount) + ' from the customer.' : '';
+  var step = function(s){ return "setOrderStep('" + s + "')"; };
+  switch (o.status) {
+    case 'pending': return { tone:'ask', small: odFor(o, 'Waiting'), big: 'Does ' + who + ' want this order?', text: 'Call first, then press what they said.',
+      btns: [['Yes, confirmed', step('confirmed'), 'odn-go'], ['No, cancel it', "openOdDlg('cancel')", '']] };
+    case 'confirmed': return { tone:'ask', small: odFor(o, 'Confirmed'), big: 'Pack it and give it to the courier', text: 'Print the memo and put it in the parcel.',
+      btns: [['Given to courier', step('shipped'), 'odn-go'], ['Cancel order', "openOdDlg('cancel')", '']] };
+    case 'shipped': return { tone:'ask', small: odSince(o) === 'just now' ? 'Given to the courier just now' : odFor(o, 'With the courier'), big: 'Did the parcel reach ' + who + '?', text: due ? 'The courier should collect ' + fmtTk(due) + '.' : 'Already paid. Nothing to collect.',
+      btns: [['Yes, delivered', step('delivered'), 'odn-go'], ['No, it came back', step('returned'), '']] };
+    case 'delivered': return o.paid_amount > o.total
+      ? { tone:'warn', small: 'Paid too much', big: 'Give back ' + fmtTk(o.paid_amount - o.total) + ' to ' + who, text: 'You received ' + fmtTk(o.paid_amount) + ', but the order is now ' + fmtTk(o.total) + '.',
+          btns: [['Done, I gave it back', 'fixOrderPaid(' + o.total + ')', 'odn-go'], ['The amount is wrong', "openOdDlg('paid')", '']] }
+      : due > 0
+      ? { tone:'ask', small: 'Delivered', big: 'Did you get the ' + fmtTk(due) + '?', text: 'Press yes when the money is in your hand or account.',
+          btns: [['Yes, got ' + fmtTk(due), 'saveOrderPayment(' + due + ')', 'odn-go'], ['Got another amount', "openOdDlg('pay')", '']] }
+      : { tone:'good', small: 'Delivered and paid', big: 'All done', text: 'You received ' + fmtTk(o.paid_amount || 0) + ' for this order.', btns: [] };
+    case 'returned': return o.restockable > 0
+      ? { tone:'warn', small: 'The parcel came back', big: 'Are the items still good to sell?', text: 'Check them first. This adds ' + odUnits(o.restockable) + ' back to your stock.' + (got ? ' ' + got : ''),
+          btns: [['Yes, put back in stock', 'restockOrder()', 'odn-go']] }
+      : { tone:'quiet', small: 'The parcel came back', big: 'Nothing left to do', text: got, btns: [] };
+    case 'cancelled': if (o.restockable > 0) return { tone:'warn', small: 'Cancelled', big: 'Do you have the items back?', text: 'This adds ' + odUnits(o.restockable) + ' back to your stock.' + (got ? ' ' + got : ''),
+        btns: [['Yes, put back in stock', 'restockOrder()', 'odn-go'], ['Open it again', step('pending'), '']] };
+      return { tone:'quiet', small: 'Cancelled', big: 'This order is cancelled', text: got || 'Nothing will be sent or collected.', btns: [['Open it again', step('pending'), '']] };
   }
-  html += '</div>';
-  return html;
+  return { tone:'quiet', small:'', big:o.status, text:'', btns:[] };
 }
-var OD_STATUS_EVENT_LABELS = ['Order placed', 'Order confirmed', 'Marked as shipped', 'Delivered — COD collected', 'Order cancelled', 'Parcel returned'];
-function odEventsHtml(o){
-  var evs = (o.events || []).filter(function(e){ return OD_STATUS_EVENT_LABELS.indexOf(e.label) > -1; }).slice().reverse();
-  if (!evs.length) evs = [{ label: 'Order placed', at: o.created_at }];
-  return evs.map(function(e){
-    return '<div class="od-event"><b>' + escH(e.label) + '</b><span>' + fmtOrderDateTime(e.at).replace(', ', ' · ') + '</span></div>';
-  }).join('');
+function odNowHtml(o){
+  var n = odNow(o);
+  return '<section class="odn ' + n.tone + '" aria-labelledby="odn-t"><div class="odn-words">' +
+      '<div class="odn-small">' + escH(n.small) + '</div><h2 id="odn-t" tabindex="-1">' + escH(n.big) + '</h2>' + (n.text ? '<p>' + escH(n.text) + '</p>' : '') + '</div>' +
+    '<div class="odn-acts">' + n.btns.map(function(b){ return '<button type="button" class="odn-btn ' + b[2] + '" onclick="' + b[1] + '">' + escH(b[0]) + '</button>'; }).join('') +
+      '<button type="button" class="odn-wrong" onclick="openOdDlg(\'step\')">Pressed the wrong one? Change step</button></div></section>';
+}
+function odStampHtml(o){
+  var due = odDue(o);
+  if (o.status === 'cancelled') return '<div class="odm-stamp grey">Cancelled</div>';
+  if (o.status === 'returned') return '<div class="odm-stamp red">Returned</div>';
+  if (due <= 0) return '<div class="odm-stamp green">Paid</div>';
+  return '<div class="odm-stamp"><small>' + (o.status === 'delivered' ? 'Not received' : 'Collect') + '</small>' + fmtTk(due) + '</div>';
+}
+function odMemoHtml(o){
+  var items = o.items || [], paid = o.paid_amount || 0, due = odDue(o);
+  var row = function(a, b, cls){ return '<div class="odm-sum ' + (cls || '') + '"><span>' + a + '</span><i></i><b>' + b + '</b></div>'; };
+  var lines = items.map(function(it){
+    return '<div class="odm-line"><span class="odm-qty">' + it.qty + '×</span>' +
+      '<span class="odm-pic"><span>🛍️</span>' + (it.image ? '<img src="' + escH(imgVariant(it.image, 160)) + '" alt="" onerror="this.remove()">' : '') + '</span>' +
+      '<div class="odm-item"><b>' + escH(it.name) + '</b>' + (it.variant ? '<span>' + escH(it.variant) + '</span>' : '') + (it.qty > 1 ? '<span>' + fmtTk(it.price) + ' each</span>' : '') +
+        '<button type="button" class="odm-link" aria-label="Change ' + escH(it.name) + '" onclick="openOdDlg(\'item\',' + it.id + ')">Change</button></div>' +
+      '<span class="odm-amt">' + fmtTk(it.price * it.qty) + '</span></div>';
+  }).join('') || '<p class="odm-none">No products on this order yet.</p>';
+  return '<section class="odm" aria-label="Order memo"><div class="odm-paper">' +
+    '<div class="odm-top"><div><div class="odm-shop">FreshBazaar</div><div class="odm-kind">Cash memo</div></div><div class="odm-no"><b>No. ' + escH(o.order_no) + '</b>' + fmtOrderDateTime(o.created_at) + '</div></div>' +
+    '<div class="odm-to"><div class="odm-who"><span class="odm-lab">Send to</span><b>' + escH(o.customer_name) + '</b><span>' + escH(o.customer_phone) + '</span><span>' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</span>' +
+        '<button type="button" class="odm-link" onclick="openOdDlg(\'customer\')">Change name, address or delivery</button></div>' +
+      '<div class="odm-reach"><a href="tel:' + escH(odPhone(o)) + '">' + OD_ICONS.phone + 'Call</a><a class="wa" href="https://wa.me/' + escH(odWa(o)) + '" target="_blank" rel="noopener">' + OD_ICONS.wa + 'WhatsApp</a></div></div>' +
+    '<div class="odm-lines">' + lines + '</div>' +
+    '<button type="button" class="odm-link odm-add" onclick="openOdDlg(\'add\')">+ Add a product</button>' +
+    '<div class="odm-bottom">' + odStampHtml(o) + '<div class="odm-sums">' +
+      row('Products', fmtTk(o.subtotal)) + (o.discount ? row('Discount', '−' + fmtTk(o.discount)) : '') + row('Delivery', o.delivery_fee ? fmtTk(o.delivery_fee) : 'Free') +
+      row('Total', fmtTk(o.total), 'big') + (paid > 0 ? row('Received <button type="button" class="odm-link" aria-label="Change money received" onclick="openOdDlg(\'paid\')">Change</button>', fmtTk(paid)) + (due > 0 && o.status !== 'cancelled' && o.status !== 'returned' ? row('Still to get', fmtTk(due)) : '') + (paid > o.total ? row('Paid too much', fmtTk(paid - o.total)) : '') : '') +
+      (due > 0 && o.status !== 'cancelled' && o.status !== 'returned' ? '<button type="button" class="odm-link" onclick="openOdDlg(\'pay\')">+ Add money received</button>' : '') +
+    '</div></div></div>' +
+    '<div class="odm-tools"><button type="button" onclick="printOrderReceipt()">' + OD_ICONS.print + 'Print memo</button><button type="button" onclick="copyReceiptLink()">' + OD_ICONS.share + 'Copy link for customer</button></div></section>';
+}
+var OD_STORY = {
+  'Order placed':'Order came in', 'Order confirmed':'Customer confirmed', 'Marked as shipped':'Given to courier',
+  'Delivered — COD collected':'Delivered', 'Order cancelled':'Cancelled', 'Parcel returned':'Parcel came back'
+};
+function odSideHtml(o){
+  var evs = (o.events || []).filter(function(e){ return OD_STORY[e.label]; });
+  if (!evs.length || evs[0].label !== 'Order placed') evs = [{ label:'Order placed', at:o.created_at }].concat(evs);
+  evs = evs.map(function(e, i){ return { text: i && e.label === 'Order placed' ? 'Opened again' : OD_STORY[e.label], at: e.at }; }).reverse();
+  return '<aside class="ods">' +
+    (o.note ? '<div class="ods-says"><span>' + escH(o.customer_name) + ' wrote</span>' + escH(o.note) + '</div>' : '') +
+    '<div class="ods-note"><label for="od-mnote">My note</label><textarea id="od-mnote" rows="4" maxlength="1000" placeholder="Only you can see this. Example: call after 5 pm">' + escH(o.merchant_note || '') + '</textarea>' +
+      '<button type="button" id="od-note-save" onclick="saveOrderNote()">Save note</button></div>' +
+    '<div class="ods-story"><h3>What happened</h3><ol>' + evs.map(function(e){
+      return '<li><b>' + e.text + '</b><span>' + fmtOrderDateTime(e.at) + '</span></li>';
+    }).join('') + '</ol></div></aside>';
 }
 function renderOrderDetailPage(id){
-  if (!id || isNaN(id)) { backToOrdersList(); return; }
+  if (!(Number(id) > 0)) { location.hash = '#/orders'; return; }
+  _odDlg = null; _odBusy = false; _odVisit++;
   showPage('Shop Admin › Orders › Order', 'Order', 'Loading order…', '<div class="od-card"><div class="od-empty">Loading order…</div></div>', 'orders');
   api('/api/orders/' + id).then(function(o){
+    if (!onOrderPage(id)) return;
     _od = o;
-    _odZone = odZoneOf(o.city);
     renderOrderDetailView(o, false);
-  }).catch(function(err){
-    showPage('Shop Admin › Orders › Order', 'Order not found', err.message || 'This order could not be loaded.',
+  }, function(err){
+    if (!onOrderPage(id)) return;
+    showPage('Shop Admin › Orders › Order', 'Order not found', 'This order could not be loaded.',
       '<div class="od-card"><div class="od-empty"><b style="display:block;color:#101828;font-size:15px;margin-bottom:6px">Couldn’t load this order</b>' + escH(err.message || '') + '<div style="margin-top:14px"><a class="backbtn" style="margin-top:0" href="#/orders">← Back to orders</a></div></div></div>', 'orders');
   });
 }
-function renderOrderDetailView(o, keepScroll){
-  _odStatusPick = null;
-  var sy = keepScroll ? window.scrollY : null;
-  var st = ORDER_STATUS[o.status] || { label: o.status, cls: '' };
-  var items = o.items || [];
-  var pcs = items.reduce(function(s, it){ return s + (it.qty || 0); }, 0);
-  var paid = o.paid_amount || 0;
-  var due = Math.max(0, o.total - paid);
-  var payState = (o.total > 0 && paid >= o.total) ? 'paid' : (paid > 0 ? 'part' : 'due');
-  var payChip = payState === 'paid' ? '<span class="od-chip-paid">Fully paid</span>' : (payState === 'part' ? '<span class="od-chip-paid od-chip-part">Partially paid</span>' : '<span class="od-chip-paid od-chip-due">Not fully paid</span>');
-  var hint = odNextHint(o.status);
-  var receipt = odReceiptUrl(o);
-  var phoneClean = String(o.customer_phone || '').replace(/[^0-9]/g, '');
-  var waNum = phoneClean.indexOf('880') === 0 ? phoneClean : '88' + phoneClean;
-  var age = odAgeText(o.created_at);
-
-  var lineRows = items.map(function(it){
-    return '<div class="od-line">' +
-      '<span class="oitem-thumb"><span>🛍️</span>' + (it.image ? '<img src="' + imgVariant(it.image, 160) + '" alt="" onerror="this.remove()">' : '') + '</span>' +
-      '<div class="od-line-main">' +
-        '<div class="od-line-head"><div class="od-line-name">' + escH(it.name) + (it.variant ? ' <span style="font-weight:600;color:var(--muted);font-size:12px">(' + escH(it.variant) + ')</span>' : '') + '</div>' +
-          '<div class="od-line-total">' + fmtTk(it.price * it.qty) + '</div></div>' +
-        '<div class="od-line-fields">' +
-          '<label class="od-fld">Unit price (Tk)<input type="number" min="1" id="od-price-' + it.id + '" value="' + it.price + '"></label>' +
-          '<label class="od-fld">Quantity<input type="number" min="1" id="od-qty-' + it.id + '" value="' + it.qty + '"></label>' +
-          '<button type="button" class="pbtn" onclick="saveOrderLine(' + o.id + ',' + it.id + ')">Save line</button>' +
-        '</div>' +
-      '</div>' +
-      '<button type="button" class="iact danger" title="Remove item" aria-label="Remove ' + escH(it.name) + '" onclick="removeOrderLine(' + o.id + ',' + it.id + ')">' + OD_ICONS.trash + '</button>' +
-    '</div>';
-  }).join('');
-  if (!items.length) lineRows = '<div class="od-empty">No items on this order yet. Add a product below.</div>';
-
-  var summaryHtml = '<div class="od-sum"><span>Product price (' + pcs + ' pc' + (pcs === 1 ? '' : 's') + ')</span><span>' + fmtTk(o.subtotal) + '</span></div>' +
-    (o.discount ? '<div class="od-sum"><span>Added discount</span><span style="color:#b42318">−' + fmtTk(o.discount) + '</span></div>' : '') +
-    '<div class="od-sum"><span>Delivery charge (' + escH(odZoneLabel(o.city)) + ')</span><span>' + (o.delivery_fee ? fmtTk(o.delivery_fee) : 'Free') + '</span></div>' +
-    '<div class="od-sum total"><span>Grand total</span><span>' + fmtTk(o.total) + '</span></div>' +
-    '<div class="od-sum"><span>Paid amount</span><span>' + fmtTk(paid) + '</span></div>' +
-    '<div class="od-sum due"><span>Amount due</span><span>' + fmtTk(due) + '</span></div>';
-
-  var paymentHtml = due <= 0
-    ? '<div class="od-paid-box">Fully paid — ' + fmtTk(paid) + ' received. Nothing left to collect.</div>'
-    : '<div class="od-line-fields" style="margin-top:0;align-items:flex-end">' +
-        '<label class="od-fld">Amount received (Tk)<input type="number" min="1" id="od-pay-amt" value="' + due + '" style="width:150px"></label>' +
-        '<label class="od-fld" style="flex:1 1 180px;min-width:150px">Note (optional)<input id="od-pay-note" placeholder="Cash at the door" maxlength="200"></label>' +
-        '<button type="button" class="btn-primary" onclick="recordOrderPayment(' + o.id + ')">Record payment</button>' +
-      '</div>' +
-      (paid > 0 ? '<p style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5">Already received ' + fmtTk(paid) + ' of ' + fmtTk(o.total) + ' — amount due ' + fmtTk(due) + '.</p>' : '');
-
-  var zones = ['Dhaka', 'Chattogram', 'Other districts'];
-  var deliveryHtml = '<div class="od-line-fields" style="margin-top:0">' +
-      '<label class="od-fld" style="flex:1 1 170px;min-width:0">Recipient name<input id="od-d-name" value="' + escH(o.customer_name) + '"></label>' +
-      '<label class="od-fld" style="flex:1 1 140px;min-width:0">Phone<input id="od-d-phone" value="' + escH(o.customer_phone) + '"></label>' +
-    '</div>' +
-    '<label class="od-fld full" style="margin-top:10px">Address<textarea id="od-d-addr" rows="2">' + escH(o.customer_address) + '</textarea></label>' +
-    '<div class="od-fld" style="margin-top:10px">Delivery zone<div class="od-zone">' +
-      zones.map(function(z){ return '<button type="button" class="' + (z === _odZone ? 'on' : '') + '" onclick="selectOrderZone(\'' + z + '\')">' + z + '</button>'; }).join('') +
-    '</div></div>' +
-    '<div class="od-line-fields" style="margin-top:10px;align-items:flex-end">' +
-      '<label class="od-fld">Delivery charge (Tk) — this order only<input type="number" min="0" id="od-d-fee" value="' + o.delivery_fee + '"></label>' +
-      '<button type="button" class="pbtn" style="flex:0 0 auto;padding:8px 16px" onclick="saveOrderDelivery(' + o.id + ')">Save delivery</button>' +
-    '</div>';
-
-  var deliveryInfo = (o.status === 'shipped' || o.status === 'delivered')
-    ? '<div class="od-muted-box">' + (o.status === 'delivered' ? 'Parcel delivered — COD collected ' + fmtTk(o.total) + ' from the customer.' : 'Parcel is with the courier — collect ' + fmtTk(o.total) + ' on delivery.') + '</div>'
-    : '<div class="od-muted-box">' + (o.status === 'pending' ? 'No consignment yet. Confirm the order, then hand it to the courier.' : o.status === 'cancelled' ? 'This order was cancelled — nothing to deliver.' : o.status === 'returned' ? (o.restockable > 0 ? 'Parcel returned — check the items, then return them to stock.' : 'Parcel returned.') : 'No consignment yet. Hand the parcel to your courier once it is packed.') + '</div>';
-
-  var restockHtml = o.restockable > 0
-    ? '<div class="od-card"><h3>' + OD_ICONS.box + 'Return items to stock</h3>' +
-        '<div class="od-progress"><div class="od-progress-text">Check the parcel first. This puts <b style="display:inline">' + o.restockable + ' unit' + (o.restockable === 1 ? '' : 's') + '</b> back on hand.</div>' +
-        '<div class="od-progress-actions"><button type="button" class="btn-primary" onclick="restockOrder(' + o.id + ')">Return to stock</button></div></div></div>'
-    : '';
-
-  var rightHtml = restockHtml + '<div class="od-card"><h3>' + OD_ICONS.user + 'Customer information</h3>' +
-      '<div class="od-cust-top"><span class="od-avatar">' + escH(odInitials(o.customer_name)) + '</span><div class="od-cust-name">' + escH(o.customer_name) + '</div></div>' +
-      '<div class="od-cust-line"><a href="tel:' + escH(phoneClean) + '">' + escH(o.customer_phone) + '</a></div>' +
-      '<div class="od-cust-line">' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</div>' +
-      '<div class="od-contact-btns"><a href="tel:' + escH(phoneClean) + '">' + OD_ICONS.phone + 'Call</a><a class="wa" href="https://wa.me/' + escH(waNum) + '" target="_blank" rel="noopener">' + OD_ICONS.wa + 'WhatsApp</a></div>' +
-    '</div>' +
-    '<div class="od-card"><h3>' + OD_ICONS.info + 'Order information</h3>' +
-      '<div class="od-kv"><span>Placed</span><b>' + fmtOrderDateTime(o.created_at) + '</b></div>' +
-      '<div class="od-kv"><span>Order number</span><b>#' + escH(o.order_no) + '</b></div>' +
-      '<div class="od-kv"><span>Age</span><b>' + escH(age) + '</b></div>' +
-      '<div class="od-kv"><span>Delivery area</span><b>' + escH(o.city || '—') + '</b></div>' +
-      '<div class="od-kv"><span>Payment</span><b>Cash on Delivery</b></div>' +
-    '</div>' +
-    '<div class="od-card"><h3>' + OD_ICONS.truck + 'Delivery info</h3>' + deliveryInfo + '</div>' +
-    '<div class="od-card"><h3>' + OD_ICONS.note + 'Delivery notes</h3>' +
-      '<div class="od-note-label"><span>Customer note</span><span>From checkout</span></div>' +
-      '<div class="od-muted-box" style="margin-bottom:12px">' + (o.note ? escH(o.note) : 'No note was recorded on this order.') + '</div>' +
-      '<div style="font-size:12px;font-weight:700;color:#344054;margin-bottom:3px">Your note on this order</div>' +
-      '<p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:7px">A private memo for you — customers never see this.</p>' +
-      '<textarea id="od-mnote" rows="3" placeholder="Called, paying tomorrow. Porter knows the gate." style="width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;color:var(--ink);resize:vertical">' + escH(o.merchant_note || '') + '</textarea>' +
-      '<button type="button" class="pbtn" style="flex:0 0 auto;padding:8px 16px;margin-top:8px" onclick="saveOrderNote(' + o.id + ')">Save note</button>' +
-    '</div>';
-
-  var statusDD = ddHtml('od-status', o.status, [['pending','Order placed'],['confirmed','Confirmed'],['shipped','Marked as shipped'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']], '', function(v){ _odStatusPick = v; });
-
-  var html = '<div class="od-topbar">' +
-      '<a class="od-backbtn" href="#/orders">' + OD_ICONS.back + 'All orders</a>' +
-      '<div class="od-receipt"><span>Digital receipt:</span><a href="javascript:void(0)" onclick="copyReceiptLink();return false" title="Copy receipt link">' + escH(receipt) + '</a><button type="button" onclick="copyReceiptLink()" title="Copy receipt link" aria-label="Copy receipt link">' + OD_ICONS.copy + '</button></div>' +
-    '</div>' +
-    '<div class="od-card"><div class="od-progress">' +
-      '<div class="od-progress-text"><b>' + escH(hint.b) + '</b>' + escH(hint.t) + '</div>' +
-      '<div class="od-progress-actions">' +
-        statusDD +
-        '<button type="button" class="pbtn" style="flex:0 0 auto;padding:8px 14px" onclick="saveOrderStatus(' + o.id + ')">Save</button>' +
-      '</div>' +
-      '<div class="od-due"><div class="lbl">Amount due</div><div class="val">' + fmtTk(due) + '</div></div>' +
-      '<div class="od-progress-actions">' +
-        '<button type="button" class="pbtn" style="flex:0 0 auto;padding:8px 12px" onclick="copyReceiptLink()">' + OD_ICONS.share + 'Share / Copy</button>' +
-        '<button type="button" class="pbtn" style="flex:0 0 auto;padding:8px 12px" onclick="printOrderReceipt()">' + OD_ICONS.print + 'Receipt PDF</button>' +
-      '</div>' +
-    '</div></div>' +
-    '<div class="od-card"><div class="od-progress" style="align-items:flex-start">' + odStepper(o) +
-      '<div class="od-events"><h4>Recorded events</h4>' + odEventsHtml(o) + '</div>' +
-    '</div></div>' +
-    '<div class="od-cols">' +
-      '<div class="od-col">' +
-        '<div class="od-card"><h3>' + OD_ICONS.box + 'Products<span class="hright">' + items.length + ' item' + (items.length === 1 ? '' : 's') + ' · ' + pcs + ' pc' + (pcs === 1 ? '' : 's') + '</span></h3>' + lineRows +
-          '<button type="button" class="od-addlink" onclick="toggleOrderProductPicker()">+ Add a product to this order</button>' +
-          '<div class="od-picker" id="od-picker"><input id="od-pq" placeholder="Search products by name or brand…" autocomplete="off"><div class="od-pres" id="od-pres"></div></div>' +
-        '</div>' +
-        '<div class="od-card"><h3>' + OD_ICONS.receipt + 'Summary details' + payChip + '</h3>' + summaryHtml + '</div>' +
-        '<div class="od-card"><h3>' + OD_ICONS.card + 'Payment</h3>' + paymentHtml + '</div>' +
-        '<div class="od-card"><h3>' + OD_ICONS.pin + 'Delivery location</h3>' + deliveryHtml + '</div>' +
-      '</div>' +
-      '<div class="od-col">' + rightHtml + '</div>' +
-    '</div>';
-
-  showPage('Shop Admin › Orders › Order #' + o.order_no, 'Order #' + o.order_no, 'Placed ' + fmtOrderDateTime(o.created_at) + ' · ' + age, html, 'orders');
-  var tEl = document.getElementById('title');
-  if (tEl) tEl.innerHTML = 'Order #' + escH(o.order_no) + ' <span class="ostatus ' + st.cls + '">' + st.label + '</span>';
+function renderOrderDetailView(o, again){
+  var sy = again ? window.scrollY : null;
+  // keep a note that is typed but not saved yet
+  var noteEl = again && document.getElementById('od-mnote');
+  var typed = noteEl && noteEl.value !== noteEl.defaultValue ? noteEl.value : null;
+  _odDlg = null;
+  showPage('Shop Admin › Orders › #' + o.order_no, 'Order #' + o.order_no, 'Placed ' + fmtOrderDateTime(o.created_at) + ' · Cash on delivery',
+    '<div class="odp" id="od-page"><a class="odp-back" href="#/orders">' + OD_ICONS.back + 'All orders</a>' + odNowHtml(o) +
+    '<div class="odp-cols">' + odMemoHtml(o) + odSideHtml(o) + '</div><dialog id="od-dlg" class="stk-dlg" aria-labelledby="od-dlg-t"></dialog></div>', 'orders');
+  var dlg = document.getElementById('od-dlg');
+  dlg.addEventListener('cancel', function(e){ if (_odBusy) e.preventDefault(); });
+  dlg.addEventListener('close', function(){ if (!dlg.open) _odDlg = null; });
+  if (typed != null) document.getElementById('od-mnote').value = typed;
   if (sy != null) window.scrollTo(0, sy);
 }
-function saveOrderStatus(orderId, force){
-  var next = _odStatusPick || (_od ? _od.status : null);
-  if (!next) return;
-  if (_od && next === _od.status) { toast('Order is already ' + (ORDER_STATUS[next] ? ORDER_STATUS[next].label : next)); return; }
-  api('/api/orders/' + orderId + '/status', { method: 'PATCH', body: { status: next, force: !!force } }).then(function(o){
-    _od = o;
-    toast('Order #' + o.order_no + ' → ' + (ORDER_STATUS[o.status] ? ORDER_STATUS[o.status].label : o.status));
-    renderOrderDetailView(o, true);
-    refreshOrdersBadge();
-    refreshStockBadge();
-  }).catch(function(err){
-    if (err.status === 409 && !force) {
-      if (window.confirm(err.message + '\n\nContinue anyway?')) saveOrderStatus(orderId, true);
-      return;
-    }
-    toast('Couldn’t update status: ' + err.message);
+/* Every change goes through here: one at a time, errors shown where the user is looking. */
+function odSend(path, method, body, msg, onErr){
+  var o = _od, visit = _odVisit; if (!o || _odBusy) return;
+  var lock = function(on){
+    _odBusy = on;
+    document.querySelectorAll('#od-page button').forEach(function(b){ b.disabled = on; });
+  };
+  lock(true);
+  api('/api/orders/' + o.id + path, { method: method, body: body }).then(function(n){
+    var here = visit === _odVisit && onOrderPage(n.id);
+    if (here) _odBusy = false;
+    toast(here ? msg : 'Order #' + n.order_no + ': ' + msg);
+    refreshOrdersBadge(); refreshStockBadge();
+    if (!here && onOrderPage(n.id) && !_odBusy && !_odDlg) renderOrderDetailPage(n.id);
+    if (!here) return;
+    _od = n;
+    renderOrderDetailView(n, true);
+    var t = document.getElementById('odn-t'); if (t) t.focus({ preventScroll: true });
+  }, function(err){
+    if (visit !== _odVisit || !onOrderPage(o.id)) { toast('Order #' + o.order_no + ' not saved: ' + err.message); return; }
+    lock(false);
+    if (onErr && onErr(err)) return;
+    var dlg = document.getElementById('od-dlg'), box = document.getElementById('od-err');
+    if (dlg && dlg.open && box) box.textContent = err.message; else toast('Not saved: ' + err.message);
   });
 }
-function restockOrder(orderId){
-  api('/api/orders/' + orderId + '/restock', { method: 'POST' }).then(function(o){
-    _od = o;
-    toast('Items returned to stock ✓');
-    renderOrderDetailView(o, true);
-    refreshStockBadge();
-  }).catch(function(err){ toast('Couldn’t return items to stock: ' + err.message); });
+function setOrderStep(next, force){
+  if (!_od || next === _od.status) { closeOdDlg(); return; }
+  var done = { pending:'Order opened again ✓', confirmed:'Order confirmed ✓', shipped:'Given to courier ✓', delivered:'Marked as delivered ✓', cancelled:'Order cancelled', returned:'Parcel marked as returned' };
+  odSend('/status', 'PATCH', { status: next, force: !!force }, done[next], function(err){
+    if (err.status !== 409 || force) return false;
+    openOdDlg('short', null, { next: next, msg: err.message });
+    return true;
+  });
 }
-function recordOrderPayment(orderId){
-  var amtEl = document.getElementById('od-pay-amt'), noteEl = document.getElementById('od-pay-note');
-  if (!amtEl) return;
-  var amount = Math.floor(+amtEl.value);
-  if (!(amount > 0)) { toast('Enter an amount above 0'); amtEl.focus(); return; }
-  var note = noteEl ? (noteEl.value || '').trim() : '';
-  api('/api/orders/' + orderId + '/payment', { method: 'POST', body: { amount: amount, note: note } }).then(function(o){
-    _od = o; toast('Payment of ' + fmtTk(amount) + ' recorded ✓');
-    renderOrderDetailView(o, true);
-  }).catch(function(err){ toast('Couldn’t record payment: ' + err.message); });
+function restockOrder(){ odSend('/restock', 'POST', undefined, 'Items are back in stock ✓'); }
+function saveOrderNote(){
+  var el = document.getElementById('od-mnote'); if (!el || _odBusy) return;
+  var text = el.value;
+  el.defaultValue = text; // being saved, so the saved text may replace it
+  odSend('/note', 'PATCH', { merchant_note: text }, 'Note saved ✓', function(){ el.defaultValue = _od.merchant_note || ''; el.value = text; return false; });
 }
-function saveOrderLine(orderId, itemId){
-  var pEl = document.getElementById('od-price-' + itemId), qEl = document.getElementById('od-qty-' + itemId);
-  if (!pEl || !qEl) return;
-  var price = Math.floor(+pEl.value), qty = Math.floor(+qEl.value);
-  if (!(price > 0)) { toast('Unit price must be above 0'); pEl.focus(); return; }
-  if (!(qty > 0)) { toast('Quantity must be at least 1'); qEl.focus(); return; }
-  api('/api/orders/' + orderId + '/items/' + itemId, { method: 'PATCH', body: { price: price, qty: qty } }).then(function(o){
-    _od = o; toast('Line updated ✓'); renderOrderDetailView(o, true); refreshStockBadge();
-  }).catch(function(err){ toast('Couldn’t update line: ' + err.message); });
+function fixOrderPaid(amount){ odSend('/payment', 'PUT', { paid_amount: amount }, 'Money received is now ' + fmtTk(amount) + ' ✓'); }
+function saveOrderPayment(amount){ odSend('/payment', 'POST', { amount: amount, note: '' }, fmtTk(amount) + ' received ✓'); }
+function closeOdDlg(){
+  if (_odBusy) return;
+  _odDlg = null;
+  var dlg = document.getElementById('od-dlg'); if (dlg && dlg.open) dlg.close();
 }
-function removeOrderLine(orderId, itemId){
-  var it = ((_od && _od.items) || []).filter(function(x){ return x.id === itemId; })[0];
-  if (!window.confirm('Remove “' + (it ? it.name : 'this item') + '” from order #' + (_od ? _od.order_no : '') + '?')) return;
-  api('/api/orders/' + orderId + '/items/' + itemId, { method: 'DELETE' }).then(function(o){
-    _od = o; toast('Item removed'); renderOrderDetailView(o, true); refreshStockBadge();
-  }).catch(function(err){ toast('Couldn’t remove item: ' + err.message); });
-}
-function toggleOrderProductPicker(){
-  var box = document.getElementById('od-picker'); if (!box) return;
-  var open = box.classList.toggle('show');
-  if (open) {
-    var input = document.getElementById('od-pq');
-    input.focus();
+function openOdDlg(view, itemId, extra){
+  var o = _od, dlg = document.getElementById('od-dlg'); if (!o || !dlg || _odBusy) return;
+  var it = itemId ? (o.items || []).filter(function(x){ return x.id === itemId; })[0] : null;
+  if (itemId && !it) return;
+  _odDlg = { view: view, item: it, next: extra && extra.next };
+  var num = function(id, label, v, min){ return '<div class="frow2"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="number" inputmode="numeric" step="1" min="' + min + '" value="' + escH(v) + '"></div>'; };
+  var title = '', body = '', save = 'Save', cancel = 'Cancel';
+  if (view === 'customer') {
+    _odZone = odZoneOf(o.city);
+    title = 'Name, address and delivery';
+    body = '<div class="frow2"><label for="od-d-name">Name</label><input id="od-d-name" maxlength="120" value="' + escH(o.customer_name) + '"></div>' +
+      '<div class="frow2"><label for="od-d-phone">Phone</label><input id="od-d-phone" type="tel" maxlength="20" value="' + escH(o.customer_phone) + '"></div>' +
+      '<div class="frow2"><label for="od-d-addr">Address</label><textarea id="od-d-addr" rows="2" maxlength="1000">' + escH(o.customer_address) + '</textarea></div>' +
+      '<div class="frow2"><div class="stk-glabel">Area</div><div class="od-zone">' + ['Dhaka','Chattogram','Other districts'].map(function(z){
+        return '<button type="button" class="' + (z === _odZone ? 'on' : '') + '" aria-pressed="' + (z === _odZone) + '" onclick="selectOrderZone(\'' + z + '\')">' + z + '</button>'; }).join('') + '</div></div>' +
+      num('od-d-fee', 'Delivery charge (Tk)', o.delivery_fee, 0);
+  } else if (view === 'item') {
+    title = 'Change product';
+    body = '<div class="stk-dlg-name">' + escH(it.name) + '</div>' + num('od-qty', 'How many?', it.qty, 1) + num('od-price', 'Price for one (Tk)', it.price, 1) +
+      '<button type="button" class="odd-remove" onclick="openOdDlg(\'remove\',' + it.id + ')">Remove from this order</button>';
+  } else if (view === 'remove') {
+    title = 'Remove this product?'; body = '<p class="stk-dlg-line">' + escH(it.name) + ' will be taken off this order.</p>'; save = 'Yes, remove'; cancel = 'Keep it';
+  } else if (view === 'cancel') {
+    title = 'Cancel this order?'; body = '<p class="stk-dlg-line">' + escH(o.customer_name) + ' will not get a parcel. You can open the order again later.</p>'; save = 'Yes, cancel order'; cancel = 'Keep it';
+  } else if (view === 'short') {
+    title = 'Not enough stock'; body = '<p class="stk-dlg-line">' + escH(String(extra.msg).replace(/^Not enough stock:\s*/, '')) + '</p><p class="stk-dlg-line">You can continue and add the stock later.</p>'; save = 'Continue anyway'; cancel = 'Go back';
+  } else if (view === 'pay') {
+    title = 'Money received'; body = '<p class="stk-dlg-line">' + fmtTk(odDue(o)) + ' still to get.</p>' + num('od-pay-amt', 'How much did you get? (Tk)', odDue(o), 1);
+  } else if (view === 'paid') {
+    title = 'Fix money received'; body = '<p class="stk-dlg-line">This order is ' + fmtTk(o.total) + ' in total.</p>' + num('od-paid', 'How much did you really get? (Tk)', o.paid_amount || 0, 0) + '<p class="hint" style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Type 0 if you got nothing.</p>';
+  } else if (view === 'add') {
+    title = 'Add a product'; save = ''; cancel = 'Close';
+    body = '<div class="frow2"><input id="od-pq" placeholder="Search products…" aria-label="Search products" autocomplete="off"></div><div class="od-pres" id="od-pres"></div>';
+  } else if (view === 'step') {
+    title = 'Where is this order now?'; save = ''; cancel = 'Close';
+    body = '<div class="stk-morelist">' + [['pending','New order','Not confirmed yet'],['confirmed','Confirmed','Ready to pack'],['shipped','With the courier','On the way'],['delivered','Delivered','The customer has it'],['returned','Came back','The customer did not take it'],['cancelled','Cancelled','Will not be sent']].map(function(s){
+      var on = s[0] === o.status;
+      return '<button type="button" class="stk-morebtn' + (on ? ' odd-on' : '') + '"' + (on ? ' aria-current="step"' : '') + ' onclick="setOrderStep(\'' + s[0] + '\')"><b>' + s[1] + (on ? ' · now' : '') + '</b><span>' + s[2] + '</span></button>'; }).join('') + '</div>';
+  }
+  dlg.innerHTML = '<form class="stk-dlg-in" novalidate onsubmit="saveOdDlg(); return false"><h3 id="od-dlg-t" tabindex="-1" style="outline:0">' + title + '</h3>' + body + '<div class="stk-err" id="od-err" role="alert"></div>' +
+    '<div class="stk-dlg-foot">' + (save ? '<button type="submit" class="btn-primary stk-save' + (view === 'cancel' || view === 'remove' ? ' odd-danger' : '') + '">' + save + '</button>' : '') + '<button type="button" class="stk-cancel" onclick="closeOdDlg()">' + cancel + '</button></div></form>';
+  if (!dlg.open) dlg.showModal();
+  var first = dlg.querySelector('input'); (first || document.getElementById('od-dlg-t')).focus();
+  if (view === 'add') {
     loadOrderProductPicker('');
-    input.oninput = function(){
-      clearTimeout(_odPickTimer);
-      var val = input.value;
-      _odPickTimer = setTimeout(function(){ loadOrderProductPicker(val); }, 250);
-    };
+    first.addEventListener('input', function(){
+      var v = this.value; clearTimeout(_odPickTimer);
+      _odPickTimer = setTimeout(function(){ loadOrderProductPicker(v); }, 250);
+    });
   }
 }
-function loadOrderProductPicker(q){
-  var resEl = document.getElementById('od-pres'); if (!resEl) return;
-  resEl.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 4px">Searching…</div>';
-  api('/api/products?per=8&q=' + encodeURIComponent(q || '')).then(function(res){
-    if (!resEl.isConnected) return;
-    if (!res.items.length) { resEl.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 4px">No products match “' + escH(q) + '”.</div>'; return; }
-    resEl.innerHTML = res.items.map(function(p){
-      var cover = prodCover(p);
-      return '<div class="od-prow"><span class="pthumb"><span>🛍️</span>' + (cover ? '<img src="' + imgVariant(cover, 160) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
-        '<span class="pname">' + escH(p.name) + '</span><span class="pprice">' + fmtTk(p.price) + '</span>' +
-        '<button type="button" class="mini-act" onclick="addOrderProduct(' + _od.id + ',' + p.id + ', this)">Add</button></div>';
-    }).join('');
-  }).catch(function(err){
-    if (resEl.isConnected) resEl.innerHTML = '<div style="font-size:12px;color:#b42318;padding:8px 4px">' + escH(err.message) + '</div>';
-  });
-}
-function addOrderProduct(orderId, productId, btn){
-  if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; }
-  api('/api/orders/' + orderId + '/items', { method: 'POST', body: { product_id: productId, qty: 1 } }).then(function(o){
-    _od = o; toast('Product added to order ✓'); renderOrderDetailView(o, true); refreshStockBadge();
-  }).catch(function(err){
-    toast('Couldn’t add product: ' + err.message);
-    if (btn) { btn.disabled = false; btn.textContent = 'Add'; }
-  });
-}
-function saveOrderNote(orderId){
-  var el = document.getElementById('od-mnote'); if (!el) return;
-  api('/api/orders/' + orderId + '/note', { method: 'PATCH', body: { merchant_note: el.value } }).then(function(o){
-    _od = o; toast('Note saved ✓'); renderOrderDetailView(o, true);
-  }).catch(function(err){ toast('Couldn’t save note: ' + err.message); });
+function saveOdDlg(){
+  var d = _odDlg, o = _od; if (!d || !o || _odBusy) return;
+  var el = function(id){ return document.getElementById(id); };
+  var bad = function(id, msg){ el('od-err').textContent = msg; el(id).focus(); };
+  var whole = function(id, min){ var raw = el(id).value.trim(), n = Number(raw); return raw !== '' && isFinite(n) && Math.floor(n) === n && n >= min ? n : null; };
+  el('od-err').textContent = '';
+  if (d.view === 'cancel') return setOrderStep('cancelled');
+  if (d.view === 'short') return setOrderStep(d.next, true);
+  if (d.view === 'remove') return odSend('/items/' + d.item.id, 'DELETE', undefined, 'Product removed ✓');
+  if (d.view === 'item') {
+    var qty = whole('od-qty', 1), price = whole('od-price', 1);
+    if (qty == null) return bad('od-qty', 'Type how many, 1 or more.');
+    if (qty > 10000) return bad('od-qty', 'That is too many. The most is 10,000.');
+    if (price > 100000000) return bad('od-price', 'That price is too big.');
+    if (price == null) return bad('od-price', 'Type the price, 1 or more.');
+    return odSend('/items/' + d.item.id, 'PATCH', { price: price, qty: qty }, 'Product changed ✓');
+  }
+  if (d.view === 'paid') {
+    var got = whole('od-paid', 0);
+    if (got == null) return bad('od-paid', 'Type the amount, or 0.');
+    if (got > o.total) return bad('od-paid', 'The order is only ' + fmtTk(o.total) + '.');
+    return fixOrderPaid(got);
+  }
+  if (d.view === 'pay') {
+    var amount = whole('od-pay-amt', 1);
+    if (amount == null) return bad('od-pay-amt', 'Type the amount, 1 or more.');
+    if (amount > odDue(o)) return bad('od-pay-amt', 'Only ' + fmtTk(odDue(o)) + ' is still to get.');
+    return saveOrderPayment(amount);
+  }
+  if (d.view === 'customer') {
+    var name = el('od-d-name').value.trim(), phone = el('od-d-phone').value.trim(), fee = whole('od-d-fee', 0);
+    if (!name) return bad('od-d-name', 'Type the name.');
+    if (!/^\+?[0-9 ()-]+$/.test(phone) || phone.replace(/\D/g, '').length < 6) return bad('od-d-phone', 'Type one phone number, only digits.');
+    if (fee == null) return bad('od-d-fee', 'Type the delivery charge. 0 means free.');
+    if (fee > 100000) return bad('od-d-fee', 'That delivery charge is too big.');
+    // "Other districts" keeps the real district when the order already has one
+    var city = _odZone === odZoneOf(o.city) && o.city ? o.city : _odZone;
+    return odSend('/delivery', 'PUT', { customer_name: name, customer_phone: phone, customer_address: el('od-d-addr').value.trim(), city: city, delivery_fee: fee }, 'Saved ✓');
+  }
 }
 function selectOrderZone(z){
   _odZone = z;
-  document.querySelectorAll('.od-zone button').forEach(function(b){ b.classList.toggle('on', b.textContent === z); });
+  document.querySelectorAll('#od-dlg .od-zone button').forEach(function(b){ var on = b.textContent === z; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-function saveOrderDelivery(orderId){
-  var nameEl = document.getElementById('od-d-name'), phoneEl = document.getElementById('od-d-phone'), addrEl = document.getElementById('od-d-addr'), feeEl = document.getElementById('od-d-fee');
-  if (!nameEl || !phoneEl || !addrEl || !feeEl) return;
-  var name = (nameEl.value || '').trim(), phone = (phoneEl.value || '').trim(), addr = (addrEl.value || '').trim();
-  var fee = +feeEl.value;
-  if (!name) { toast('Recipient name is required'); nameEl.focus(); return; }
-  if (!phone) { toast('Phone number is required'); phoneEl.focus(); return; }
-  if (isNaN(fee) || fee < 0) { toast('Delivery charge must be 0 or more'); feeEl.focus(); return; }
-  var curCity = (_od && _od.city) || '';
-  var city = _odZone === 'Dhaka' ? 'Dhaka' : (_odZone === 'Chattogram' ? 'Chattogram' : ((curCity && curCity !== 'Dhaka' && curCity !== 'Chattogram') ? curCity : 'Other districts'));
-  api('/api/orders/' + orderId + '/delivery', { method: 'PUT', body: { customer_name: name, customer_phone: phone, customer_address: addr, city: city, delivery_fee: fee } })
-    .then(function(o){ toast('Delivery details saved ✓'); _od = o; _odZone = odZoneOf(o.city); renderOrderDetailView(o, true); })
-    .catch(function(err){ toast('Couldn’t save delivery: ' + err.message); });
+function loadOrderProductPicker(q){
+  var box = document.getElementById('od-pres'); if (!box) return;
+  var req = ++_odPickReq;
+  api('/api/products?per=8&q=' + encodeURIComponent(q || '')).then(function(res){
+    if (req !== _odPickReq || !box.isConnected) return;
+    box.innerHTML = res.items.length ? res.items.map(function(p){
+      var cover = prodCover(p);
+      return '<div class="od-prow"><span class="pthumb"><span>🛍️</span>' + (cover ? '<img src="' + escH(imgVariant(cover, 160)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+        '<span class="pname">' + escH(p.name) + '</span><span class="pprice">' + fmtTk(p.price) + '</span>' +
+        '<button type="button" class="mini-act" aria-label="Add ' + escH(p.name) + '" onclick="addOrderProduct(' + p.id + ')">Add</button></div>';
+    }).join('') : '<p class="odm-none">No products found.</p>';
+  }, function(err){
+    if (req === _odPickReq && box.isConnected) box.innerHTML = '<p class="stk-err">' + escH(err.message) + '</p>';
+  });
 }
+function addOrderProduct(productId){ odSend('/items', 'POST', { product_id: productId, qty: 1 }, 'Product added ✓'); }
 function copyReceiptLink(){
   if (!_od) return;
   var text = 'https://' + odReceiptUrl(_od);
@@ -1840,8 +1783,9 @@ function printOrderReceipt(){
     return '<tr><td>' + escH(it.name) + '</td><td style="text-align:center">' + it.qty + '</td><td style="text-align:right">' + fmtTk(it.price) + '</td><td style="text-align:right">' + fmtTk(it.price * it.qty) + '</td></tr>';
   }).join('');
   var paid = o.paid_amount || 0, due = Math.max(0, o.total - paid);
+  var closed = o.status === 'cancelled' ? 'Cancelled' : (o.status === 'returned' ? 'Returned' : '');
   w.document.write('<!doctype html><html><head><title>Receipt #' + escH(o.order_no) + '</title><style>body{font-family:Arial,Helvetica,sans-serif;color:#101828;padding:28px;max-width:640px;margin:0 auto}h1{font-size:20px;margin:0 0 2px}p{font-size:12px;color:#555;margin:2px 0}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}th,td{padding:7px 6px;border-bottom:1px solid #ddd;text-align:left}th{font-size:10px;text-transform:uppercase;color:#555}.tot{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}.tot.big{font-weight:bold;font-size:16px;border-top:2px solid #101828;margin-top:6px;padding-top:8px}.muted{color:#555;font-size:11.5px}</style></head><body>' +
-    '<h1>FreshBazaar — Order #' + escH(o.order_no) + '</h1><p>' + fmtOrderDateTime(o.created_at) + '</p>' +
+    '<h1>FreshBazaar — Order #' + escH(o.order_no) + (closed ? ' (' + closed + ')' : '') + '</h1><p>' + fmtOrderDateTime(o.created_at) + '</p>' +
     '<p><b>' + escH(o.customer_name) + '</b> · ' + escH(o.customer_phone) + '<br>' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</p>' +
     '<table><thead><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div style="margin-top:14px;max-width:260px;margin-left:auto">' +
@@ -1850,7 +1794,7 @@ function printOrderReceipt(){
       '<div class="tot"><span>Delivery</span><span>' + (o.delivery_fee ? fmtTk(o.delivery_fee) : 'Free') + '</span></div>' +
       '<div class="tot big"><span>Total (COD)</span><span>' + fmtTk(o.total) + '</span></div>' +
       '<div class="tot"><span>Paid</span><span>' + fmtTk(paid) + '</span></div>' +
-      '<div class="tot"><span>Amount due</span><span>' + fmtTk(due) + '</span></div>' +
+      (closed ? '' : '<div class="tot"><span>Amount due</span><span>' + fmtTk(due) + '</span></div>') +
     '</div>' +
     (o.note ? '<p class="muted" style="margin-top:14px"><b>Customer note:</b> ' + escH(o.note) + '</p>' : '') +
     '<p class="muted" style="margin-top:22px">Thank you for shopping with FreshBazaar.</p>' +

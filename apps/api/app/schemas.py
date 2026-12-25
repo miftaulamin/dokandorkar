@@ -252,6 +252,10 @@ class OrderStatusUpdate(BaseModel):
     force: bool = False
 
 
+class OrderPaidIn(BaseModel):
+    paid_amount: int = Field(ge=0, le=100_000_000)
+
+
 class OrderPaymentIn(BaseModel):
     amount: int = Field(ge=1, le=100_000_000)
     note: str = Field(default="", max_length=200)

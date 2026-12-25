@@ -191,7 +191,18 @@ def apply_order_status(db: Session, order: Order, new_status: str, force: bool =
 
 
 def sync_order_line(db: Session, order: Order, item: OrderItem, old_qty: int, new_qty: int) -> None:
-    """Follow a line edit on a shipped/delivered order: raising takes the extra units, lowering returns them."""
+    """Follow a line edit: a confirmed order may only hold more if it is free,
+    a shipped/delivered order takes the extra units or returns them."""
+    if order.status == "confirmed" and item.product_id is not None and new_qty > old_qty:
+        product = lock_products(db, order.merchant_id, [item.product_id]).get(item.product_id)
+        if product is not None:
+            held = _line_totals(order).get(item.product_id, {"qty": 0})["qty"]
+            other = _other_held(db, order.merchant_id, order.id, [item.product_id])
+            need = held + new_qty - old_qty
+            free = int(product.stock or 0) - other.get(item.product_id, 0)
+            if need > free:
+                raise HTTPException(status_code=409, detail=_shortage([(product.name, need, free)]))
+        return
     if order.status not in OUT_STATUSES or item.product_id is None:
         return
     current = int(item.deducted_qty or 0)

@@ -209,3 +209,26 @@ def test_orders_pagination(client):
     assert len(p2["items"]) == 5 and p2["page"] == 2
     clamped = client.get("/api/orders", params={"per": 5, "page": 99}).json()
     assert clamped["page"] == 3 and len(clamped["items"]) == 2
+
+
+def test_received_money_can_be_corrected(client):
+    oid = make_order("4101", status="delivered", total=1000)
+    url = f"/api/orders/{oid}"
+    before = client.get(url).json()
+    client.post(f"{url}/payment", json={"amount": before["total"]})
+    r = client.put(f"{url}/payment", json={"paid_amount": 50})
+    assert r.status_code == 200 and r.json()["paid_amount"] == 50
+    assert r.json()["events"] == before["events"]
+    assert client.put(f"{url}/payment", json={"paid_amount": before["total"] + 1}).status_code == 422
+    assert client.put(f"{url}/payment", json={"paid_amount": -1}).status_code == 422
+    assert client.put(f"{url}/payment", json={"paid_amount": 0}).json()["paid_amount"] == 0
+
+
+def test_paying_twice_from_two_tabs_counts_once(client):
+    oid = make_order("4102", status="delivered", total=1000)
+    url = f"/api/orders/{oid}/payment"
+    assert client.post(url, json={"amount": 400}).status_code == 200
+    r = client.post(url, json={"amount": 1000})
+    assert r.status_code == 409 and r.json()["detail"] == "Only Tk 600 is still to get"
+    assert client.post(url, json={"amount": 600}).json()["paid_amount"] == 1000
+    assert client.post(url, json={"amount": 1}).status_code == 409

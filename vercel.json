@@ -1,5 +1,4 @@
 {
-  "runtime": "python3.12",
   "buildCommand": "pip install -r apps/api/requirements.txt",
   "env": {
     "PYTHONUNBUFFERED": "1"

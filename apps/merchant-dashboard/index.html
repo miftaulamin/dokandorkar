@@ -462,6 +462,75 @@
     .pf-size { grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 36px; } .pf-size .pf-sn { grid-column:2 / 4; } .pf-size .pf-x { grid-column:4; grid-row:1; } .pf-size label:not(.pf-sn) { grid-row:2; } .pf-size label:nth-of-type(2) { grid-column:2; } .pf-size label:nth-of-type(3) { grid-column:3; }
     .pf-bar { padding:9px 9px 9px 13px; gap:10px; } .pf-switch { font-size:13px; } .pf-save { min-width:128px; padding:9px 12px; }
   }
+  /* Shop settings (uses the cards, fields and bar of the product form) */
+  .ss-logo { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+  .ss-logo .pf-hint { margin-top:8px; }
+  .ss-pic { flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:92px; height:92px; border-radius:18px; overflow:hidden; background:var(--brand-soft); box-shadow:inset 0 0 0 1.5px var(--brand-line); color:var(--brand-dark); font-family:'Bricolage Grotesque',sans-serif; font-size:36px; font-weight:800; }
+  .ss-pic img { width:100%; height:100%; object-fit:contain; background:#fff; } .ss-pic.wait { font:700 12px 'Plus Jakarta Sans',sans-serif; }
+  .ss-up { position:relative; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:1.5px solid var(--brand); border-radius:10px; color:var(--brand-dark); font-size:13.5px; font-weight:700; cursor:pointer; } .ss-up:hover { background:var(--brand-soft); }
+  .ss-up input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; } .ss-up:focus-within { outline:3px solid var(--brand); outline-offset:2px; }
+  .ss-rm { min-height:44px; padding:0 12px; border:0; border-radius:10px; background:transparent; color:#b42318; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; } .ss-rm:hover { background:#fee4e2; } .ss-rm[hidden], #ss-wa[hidden] { display:none; }
+  .ss-state { font-size:13.5px; font-weight:700; color:#475467; }
+  .ss-card { padding:16px; border-radius:12px; background:#fff; } .ss-card .ss-pic { width:64px; height:64px; margin-bottom:11px; border-radius:14px; font-size:26px; }
+  .ss-card b { display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:800; line-height:1.25; overflow-wrap:anywhere; } .ss-card small { display:block; margin-top:3px; font-size:12.5px; line-height:1.45; color:#475467; overflow-wrap:anywhere; }
+  .ss-list { margin:14px 0 0; padding:12px 0 0; border-top:1px solid var(--line); list-style:none; } .ss-list li { font-size:13.5px; font-weight:600; line-height:1.45; overflow-wrap:anywhere; } .ss-list li + li { margin-top:9px; } .ss-list li span { display:block; font-size:12px; color:var(--muted); }
+  .ss-addr { white-space:pre-line; } .ss-none { margin-top:14px; font-size:13px; line-height:1.5; color:#475467; }
+  .ss-soon { margin:0 0 14px; } .ss .pf-2 { margin-bottom:4px; } .ss-ic, .ss .ss-ic { width:52px; height:52px; border-radius:12px; font-size:22px; } .ss-ic.wait { font-size:10px; }
+  .ss-sw { justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid var(--line); font-size:13px; font-weight:500; color:#475467; } .ss-sw b { display:block; font-size:14px; font-weight:700; color:var(--ink); } .ss-sw input { right:0; } .ss-sw:last-child { padding-bottom:0; }
+  @media (max-width:700px){ .ss-logo { align-items:flex-start; gap:13px; } .ss-pic { width:76px; height:76px; } }
+  /* Delivery charges (uses the cards, fields and bar of the product form) */
+  .dc-picks, .dc .pp-card:has(> .dc-pick) { min-width:0; }
+  .dc-pick { display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; font-size:13px; line-height:1.45; color:#475467; cursor:pointer; } .dc-pick b { display:block; font-size:14.5px; color:var(--ink); }
+  .dc-pick input { flex:0 0 20px; width:20px; height:20px; margin:1px 0 0; accent-color:var(--brand); } .dc-pick:hover { border-color:var(--brand-line); } .dc-pick:has(input:checked) { border-color:var(--brand); background:var(--brand-soft); } .dc-pick:has(input:focus-visible) { outline:3px solid var(--brand); outline-offset:2px; }
+  .dc [hidden] { display:none !important; } #dc-custom, #dc-steadfast { margin-top:16px; }
+  .dc-cost { margin-top:5px; font-size:12.5px; line-height:1.5; color:#475467; } .dc-cost:empty { display:none; } .dc-loss { font-weight:700; color:#b42318; }
+  .dc-row { display:grid; grid-template-columns:minmax(0,1fr) 130px 36px; align-items:center; gap:4px 10px; padding:10px 0; border-top:1px solid var(--line); } .dc-row .pf-f { margin:0; } .dc-row .pf-err, .dc-row .dc-cost { grid-column:1 / -1; margin-top:0; }
+  .dc-row input, .dc-row select { width:100%; min-width:0; min-height:44px; padding:9px 12px; border:1.5px solid #cfd4e2; border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:14.5px; } .dc-row input:focus, .dc-row select:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+  .dc-sub { margin:18px 0 0; font-size:14.5px; font-weight:800; } .dc-subhint { margin:3px 0 10px; } #dc-add { margin-top:4px; }
+  .dc-sf { display:grid; grid-template-columns:minmax(0,1fr) 190px; align-items:center; gap:8px 16px; padding:13px 0; border-top:1px solid var(--line); } .dc-sf .pf-f { margin:0; }
+  .dc-sf-info b { display:block; font-size:14px; line-height:1.35; color:var(--ink); } .dc-sf-info span { font-family:'Bricolage Grotesque',sans-serif; font-size:21px; font-weight:800; color:var(--brand-dark); }
+  .dc-src { margin-bottom:12px; } .dc-stale { margin-bottom:12px; padding:9px 12px; border-radius:10px; background:#fff4ec; color:#7a3c0d; } .dc-errbox .pf-err { margin:0 0 10px; } #dc-free-box { margin-top:12px; } .dc .ss-sw:first-of-type { border-top:0; padding-top:0; }
+  .dc .pf-side { display:block; } .dc-try .pf-f { margin-bottom:12px; } .dc-try .pf-card { padding:14px; } #dc-result strong { display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:30px; font-weight:800; line-height:1.2; color:var(--brand-dark); } #dc-result { font-size:13px; line-height:1.5; color:#475467; }
+  @media (max-width:1050px){ .dc .pf-side { position:static; } }
+  @media (max-width:480px){ .dc-sf { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:700px){ .dc-row { grid-template-columns:minmax(0,1fr) 96px 36px; } .dc-row input, .dc-row select { font-size:16px; } }
+  /* Homepage hero (uses the cards, fields and bar of the product form) */
+  .hb .pf-side { display:block; }
+  .hb [hidden] { display:none !important; }
+  .hb-hint { margin:0 0 10px; }
+  .hb-empty { margin:8px 0 14px; }
+  .hb-ban { display:grid; grid-template-columns:minmax(0,210px) minmax(0,1fr); gap:14px; padding:14px 0; border-top:1px solid var(--line); }
+  .hb-ban:first-child { border-top:0; padding-top:0; }
+  .hb-pic { border-radius:12px; overflow:hidden; border:1.5px solid var(--line); background:var(--brand-soft); align-self:start; }
+  .hb-pic img { display:block; width:100%; height:auto; }
+  .hb-pic.wait { display:flex; align-items:center; justify-content:center; min-height:110px; padding:12px; color:var(--brand-dark); font-size:12.5px; font-weight:700; text-align:center; }
+  .hb-acts { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .hb-acts .pp-more { min-height:36px; padding:0 11px; font-size:12.5px; }
+  .hb-acts .ss-rm { min-height:36px; padding:0 10px; font-size:12.5px; }
+  .hb-acts button:disabled, .hb button:disabled { opacity:.5; cursor:default; }
+  .hb-ban .pf-f { margin-bottom:10px; } .hb-ban .pf-f:last-child { margin-bottom:0; }
+  .hb-ban .hb-other { margin-top:-4px; }
+  .hb-warn { color:#7a3c0d; font-weight:700; }
+  .hb-side-warn { margin:0 0 10px; padding:9px 12px; border-radius:10px; background:#fff4ec; }
+  .hb-warn[hidden] { display:none !important; }
+  .hb-pv-label { margin:0 0 5px; font-size:11.5px; font-weight:700; color:#e0dbff; }
+  .hb-pv-label:not(:first-child) { margin-top:14px; }
+  .hb-pv { padding:8px; border-radius:12px; background:#fff; }
+  .hb-pv-phone { max-width:190px; margin:0 auto; padding:10px 8px; border-radius:22px; border:1.5px solid var(--brand-line); }
+  .hb-hero { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; }
+  .hb-hero.with-side { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  .hb-main, .hb-side { position:relative; overflow:hidden; border-radius:9px; border:1px solid var(--line); background:var(--brand-soft); }
+  .hb-main { width:100%; }
+  .hb-main img, .hb-side img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+  .hb-hero.with-side .hb-side { height:100%; }
+  .hb-pv-phone .hb-hero { grid-template-columns:minmax(0,1fr); }
+  .hb-pv-phone .hb-side { aspect-ratio:8 / 9; }
+  .hb-slide-note { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:8px; text-align:center; font-size:11px; line-height:1.4; color:#475467; }
+  .hb-dots { position:absolute; left:0; right:0; bottom:5px; z-index:1; display:flex; justify-content:center; gap:4px; }
+  .hb-dots i { display:block; width:6px; height:6px; border-radius:50%; border:1px solid var(--brand); background:rgba(255,255,255,.85); }
+  .hb-dots i.on { width:14px; border-radius:99px; border-color:#fff; background:var(--brand); }
+  @media (max-width:1050px){ .hb .pf-side { position:static; } }
+  @media (max-width:700px){ .hb-ban { grid-template-columns:minmax(0,1fr); } .hb-ban .hb-pic { max-width:260px; } }
   /* Products list (uses the strip, bar and sheet of the Orders list) */
   .pl .ol-tools { flex:0 1 430px; display:flex; gap:10px; }
   .pl .ol-tools .p-search { flex:1 1 0; min-width:0; }
@@ -707,25 +776,103 @@
     .mobilebar a.active { color: var(--brand); background: var(--brand-soft); }
     .page-title { font-size: 21px; }
   }
+
+  /* ===== Accounts and shops ===== */
+  body.booting .sidebar, body.booting .main, body.booting .mobilebar, body.booting .scrim, body.booting #toast { visibility: hidden; }
+  .auth { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 18px; background: var(--bg); overflow-y: auto; }
+  .auth[hidden] { display: none; }
+  .auth-card { width: 100%; max-width: 420px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 24px 22px; box-shadow: 0 16px 40px rgba(16,24,40,.12); }
+  .auth-logo { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; color: #101828; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; }
+  .auth-logo svg { width: 34px; height: 34px; flex: 0 0 34px; }
+  .auth-card h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: #101828; line-height: 1.2; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .auth-f { display: flex; flex-direction: column; margin-bottom: 14px; min-width: 0; }
+  .auth-f label { margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #344054; }
+  .auth-pw { position: relative; display: flex; align-items: center; min-width: 0; }
+  .auth-pw input { padding-right: 70px; }
+  .auth-card input, .auth-card select, .cp-dlg input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1.5px solid #cfd4e2; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+  .auth-card input:focus, .auth-card select:focus, .cp-dlg input:focus { outline: 0; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .auth-card [aria-invalid="true"], .cp-dlg [aria-invalid="true"] { border-color: #d92d20; }
+  .auth-eye { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--brand-dark); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .auth-eye:hover { background: var(--brand-soft); }
+  .auth-btn { width: 100%; justify-content: center; min-height: 46px; font-size: 14.5px; }
+  .auth-btn:disabled { opacity: .6; cursor: default; }
+  .auth-alt { display: block; width: 100%; margin-top: 10px; padding: 10px 6px; border: 0; background: transparent; color: var(--brand-dark); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: underline; }
+  .auth-links { margin-top: 14px; text-align: center; }
+  .auth-links .auth-alt { margin-top: 0; }
+  .auth-note { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--brand-soft); color: #344054; font-size: 13px; line-height: 1.45; }
+  .auth-note[hidden] { display: none; }
+  .auth-err { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fee4e2; color: #b42318; font-size: 13px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .auth-err:empty { display: none; }
+  .auth-hint { margin-top: 5px; font-size: 12.5px; color: #475467; }
+  .auth-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+  .auth-actions .auth-btn { flex: 1 1 130px; }
+  .auth-cancel { flex: 1 1 100px; min-height: 46px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: #344054; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .auth-cancel:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .auth-who { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: #475467; overflow-wrap: anywhere; }
+  .auth-who b { color: #101828; }
+  .auth-loading { padding: 10px 0; font-size: 13.5px; color: var(--muted); }
+  .boot { position: fixed; inset: 0; z-index: 250; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg); text-align: center; }
+  .boot[hidden] { display: none; }
+  .boot-msg { max-width: 360px; font-size: 14px; line-height: 1.5; color: #344054; }
+  .boot-msg button { margin-top: 14px; }
+  .brand { position: relative; display: block; padding: 0; }
+  .brandbtn { display: flex; align-items: center; gap: 11px; width: 100%; padding: 14px 10px 12px 16px; border: 0; background: transparent; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+  .brandbtn:hover { background: #faf9ff; }
+  .brandbtn:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+  .brandtxt { flex: 1; min-width: 0; display: block; }
+  .brand .shopname { display: block; min-height: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brandchev { flex: 0 0 15px; width: 15px; height: 15px; color: var(--faint); display: flex; }
+  .brandchev svg { width: 15px; height: 15px; }
+  .brandbtn[aria-expanded="true"] .brandchev { transform: rotate(180deg); }
+  .shopmenu { position: absolute; left: 9px; right: 9px; top: calc(100% + 2px); z-index: 140; padding: 6px; max-height: 70vh; overflow-y: auto; background: #fff; border: 1.5px solid var(--brand-line); border-radius: 12px; box-shadow: 0 14px 34px rgba(16,24,40,.18); }
+  .shopmenu[hidden] { display: none; }
+  .shopmenu-lab { padding: 6px 9px 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; color: var(--faint); }
+  .shopitem { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; padding: 6px 9px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #344054; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .shopitem:hover, .shopitem:focus-visible { background: var(--brand-soft); color: var(--brand-dark); outline: 0; }
+  .shopitem.danger { color: #b42318; }
+  .shopitem .shopav { flex: 0 0 27px; width: 27px; height: 27px; border-radius: 7px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 800; }
+  .shopitem .shopav img { width: 100%; height: 100%; object-fit: cover; }
+  .shopitem .shoptick { margin-left: auto; color: var(--brand); font-weight: 800; }
+  .shopmenu-sep, .usermenu-sep { height: 1px; margin: 5px 4px; background: var(--line); }
+  .usermenu-wrap { position: relative; }
+  .avatar { border: 0; padding: 0; font-family: inherit; }
+  .usermenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 140; width: min(250px, calc(100vw - 24px)); padding: 6px; background: #fff; border: 1.5px solid var(--brand-line); border-radius: 12px; box-shadow: 0 14px 34px rgba(16,24,40,.18); }
+  .usermenu[hidden] { display: none; }
+  .usermenu-info { padding: 8px 9px 7px; min-width: 0; }
+  .usermenu-info b { display: block; font-size: 13.5px; font-weight: 800; color: #101828; overflow-wrap: anywhere; }
+  .usermenu-info span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .cp-dlg { margin: auto; border: 0; padding: 0; background: #fff; border-radius: 16px; width: min(400px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 24px 60px rgba(16,24,40,.3); color: var(--ink); }
+  .cp-dlg::backdrop { background: rgba(16,24,40,.5); }
+  .cp-in { padding: 20px 18px 18px; }
+  .cp-in h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 800; color: #101828; margin-bottom: 14px; }
+  @media (max-width: 400px) {
+    .auth { padding: 12px; }
+    .auth-card { padding: 20px 16px; border-radius: 15px; }
+    .auth-card h2 { font-size: 20px; }
+  }
 </style>
 </head>
-<body>
+<body class="booting">
 
 <div class="scrim" id="scrim" onclick="toggleMenu(false)"></div>
 
 <aside class="sidebar" id="sidebar">
   <div class="brand">
-    <div class="logo">
-      <svg viewBox="0 0 100 100" aria-label="Dokandorkar logo">
-        <path fill="#3B1EFF" d="M22 14h30a32 32 0 0 1 0 64H38L22 14zm20 16 7.5 32H52a16 16 0 0 0 0-32H42z"/>
-        <circle cx="38" cy="88" r="6" fill="#3B1EFF"/>
-        <circle cx="66" cy="88" r="6" fill="#3B1EFF"/>
-      </svg>
-    </div>
-    <div>
-      <div class="shopname">FreshBazaar</div>
-      <div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>on Dokandorkar</div>
-    </div>
+    <button type="button" class="brandbtn" id="shopbtn" aria-haspopup="menu" aria-expanded="false" onclick="toggleShopMenu()">
+      <span class="logo">
+        <svg viewBox="0 0 100 100" aria-label="Dokandorkar logo">
+          <path fill="#3B1EFF" d="M22 14h30a32 32 0 0 1 0 64H38L22 14zm20 16 7.5 32H52a16 16 0 0 0 0-32H42z"/>
+          <circle cx="38" cy="88" r="6" fill="#3B1EFF"/>
+          <circle cx="66" cy="88" r="6" fill="#3B1EFF"/>
+        </svg>
+      </span>
+      <span class="brandtxt">
+        <span class="shopname"></span>
+        <span class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>on Dokandorkar</span>
+      </span>
+      <span class="brandchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="shopmenu" id="shopmenu" role="menu" hidden></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="upgrade"><b>Go Pro</b><p>Unlock custom domain, staff accounts &amp; full reports.</p><button>Upgrade plan</button></div>
@@ -746,7 +893,10 @@
     </div>
     <div class="sp"></div>
     <div class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
-    <div class="avatar">O</div>
+    <div class="usermenu-wrap">
+      <button type="button" class="avatar" id="avatarbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account" onclick="toggleAvatarMenu()"></button>
+      <div class="usermenu" id="avatarmenu" role="menu" hidden></div>
+    </div>
   </div>
   <div class="crumb" id="crumb"></div>
   <div class="page-title" id="title"></div>
@@ -757,6 +907,10 @@
 <div class="toast" id="toast"></div>
 
 <nav class="mobilebar" id="mobilebar"></nav>
+
+<div id="auth" class="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
+<div id="boot" class="boot" hidden></div>
+<dialog id="cp-dlg" class="cp-dlg" aria-labelledby="cp-title"></dialog>
 
 <script>
 // ---------- Icons (inline SVG) ----------
@@ -905,7 +1059,7 @@ function cardHtml(c, parentId){
     '<div class="cic">' + I[c.icon] + '</div><h3>' + c.name + '</h3><p>' + c.desc + '</p></a>';
 }
 function render(){
-  if (productFormBlocksLeaving()) return;
+  if (productFormBlocksLeaving() || shopSettingsBlocksLeaving() || deliveryBlocksLeaving() || bannersBlocksLeaving()) return;
   var parts = (location.hash || '#/overview').replace(/^#\//,'').split('/');
   var head = parts[0] || 'overview';
   var sel = null; ALL.forEach(function(x){ if (x.id === head) sel = x; });
@@ -939,6 +1093,9 @@ function render(){
     var card = null;
     sel.sections.forEach(function(sec){ sec.cards.forEach(function(c){ if (c.slug === parts[1]) card = c; }); });
     if (!card && parts[1] === DESIGN_HERO.slug) card = DESIGN_HERO;
+    if (card && card.slug === 'shop-settings') { renderShopSettings(); return; }
+    if (card && card.slug === 'delivery') { renderDelivery(); return; }
+    if (card && card.slug === 'hero') { renderHeroBanners(); return; }
     if (card) {
       showPage('Shop Admin › ' + sel.name + ' › ' + card.name, card.name, card.desc,
         placeholder(card.icon, card.name, 'This screen design comes next — includes:', card.subs, '#/' + sel.id, 'Back to ' + sel.name),
@@ -962,11 +1119,12 @@ function render(){
 /* ===== Products page (functional frontend, demo data) ===== */
 /* ===== API client — talks to the FastAPI backend on the same origin ===== */
 var API_BASE = '';
-function api(path, opts){
+function apiRequest(path, opts, isAuth){
   opts = opts || {};
   var conf = { method: opts.method || 'GET', headers: {} };
   if (opts.body !== undefined) { conf.headers['Content-Type'] = 'application/json'; conf.body = JSON.stringify(opts.body); }
   if (opts.form) conf.body = opts.form;
+  if (!isAuth && CUR_SHOP !== null && CUR_SHOP !== undefined) conf.headers['X-Shop-Id'] = String(CUR_SHOP);
   return fetch(API_BASE + path, conf).then(function(r){
     if (r.status === 204) return null;
     return r.text().then(function(txt){
@@ -978,13 +1136,27 @@ function api(path, opts){
           else if (Array.isArray(data.detail) && data.detail[0]) {
             var d0 = data.detail[0];
             msg = ((d0.loc && d0.loc[d0.loc.length - 1]) ? d0.loc[d0.loc.length - 1] + ': ' : '') + (d0.msg || 'Validation failed');
+            if (isAuth) msg = d0.type === 'string_too_short' ? 'Use at least 8 characters for the password.'
+              : d0.type === 'string_too_long' ? 'That is too long. Make it shorter.'
+              : String(d0.msg || 'Check what you wrote.').replace(/^Value error, /, '');
           }
         }
-        var e = new Error(msg); e.status = r.status; throw e;
+        var e = new Error(msg); e.status = r.status;
+        if (!isAuth) {
+          if (r.status === 401) panelUnauthorized();
+          else if (r.status === 403) panelForbidden();
+        }
+        throw e;
       }
       return data;
     });
   }, function(){ throw new Error('API unreachable — is the FastAPI server running?'); });
+}
+function api(path, opts){
+  return apiRequest(path, opts || {}, String(path).indexOf('/api/auth/') === 0);
+}
+function authApi(path, opts){
+  return apiRequest(path, opts || {}, true);
 }
 function uploadImage(file){
   var fd = new FormData(); fd.append('file', file);
@@ -2262,7 +2434,7 @@ function productFormBlocksLeaving() {
   if (window.__pfBeforeUnload) return;
   window.__pfBeforeUnload = true;
   window.addEventListener('beforeunload', function (e) {
-    if (pfState && pfState.dirty && pfEl('pf')) { e.preventDefault(); e.returnValue = ''; }
+    if (pfState && pfState.dirty && pfEl('pf') && !window.__dkLeaving) { e.preventDefault(); e.returnValue = ''; }
   });
 })();
 function backToProductsList(){
@@ -2817,7 +2989,11 @@ function odAge(iso){
   var days = Math.floor(hrs / 24);
   return days + 'd' + (hrs % 24 ? ' ' + (hrs % 24) + 'h' : '');
 }
-function odReceiptUrl(o){ return 'freshbazaar.dokandorkar.app/orders/ORD-' + encodeURIComponent(o.order_no); }
+function odReceiptUrl(o){
+  var slug = (SHOP && SHOP.slug) ? String(SHOP.slug) : '';
+  if (!slug) { var sh = findShop(CUR_ME, CUR_SHOP); if (sh && sh.slug) slug = String(sh.slug); }
+  return slug + '.dokandorkar.app/orders/ORD-' + encodeURIComponent(o.order_no);
+}
 function odZoneOf(city){ return city === 'Dhaka' ? 'Dhaka' : (city === 'Chattogram' ? 'Chattogram' : 'Other districts'); }
 /* The order page: one question to answer, a cash memo, a sticky note and the story so far. */
 var _odDlg = null, _odBusy = false, _odVisit = 0;
@@ -2889,8 +3065,8 @@ function odMemoHtml(o){
       '<span class="odm-amt">' + fmtTk(it.price * it.qty) + '</span></div>';
   }).join('') || '<p class="odm-none">No products on this order yet.</p>';
   return '<section class="odm" aria-label="Order memo"><div class="odm-paper">' +
-    '<div class="odm-top"><div><div class="odm-shop">FreshBazaar</div><div class="odm-kind">Cash memo</div></div><div class="odm-no"><b>No. ' + escH(o.order_no) + '</b>' + fmtOrderDateTime(o.created_at) + '</div></div>' +
-    '<div class="odm-to"><div class="odm-who"><span class="odm-lab">Send to</span><b>' + escH(o.customer_name) + '</b><span>' + escH(o.customer_phone) + '</span><span>' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</span>' +
+    '<div class="odm-top"><div><div class="odm-shop shopname">' + escH(shopName()) + '</div><div class="odm-kind">Cash memo</div></div><div class="odm-no"><b>No. ' + escH(o.order_no) + '</b>' + fmtOrderDateTime(o.created_at) + '</div></div>' +
+    '<div class="odm-to"><div class="odm-who"><span class="odm-lab">Send to</span><b>' + escH(o.customer_name) + '</b><span>' + escH(o.customer_phone) + '</span>' + (o.customer_email ? '<span>' + escH(o.customer_email) + '</span>' : '') + '<span>' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</span>' +
         '<button type="button" class="odm-link" onclick="openOdDlg(\'customer\')">Change name, address or delivery</button></div>' +
       '<div class="odm-reach"><a href="tel:' + escH(odPhone(o)) + '">' + OD_ICONS.phone + 'Call</a><a class="wa" href="https://wa.me/' + escH(odWa(o)) + '" target="_blank" rel="noopener">' + OD_ICONS.wa + 'WhatsApp</a></div></div>' +
     '<div class="odm-lines">' + lines + '</div>' +
@@ -3132,7 +3308,7 @@ function printOrderReceipt(){
   var paid = o.paid_amount || 0, due = Math.max(0, o.total - paid);
   var closed = o.status === 'cancelled' ? 'Cancelled' : (o.status === 'returned' ? 'Returned' : '');
   w.document.write('<!doctype html><html><head><title>Receipt #' + escH(o.order_no) + '</title><style>body{font-family:Arial,Helvetica,sans-serif;color:#101828;padding:28px;max-width:640px;margin:0 auto}h1{font-size:20px;margin:0 0 2px}p{font-size:12px;color:#555;margin:2px 0}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}th,td{padding:7px 6px;border-bottom:1px solid #ddd;text-align:left}th{font-size:10px;text-transform:uppercase;color:#555}.tot{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}.tot.big{font-weight:bold;font-size:16px;border-top:2px solid #101828;margin-top:6px;padding-top:8px}.muted{color:#555;font-size:11.5px}</style></head><body>' +
-    '<h1>FreshBazaar — Order #' + escH(o.order_no) + (closed ? ' (' + closed + ')' : '') + '</h1><p>' + fmtOrderDateTime(o.created_at) + '</p>' +
+    '<h1>' + escH(shopName()) + ' — Order #' + escH(o.order_no) + (closed ? ' (' + closed + ')' : '') + '</h1><p>' + fmtOrderDateTime(o.created_at) + '</p>' +
     '<p><b>' + escH(o.customer_name) + '</b> · ' + escH(o.customer_phone) + '<br>' + escH(o.customer_address) + (o.city ? ', ' + escH(o.city) : '') + '</p>' +
     '<table><thead><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div style="margin-top:14px;max-width:260px;margin-left:auto">' +
@@ -3144,7 +3320,7 @@ function printOrderReceipt(){
       (closed ? '' : '<div class="tot"><span>Amount due</span><span>' + fmtTk(due) + '</span></div>') +
     '</div>' +
     (o.note ? '<p class="muted" style="margin-top:14px"><b>Customer note:</b> ' + escH(o.note) + '</p>' : '') +
-    '<p class="muted" style="margin-top:22px">Thank you for shopping with FreshBazaar.</p>' +
+    '<p class="muted" style="margin-top:22px">Thank you for shopping with ' + escH(shopName()) + '.</p>' +
     '</body></html>');
   w.document.close(); w.focus();
   setTimeout(function(){ try { w.print(); } catch (e) {} }, 250);
@@ -4093,6 +4269,2689 @@ function showCategoryProducts(id){
   location.hash = '#/products';
 }
 
+/* ===== Shop settings (#/manage-shop/shop-settings) ===== */
+var SHOP = null;
+function shopName(){ return (SHOP && SHOP.name) || document.querySelector('.shopname').textContent; }
+var ssState = null;
+var ssLoadReq = null;
+var ssFields = ['name', 'tagline', 'logo', 'phone', 'whatsapp', 'email', 'address', 'hours',
+  'icon', 'business_type', 'language', 'show_sold', 'ask_email', 'promo_box', 'policy_tick'];
+var ssKinds = ['Beauty and cosmetics', 'Hair care', 'Clothing and fashion', 'Shoes and bags', 'Jewellery', 'Gadgets and electronics',
+  'Food and groceries', 'Health', 'Baby and toys', 'Home and kitchen', 'Books and stationery', 'Something else'];
+var ssSwitches = [
+  ['show_sold', 'Show how many were sold', 'Customers see “120 sold” on a product.'],
+  ['ask_email', 'Ask for an email when ordering', 'Most customers only give a phone number.'],
+  ['promo_box', 'Promo code box', 'Customers can type a discount code when they order.'],
+  ['policy_tick', 'Customer must accept your policies', 'A box to tick before the order can be sent.']
+];
+var ssPics = { logo: { pic: 'ss-pic', rm: 'ss-rm', word: 'logo' }, icon: { pic: 'ss-icpic', rm: 'ss-icrm', word: 'icon' } };
+
+function ssShow(html) {
+  showPage('Shop Admin › My Website & Growth › Shop Settings', 'Shop Settings',
+    'Your shop’s name, logo and contact details. Customers see these.', html, 'manage-shop');
+}
+
+/* ---------- value helpers (same cleaning rules as the API) ---------- */
+function ssSquash(v) { return pfTrim(v).replace(/\s+/g, ' '); }
+
+function ssDigits(v) {
+  return pfStr(v).replace(/[০-৯]/g, function (ch) { return String('০১২৩৪৫৬৭৮৯'.indexOf(ch)); });
+}
+
+function ssPhoneClean(v) {
+  var s = ssDigits(v).replace(/[\s\-.()]/g, '');
+  if (s.indexOf('+880') === 0) s = '0' + s.slice(4);
+  else if (s.indexOf('00880') === 0) s = '0' + s.slice(5);
+  else if (s.indexOf('880') === 0) s = '0' + s.slice(3);
+  return s;
+}
+
+function ssPhoneOk(v) { return /^01[3-9]\d{8}$/.test(ssPhoneClean(v)); }
+
+function ssEmailOk(v) {
+  return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v);
+}
+
+function ssCleanShop(s) {
+  s = s || {};
+  var phone = pfTrim(s.phone);
+  return {
+    name: pfTrim(s.name), tagline: pfTrim(s.tagline), logo: pfTrim(s.logo), phone: phone,
+    whatsapp: pfTrim(s.whatsapp) || phone, email: pfTrim(s.email), address: pfTrim(s.address), hours: pfTrim(s.hours),
+    icon: pfTrim(s.icon), business_type: pfTrim(s.business_type), language: s.language === 'en' ? 'en' : 'bn',
+    show_sold: !!s.show_sold, ask_email: !!s.ask_email, promo_box: !!s.promo_box, policy_tick: !!s.policy_tick
+  };
+}
+
+function ssSameShop(a, b) {
+  if (!a || !b) return false;
+  for (var i = 0; i < ssFields.length; i++) {
+    if (pfStr(a[ssFields[i]]) !== pfStr(b[ssFields[i]])) return false;
+  }
+  return true;
+}
+
+/* ---------- public: keep the shop name in the dashboard in step ---------- */
+function applyShop(shop) {
+  shop = shop || {};
+  window.SHOP = shop;
+  var name = shop.name == null ? '' : String(shop.name);
+  var els = document.querySelectorAll('.shopname');
+  for (var i = 0; i < els.length; i++) els[i].textContent = name;
+  if (CUR_ME && CUR_ME.shops) {
+    for (var j = 0; j < CUR_ME.shops.length; j++) {
+      var s = CUR_ME.shops[j];
+      if (String(s.id) === String(CUR_SHOP)) {
+        s.name = name;
+        if (shop.logo !== undefined) s.logo = shop.logo;
+        if (shop.slug !== undefined) s.slug = shop.slug;
+      }
+    }
+  }
+  renderShopMenu();
+}
+
+/* ---------- public: load and draw the page ---------- */
+function renderShopSettings() {
+  var target = '#/manage-shop/shop-settings';
+  var req = {};
+  ssState = null;
+  ssLoadReq = req;
+  ssShow('<p class="ss-loading">Loading…</p>');
+  api('/api/shop').then(function (shop) {
+    if (ssLoadReq !== req || location.hash !== target) return;
+    shop = shop || {};
+    applyShop(shop);
+    ssBuild(shop);
+  }, function (err) {
+    if (ssLoadReq !== req || location.hash !== target) return;
+    ssShow('<div class="emptybox"><b>Couldn’t load your shop details</b>' +
+      escH((err && err.message) || 'Something went wrong.') +
+      '<button type="button" class="pl-retry" onclick="renderShopSettings()">Try again</button></div>');
+  });
+}
+
+/* ---------- page HTML ---------- */
+function ssHtmlNameCard(d) {
+  return '<section class="pp-card"><h3>Name and logo</h3>' +
+    '<div class="ss-logo"><div class="ss-pic" id="ss-pic"></div><div>' +
+    '<label class="ss-up">Upload logo<input type="file" id="s-logo" accept="image/jpeg,image/png,image/webp"></label>' +
+    '<button type="button" class="ss-rm" id="ss-rm">Remove</button>' +
+    '<p class="pf-hint">A square picture looks best. JPG, PNG or WebP, up to 8 MB.</p>' +
+    '<p class="pf-err" id="e-s-logo" role="alert"></p></div></div>' +
+    pfInputField('s-name', 'Shop name', 'text', d.name, ' placeholder="e.g. FreshBazaar" maxlength="120"') +
+    pfInputField('s-tagline', 'Short line about your shop (optional)', 'text', d.tagline,
+      ' placeholder="e.g. Real hair care, sent all over Bangladesh" maxlength="160"') +
+    '</section>';
+}
+
+function ssHtmlContactCard(d, same) {
+  return '<section class="pp-card"><h3>Contact</h3>' +
+    pfInputField('s-phone', 'Phone number', 'tel', d.phone,
+      ' inputmode="tel" placeholder="01712345678" maxlength="30"') +
+    '<label class="pf-check"><input type="checkbox" id="s-same"' + (same ? ' checked' : '') +
+    '>WhatsApp is the same number</label>' +
+    '<div id="ss-wa"' + (same ? ' hidden' : '') + '>' +
+    pfInputField('s-whatsapp', 'WhatsApp number', 'tel', d.whatsapp,
+      ' inputmode="tel" placeholder="01712345678" maxlength="30"') +
+    '</div>' +
+    pfInputField('s-email', 'Email (optional)', 'email', d.email, ' placeholder="name@gmail.com" maxlength="200"') +
+    '</section>';
+}
+
+function ssHtmlAddressCard(d) {
+  return '<section class="pp-card"><h3>Address and hours</h3>' +
+    pfTextareaField('s-address', 'Shop address', d.address,
+      ' rows="3" placeholder="House, road, area, city" maxlength="500"') +
+    pfInputField('s-hours', 'Opening hours (optional)', 'text', d.hours,
+      ' placeholder="e.g. Every day, 10 am to 10 pm" maxlength="160"') +
+    '</section>';
+}
+
+function ssOption(value, label, cur) {
+  return '<option value="' + escH(value) + '"' + (value === cur ? ' selected' : '') + '>' + escH(label) + '</option>';
+}
+
+function ssHtmlWebsiteCard(d) {
+  var kinds = ssKinds.slice(), opts = ssOption('', 'Choose one', d.business_type), i;
+  if (d.business_type && kinds.indexOf(d.business_type) < 0) kinds.push(d.business_type);
+  for (i = 0; i < kinds.length; i++) opts += ssOption(kinds[i], kinds[i], d.business_type);
+  return '<section class="pp-card"><h3>Your website</h3>' +
+    '<p class="pp-note ss-soon">Your customer website is not open yet. We save these choices for it.</p>' +
+    '<div class="pf-2"><div class="pf-f"><label for="s-business_type">What do you sell?</label><select id="s-business_type">' + opts + '</select></div>' +
+    '<div class="pf-f"><label for="s-language">Website language</label><select id="s-language">' +
+    ssOption('bn', 'বাংলা (Bangla)', d.language) + ssOption('en', 'English', d.language) + '</select></div></div>' +
+    '<div class="ss-logo"><div class="ss-pic ss-ic" id="ss-icpic"></div><div>' +
+    '<label class="ss-up">Upload icon<input type="file" id="s-icon" accept="image/jpeg,image/png,image/webp"></label>' +
+    '<button type="button" class="ss-rm" id="ss-icrm">Remove</button>' +
+    '<p class="pf-hint">The small picture on the browser tab. Without one, your logo is used.</p>' +
+    '<p class="pf-err" id="e-s-icon" role="alert"></p></div></div>' +
+    ssSwitches.map(function (w) {
+      return '<label class="pf-switch ss-sw"><span><b>' + w[1] + '</b>' + w[2] + '</span><input type="checkbox" role="switch" id="s-' + w[0] + '"' +
+        (d[w[0]] ? ' checked' : '') + '><i></i></label>';
+    }).join('') + '</section>';
+}
+
+function ssFormHtml(d, same) {
+  return '<form id="ss" class="pf ss" novalidate onsubmit="ssSave(); return false">' +
+    '<a class="pp-back" href="#/manage-shop">← Back</a>' +
+    '<div class="pf-cols"><div class="pf-col">' +
+    ssHtmlNameCard(d) + ssHtmlContactCard(d, same) + ssHtmlAddressCard(d) + ssHtmlWebsiteCard(d) +
+    '</div><aside class="pf-side"><h3>How customers will see it</h3><div id="ss-preview"></div></aside></div>' +
+    '<div class="pf-bar"><span class="ss-state" id="ss-state" role="status"></span>' +
+    '<button type="submit" class="btn-primary pf-save" id="ss-save">Save changes</button></div>' +
+    '</form>';
+}
+
+function ssBuild(shop) {
+  var d = ssCleanShop(shop);
+  var same = d.whatsapp === '' || d.whatsapp === d.phone;
+  ssState = {
+    hash: location.hash, saved: d, logo: d.logo, icon: d.icon, up: { logo: 0, icon: 0 }, seq: { logo: 0, icon: 0 },
+    busy: false, dirty: false, savedOnce: false, errors: {}
+  };
+  ssShow(ssFormHtml(d, same));
+  ssBind();
+  ssDrawPics();
+  ssSync();
+}
+
+/* ---------- events ---------- */
+function ssBind() {
+  var form = pfEl('ss');
+  if (!form || form.ssBound) return;
+  form.ssBound = true;
+  form.addEventListener('input', ssOnInput);
+  form.addEventListener('change', ssOnChange);
+  Object.keys(ssPics).forEach(function (kind) {
+    pfEl('s-' + kind).addEventListener('change', function () { ssPicked(kind, this); });
+    pfEl(ssPics[kind].rm).addEventListener('click', function () { ssPicRemove(kind); });
+  });
+}
+
+function ssOnChange(e) {
+  var t = e.target || e.srcElement;
+  if (!t || t.type === 'file') return;
+  ssOnInput(e);
+}
+
+function ssOnInput(e) {
+  var st = ssState, t = e.target || e.srcElement;
+  if (!st || !t || !t.getAttribute || t.type === 'file') return;
+  if (t.id) ssClearError(t.id);
+  if (t.id === 's-same') {
+    ssSyncWa();
+    if (pfChecked('s-same')) ssClearError('s-whatsapp');
+  }
+  if (t.id === 's-name') ssDrawPics();
+  ssSync();
+}
+
+function ssSyncWa() {
+  var box = pfEl('ss-wa');
+  if (box) box.hidden = pfChecked('s-same');
+}
+
+/* ---------- logo and browser icon ---------- */
+function ssFirst(name) { return (Array.from(name)[0] || '').toUpperCase(); }
+
+function ssDrawPics() { ssDrawPic('logo'); ssDrawPic('icon'); }
+
+function ssDrawPic(kind) {
+  var st = ssState, k = ssPics[kind], pic = pfEl(k.pic), rm = pfEl(k.rm), input = pfEl('s-' + kind), url, img;
+  if (!st || !pic) return;
+  url = st[kind] || (kind === 'icon' ? st.logo : '');
+  pic.classList.toggle('wait', st.up[kind] > 0);
+  if (st.up[kind] > 0) {
+    pic.textContent = 'Uploading…';
+  } else if (url) {
+    img = pic.querySelector('img');
+    if (!img) { pic.innerHTML = '<img alt="">'; img = pic.firstChild; }
+    if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+  } else {
+    pic.textContent = ssFirst(ssSquash(pfVal('s-name')));
+  }
+  if (rm) rm.hidden = !st[kind];
+  if (input) input.parentNode.firstChild.nodeValue = (st[kind] ? 'Change ' : 'Upload ') + k.word;
+}
+
+function ssPicError(kind, msg) {
+  var err = pfEl('e-s-' + kind);
+  if (err) err.textContent = msg;
+}
+
+function ssPicked(kind, input) {
+  var st = ssState, file = input.files && input.files[0], seq;
+  if (!st || !file) return;
+  input.value = '';
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+    ssPicError(kind, 'Choose a JPG, PNG or WebP picture.');
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    ssPicError(kind, 'This picture is bigger than 8 MB. Choose a smaller one.');
+    return;
+  }
+  ssPicError(kind, '');
+  seq = ++st.seq[kind];
+  st.up[kind]++;
+  ssDrawPics();
+  uploadImage(file).then(function (url) {
+    if (ssState !== st) return;
+    st.up[kind]--;
+    if (seq === st.seq[kind]) st[kind] = pfStr(url);
+    ssDrawPics();
+    ssSync();
+  }, function (err) {
+    if (ssState !== st) return;
+    st.up[kind]--;
+    ssDrawPics();
+    ssPicError(kind, 'Couldn’t upload it: ' + (err && err.message ? err.message : 'try again') + '.');
+  });
+}
+
+function ssPicRemove(kind) {
+  var st = ssState, input = pfEl('s-' + kind);
+  if (!st || !st[kind]) return;
+  st[kind] = '';
+  ssPicError(kind, '');
+  ssDrawPics();
+  ssSync();
+  if (input) input.focus();
+}
+
+/* ---------- errors and checks ---------- */
+function ssClearError(id) {
+  var err = pfEl('e-' + id), input = pfEl(id);
+  if (err) err.textContent = '';
+  if (input) input.removeAttribute('aria-invalid');
+  if (ssState && ssState.errors) delete ssState.errors[id];
+}
+
+function ssClearAllErrors() {
+  var errs = document.querySelectorAll('#ss .pf-err'), bad = document.querySelectorAll('#ss [aria-invalid]'), i;
+  if (ssState) ssState.errors = {};
+  for (i = 0; i < errs.length; i++) errs[i].textContent = '';
+  for (i = 0; i < bad.length; i++) bad[i].removeAttribute('aria-invalid');
+}
+
+function ssErrors() {
+  var errs = {}, same = pfChecked('s-same'), email = pfTrim(pfVal('s-email'));
+  if (pfTrim(pfVal('s-name')) === '') errs['s-name'] = 'Write your shop name.';
+  if (pfTrim(pfVal('s-phone')) !== '' && !ssPhoneOk(pfVal('s-phone'))) {
+    errs['s-phone'] = 'Write an 11-digit number, like 01712345678.';
+  }
+  if (!same) {
+    if (pfTrim(pfVal('s-whatsapp')) === '') errs['s-whatsapp'] = 'Write the WhatsApp number, or tick the box above.';
+    else if (!ssPhoneOk(pfVal('s-whatsapp'))) errs['s-whatsapp'] = 'Write an 11-digit number, like 01712345678.';
+  }
+  if (email !== '' && !ssEmailOk(email)) errs['s-email'] = 'Check the email, like name@gmail.com.';
+  return errs;
+}
+
+function ssShowErrors(errs, focusFirst) {
+  ssClearAllErrors();
+  var first = null, key, input, err, msg;
+  for (key in errs) {
+    if (!Object.prototype.hasOwnProperty.call(errs, key)) continue;
+    msg = pfStr(errs[key]);
+    if (ssState) ssState.errors[key] = msg;
+    input = pfEl(key);
+    err = pfEl('e-' + key);
+    if (err) err.textContent = msg;
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      if (!first) first = input;
+    }
+  }
+  if (focusFirst && first) first.focus();
+}
+
+/* ---------- preview and state ---------- */
+function ssPreviewHtml(d) {
+  var name = pfStr(d.name), logo = pfStr(d.logo), rows = '', count = 0;
+  var pic = logo ? '<img alt="" src="' + escH(logo) + '">' : escH(ssFirst(name));
+  var html = '<div class="ss-card"><div class="ss-head"><span class="ss-pic">' + pic + '</span>' +
+    '<b>' + escH(name || 'Your shop name') + '</b><small>' + escH(pfStr(d.tagline)) + '</small></div>';
+  if (pfStr(d.phone) !== '') { rows += '<li><span>Phone</span>' + escH(d.phone) + '</li>'; count++; }
+  if (pfStr(d.whatsapp) !== '') { rows += '<li><span>WhatsApp</span>' + escH(d.whatsapp) + '</li>'; count++; }
+  if (pfStr(d.email) !== '') { rows += '<li><span>Email</span>' + escH(d.email) + '</li>'; count++; }
+  if (pfStr(d.address) !== '') { rows += '<li><span>Address</span><p class="ss-addr">' + escH(d.address) + '</p></li>'; count++; }
+  if (pfStr(d.hours) !== '') { rows += '<li><span>Open</span>' + escH(d.hours) + '</li>'; count++; }
+  if (count) html += '<ul class="ss-list">' + rows + '</ul>';
+  else html += '<p class="ss-none">Add a phone number so customers can reach you.</p>';
+  return html + '</div>';
+}
+
+function ssRead() {
+  var st = ssState || {}, same = pfChecked('s-same');
+  var phone = ssPhoneClean(pfVal('s-phone'));
+  return {
+    name: ssSquash(pfVal('s-name')), tagline: ssSquash(pfVal('s-tagline')), logo: pfStr(st.logo),
+    phone: phone, whatsapp: same ? phone : ssPhoneClean(pfVal('s-whatsapp')),
+    email: pfTrim(pfVal('s-email')), address: pfTrim(pfVal('s-address')), hours: ssSquash(pfVal('s-hours')),
+    icon: pfStr(st.icon), business_type: pfVal('s-business_type'), language: pfVal('s-language'),
+    show_sold: pfChecked('s-show_sold'), ask_email: pfChecked('s-ask_email'),
+    promo_box: pfChecked('s-promo_box'), policy_tick: pfChecked('s-policy_tick')
+  };
+}
+
+function ssSync() {
+  var st = ssState, cur, stateEl, prev;
+  if (!st || !pfEl('ss')) return;
+  cur = ssRead();
+  st.dirty = !ssSameShop(cur, st.saved);
+  stateEl = pfEl('ss-state');
+  prev = pfEl('ss-preview');
+  if (stateEl) stateEl.textContent = st.dirty ? 'Not saved yet' : (st.savedOnce ? 'Saved' : '');
+  if (prev) prev.innerHTML = ssPreviewHtml(cur);
+}
+
+/* ---------- save ---------- */
+function ssRaw() {
+  return {
+    name: pfVal('s-name'), tagline: pfVal('s-tagline'), phone: pfVal('s-phone'),
+    same: pfChecked('s-same') ? '1' : '', whatsapp: pfVal('s-whatsapp'), email: pfVal('s-email'),
+    address: pfVal('s-address'), hours: pfVal('s-hours'), choices: JSON.stringify(ssRead())
+  };
+}
+
+function ssSameRaw(a, b) {
+  if (!a || !b) return false;
+  for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k) && pfStr(a[k]) !== pfStr(b[k])) return false;
+  return true;
+}
+
+function ssFill(d) {
+  var st = ssState, map, ids, i, el, same, cb;
+  if (!st) return;
+  map = { 's-name': d.name, 's-tagline': d.tagline, 's-phone': d.phone, 's-whatsapp': d.whatsapp,
+    's-email': d.email, 's-address': d.address, 's-hours': d.hours };
+  ids = ['s-name', 's-tagline', 's-phone', 's-whatsapp', 's-email', 's-address', 's-hours'];
+  for (i = 0; i < ids.length; i++) { el = pfEl(ids[i]); if (el) el.value = pfStr(map[ids[i]]); }
+  same = d.whatsapp === '' || d.whatsapp === d.phone;
+  cb = pfEl('s-same');
+  if (cb) cb.checked = same;
+  ssSyncWa();
+  st.logo = d.logo;
+  st.icon = d.icon;
+  ssClearAllErrors();
+  ssDrawPics();
+}
+
+function ssSaveDone(st, saved, snap) {
+  var clean = ssCleanShop(saved), btn;
+  st.busy = false;
+  applyShop(saved);
+  toast('Shop details saved ✓');
+  if (ssState === st) {
+    st.saved = clean;
+    st.savedOnce = true;
+    if (ssSameRaw(snap, ssRaw())) ssFill(clean);
+    ssSync();
+  }
+  btn = pfEl('ss-save');
+  if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+}
+
+function ssSaveFailed(st, err) {
+  var btn;
+  st.busy = false;
+  if (ssState === st) {
+    btn = pfEl('ss-save');
+    if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+  }
+  toast('Not saved: ' + (err && err.message ? err.message : 'Unknown error'));
+}
+
+function ssSave() {
+  var st = ssState, errs, snap, btn;
+  if (!st || st.busy || !pfEl('ss')) return;
+  if (st.up.logo || st.up.icon) { toast('Wait a moment, the picture is still uploading.'); return; }
+  errs = ssErrors();
+  if (Object.keys(errs).length) { ssShowErrors(errs, true); return; }
+  snap = ssRaw();
+  btn = pfEl('ss-save');
+  st.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  api('/api/shop', { method: 'PUT', body: ssRead() }).then(function (saved) {
+    if (!saved || typeof saved !== 'object') { ssSaveFailed(st, new Error('The server sent an empty reply.')); return; }
+    ssSaveDone(st, saved, snap);
+  }, function (err) {
+    ssSaveFailed(st, err);
+  });
+}
+
+/* ---------- public: leaving guard (same behaviour as the product form) ---------- */
+function shopSettingsBlocksLeaving() {
+  if (!pfEl('ss') || !ssState) return false;
+  if (location.hash === ssState.hash) return !!ssState.dirty;
+  if (!ssState.dirty && !ssState.busy) { ssState = null; return false; }
+  if (window.confirm('Leave without saving? Your changes will be lost.')) { ssState = null; return false; }
+  location.hash = ssState.hash;
+  return true;
+}
+
+(function () {
+  if (window.ssBeforeUnload) return;
+  window.ssBeforeUnload = true;
+  window.addEventListener('beforeunload', function (e) {
+    if (ssState && ssState.dirty && pfEl('ss') && !window.__dkLeaving) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+/* ===== Delivery charges (#/manage-shop/delivery) ===== */
+var dcState = null;
+var dcLoadReq = null;
+var dcRoute = '#/manage-shop/delivery';
+var dcWeights = [500, 1000, 2000, 3000, 5000];
+var dcWeightLabels = { 500: 'Up to half a kg', 1000: '1 kg', 2000: '2 kg', 3000: '3 kg', 5000: '5 kg' };
+var dcMaxSpecial = 64;
+var dcMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/* ---------- small helpers ---------- */
+function dcNum(v) {
+  if (v === null || v === undefined || v === '') return null;
+  var n = Number(v);
+  return isFinite(n) ? n : null;
+}
+
+function dcIsDhakaCity(s) { return s === 'Dhaka City'; }
+
+function dcLanes(sender) {
+  if (!sender) return [];
+  return dcIsDhakaCity(sender)
+    ? ['inside_dhaka', 'dhaka_to_sub', 'dhaka_to_outside']
+    : ['same_district', 'to_dhaka', 'between_districts'];
+}
+
+function dcLaneName(lane, sender) {
+  if (lane === 'same_district') return 'Inside ' + sender;
+  if (lane === 'to_dhaka') return 'Dhaka City';
+  if (lane === 'between_districts') return 'All other districts';
+  if (lane === 'inside_dhaka') return 'Inside Dhaka City';
+  if (lane === 'dhaka_to_sub') return 'Gazipur, Narayanganj and Dhaka Sub-Urban';
+  if (lane === 'dhaka_to_outside') return 'All other districts';
+  return lane;
+}
+
+function dcWeightVal() {
+  var n = parseInt(pfVal('d-weight'), 10);
+  return dcWeights.indexOf(n) >= 0 ? n : 500;
+}
+
+function dcRateKey(sender, weight) { return pfStr(sender) + '|' + pfStr(weight); }
+
+function dcMode() {
+  return (pfEl('d-mode-steadfast') && pfEl('d-mode-steadfast').checked) ? 'steadfast' : 'custom';
+}
+
+function dcSameLabel(sender) { return sender ? 'Inside ' + sender : 'Inside your district'; }
+
+function dcHasOption(sel, val) {
+  for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === val) return true;
+  return false;
+}
+
+function dcDayMonth(v) {
+  var s = pfStr(v), m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s), mo, d;
+  if (m) {
+    mo = parseInt(m[2], 10) - 1;
+    if (mo >= 0 && mo < 12) return parseInt(m[3], 10) + ' ' + dcMonths[mo];
+  }
+  d = new Date(s);
+  if (s !== '' && !isNaN(d.getTime())) return d.getDate() + ' ' + dcMonths[d.getMonth()];
+  return '25 Dec';
+}
+
+/* ---------- values (same cleaning rules as the API) ---------- */
+function dcParsePrice(v) {
+  var s = pfTrim(ssDigits(v).replace(/,/g, ''));
+  if (!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  if (n < 0 || n > 10000) return null;
+  return n;
+}
+
+function dcParseFree(v) {
+  var s = pfTrim(ssDigits(v).replace(/,/g, ''));
+  if (!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  if (n < 1 || n > 1000000) return null;
+  return n;
+}
+
+function dcParseAmount(v) {
+  var s = pfTrim(ssDigits(v).replace(/,/g, ''));
+  if (!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  return isFinite(n) ? n : null;
+}
+
+function dcCleanSettings(raw) {
+  raw = raw || {};
+  var s = (raw.settings && typeof raw.settings === 'object' && raw.mode === undefined) ? raw.settings : raw;
+  var mode = s.mode === 'steadfast' ? 'steadfast' : 'custom';
+  var from = pfStr(s.from_district), w = dcNum(s.weight_g);
+  var same = dcNum(s.same_fee), other = dcNum(s.other_fee);
+  var out = {
+    mode: mode, from_district: from, weight_g: dcWeights.indexOf(w) >= 0 ? w : 500,
+    same_fee: (same !== null && same >= 0 && same <= 10000) ? same : 60,
+    other_fee: (other !== null && other >= 0 && other <= 10000) ? other : 120,
+    special: [], fixes: {}, free_over: 0,
+    same_days: pfStr(s.same_days).slice(0, 40), other_days: pfStr(s.other_days).slice(0, 40)
+  };
+  var list = Array.isArray(s.special) ? s.special : [], seen = {}, i, it, d, f;
+  for (i = 0; i < list.length; i++) {
+    it = list[i] || {};
+    d = pfStr(it.district); f = dcNum(it.fee);
+    if (d === '' || d === from || seen[d] || f === null || f < 0 || f > 10000) continue;
+    seen[d] = true;
+    out.special.push({ district: d, fee: f });
+  }
+  var fixes = (s.fixes && typeof s.fixes === 'object') ? s.fixes : {}, lanes = dcLanes(from), v;
+  for (i = 0; i < lanes.length; i++) {
+    v = dcNum(fixes[lanes[i]]);
+    if (v !== null && v >= 0 && v <= 10000) out.fixes[lanes[i]] = v;
+  }
+  var fo = dcNum(s.free_over);
+  out.free_over = (fo !== null && fo >= 0) ? Math.floor(fo) : 0;
+  return out;
+}
+
+function dcEnsureDistricts(list, d) {
+  var out = [], i, names = [], name;
+  list = Array.isArray(list) ? list : [];
+  for (i = 0; i < list.length; i++) {
+    if (typeof list[i] === 'string' && list[i] !== '' && names.indexOf(list[i]) < 0) { names.push(list[i]); out.push(list[i]); }
+  }
+  if (d) {
+    name = d.from_district;
+    if (name && names.indexOf(name) < 0) { names.push(name); out.push(name); }
+    for (i = 0; i < (d.special || []).length; i++) {
+      name = d.special[i].district;
+      if (name && names.indexOf(name) < 0) { names.push(name); out.push(name); }
+    }
+  }
+  return out;
+}
+
+/* ---------- Steadfast prices ---------- */
+function dcCleanRates(data, sender, weight, key) {
+  var src = (data && Array.isArray(data.rates)) ? data.rates : [], list = [], i, j, r, lane, charge, ds;
+  for (i = 0; i < src.length; i++) {
+    r = src[i] || {};
+    lane = pfStr(r.lane); charge = dcNum(r.charge);
+    if (lane === '' || charge === null) continue;
+    ds = [];
+    if (Array.isArray(r.districts)) for (j = 0; j < r.districts.length; j++) ds.push(pfStr(r.districts[j]));
+    list.push({ lane: lane, charge: charge, districts: ds });
+  }
+  return {
+    key: key, from_district: sender, weight_g: weight,
+    fetched_at: (data && data.fetched_at) || '', stale: !!(data && data.stale), rates: list
+  };
+}
+
+function dcRatesMap(rates) {
+  var m = {}, i, list;
+  if (!rates || !rates.rates) return m;
+  list = rates.rates;
+  for (i = 0; i < list.length; i++) m[list[i].lane] = list[i].charge;
+  return m;
+}
+
+function dcCurrentRates(sender, weight) {
+  var st = dcState;
+  if (!st || !st.rates || !sender) return null;
+  return st.rateKey === dcRateKey(sender, weight) ? st.rates : null;
+}
+
+/* Which Steadfast group a customer district belongs to. The saved rates carry
+   the district lists; the names are only a fallback while prices are loading. */
+function dcLaneOf(sender, target, rates) {
+  var i, list;
+  if (!sender || !target) return '';
+  if (rates && rates.rates) {
+    list = rates.rates;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].districts && list[i].districts.indexOf(target) >= 0) return list[i].lane;
+    }
+  }
+  if (dcIsDhakaCity(sender)) {
+    if (target === 'Dhaka City') return 'inside_dhaka';
+    if (target === 'Gazipur' || target === 'Narayanganj' || target === 'Dhaka Sub-Urban' || target === 'Dhaka Suburban') return 'dhaka_to_sub';
+    return 'dhaka_to_outside';
+  }
+  if (target === sender) return 'same_district';
+  if (target === 'Dhaka City') return 'to_dhaka';
+  return 'between_districts';
+}
+
+/* ---------- last saved values, used for a hidden part ---------- */
+function dcSavedSpecial(saved, sender) {
+  var out = [], seen = {}, list = (saved && saved.special) || [], i, it, d, f;
+  for (i = 0; i < list.length; i++) {
+    it = list[i] || {};
+    d = pfStr(it.district); f = dcNum(it.fee);
+    if (d === '' || d === sender || seen[d] || f === null || f < 0 || f > 10000) continue;
+    seen[d] = true;
+    out.push({ district: d, fee: f });
+  }
+  return out;
+}
+
+function dcSavedFixesFor(saved, sender) {
+  var out = {}, lanes, i, lane, n;
+  if (!saved || !sender || saved.from_district !== sender) return out;
+  lanes = dcLanes(sender);
+  for (i = 0; i < lanes.length; i++) {
+    lane = lanes[i];
+    n = dcNum(saved.fixes ? saved.fixes[lane] : null);
+    if (n === null || n < 0 || n > 10000) continue;
+    out[lane] = n;
+  }
+  return out;
+}
+
+/* ---------- page HTML ---------- */
+function dcShow(html) {
+  showPage('Shop Admin › My Website & Growth › Delivery Charges', 'Delivery Charges',
+    'What customers pay for delivery. Orders you already have do not change.', html, 'manage-shop');
+}
+
+function dcPriceField(id, label, value, placeholder, hintId) {
+  return '<div class="pf-f"><label for="' + id + '" id="dc-lbl-' + id + '">' + escH(label) + '</label>' +
+    '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" placeholder="' + escH(placeholder) +
+    '" value="' + escH(pfStr(value)) + '">' +
+    (hintId ? '<p class="dc-cost" id="' + hintId + '"></p>' : '') +
+    '<p class="pf-err" id="e-' + id + '" role="alert"></p></div>';
+}
+
+function dcRowOptions(selected, sender, used) {
+  var opts = '<option value="">Choose district</option>', list = dcState ? dcState.districts : [], i, name;
+  for (i = 0; i < list.length; i++) {
+    name = list[i];
+    if (name === selected || (name !== sender && used.indexOf(name) < 0)) opts += ssOption(name, name, selected);
+  }
+  return opts;
+}
+
+function dcRowHtml(key, district, fee, sender, used) {
+  var k = escH(key);
+  return '<div class="dc-row" data-row="' + k + '">' +
+    '<select id="d-sd-' + k + '" aria-label="District">' + dcRowOptions(pfStr(district), pfStr(sender), used || []) + '</select>' +
+    '<input id="d-sf-' + k + '" type="text" inputmode="numeric" autocomplete="off" placeholder="Tk" aria-label="Price in Taka" value="' + escH(pfStr(fee)) + '">' +
+    '<button type="button" class="pf-x" aria-label="Remove" onclick="dcRemoveRow(\'' + k + '\')">×</button>' +
+    '<p class="pf-err" id="e-d-sd-' + k + '" role="alert"></p>' +
+    '<p class="pf-err" id="e-d-sf-' + k + '" role="alert"></p>' +
+    '<p class="dc-cost" id="dc-cost-sd-' + k + '"></p>' +
+    '</div>';
+}
+
+/* Steadfast part of card 2, in three pieces so a refresh never rebuilds the
+   rows (and never steals focus from) while the owner types a price there:
+   status = waiting / error, rows = lane prices, foot = date / stale note.
+   Called while the form is built (before it is in the page), so the sender
+   and weight are passed in rather than read from the page. */
+function dcSteadfastParts(sender, weight) {
+  var st = dcState, parts = { status: '', rows: '', foot: '' };
+  if (!st) return parts;
+  if (!sender) { parts.status = '<p class="pf-hint">Choose your district above first.</p>'; return parts; }
+  var key = dcRateKey(sender, weight);
+  var rates = (st.rates && st.rateKey === key) ? st.rates : null;
+  var waiting = !!st.rateLoading, err = pfStr(st.rateError), i, r, fixMap, fix;
+  if (waiting) parts.status += '<p class="pf-hint dc-wait" role="status">Getting Steadfast’s prices…</p>';
+  if (err) {
+    parts.status += '<div class="dc-errbox"><p class="pf-err" role="alert">' + escH(err) + '</p>' +
+      '<button type="button" class="pp-more" id="dc-retry" onclick="dcFetchRates(true)">Try again</button></div>';
+  }
+  if (rates && rates.rates.length) {
+    fixMap = st.fixBy[sender] || {};
+    parts.rows = '<div class="dc-sfs">';
+    for (i = 0; i < rates.rates.length; i++) {
+      r = rates.rates[i];
+      fix = fixMap[r.lane] !== undefined && fixMap[r.lane] !== null ? pfStr(fixMap[r.lane]) : '';
+      parts.rows += '<div class="dc-sf" data-lane="' + escH(r.lane) + '">' +
+        '<div class="dc-sf-info"><b>' + escH(dcLaneName(r.lane, sender)) + '</b> <span>' + escH(fmtTk(r.charge)) + '</span></div>' +
+        '<div class="pf-f"><label for="d-fix-' + escH(r.lane) + '">Your price, if different</label>' +
+        '<input id="d-fix-' + escH(r.lane) + '" type="text" inputmode="numeric" autocomplete="off" placeholder="' + escH(pfStr(r.charge)) + '" value="' + escH(fix) + '">' +
+        '<p class="pf-err" id="e-d-fix-' + escH(r.lane) + '" role="alert"></p></div>' +
+        '</div>';
+    }
+    parts.rows += '</div>';
+    parts.foot = '<p class="pf-hint dc-src">From Steadfast’s public price list, checked on ' + escH(dcDayMonth(rates.fetched_at)) + '. ' +
+      '<button type="button" class="odm-link" id="dc-check" onclick="dcFetchRates(true)">Check again</button></p>';
+    if (rates.stale) parts.foot += '<p class="pf-hint dc-stale">Steadfast did not answer just now. These are the last saved prices.</p>';
+  }
+  if (!rates && !waiting && !err) parts.status += '<p class="pf-hint dc-wait" role="status">Getting Steadfast’s prices…</p>';
+  return parts;
+}
+
+function dcSteadfastInner(sender, weight) {
+  var p = dcSteadfastParts(sender, weight);
+  return '<div id="dc-sf-status">' + p.status + '</div><div id="dc-sf-body">' + p.rows + '</div><div id="dc-sf-foot">' + p.foot + '</div>';
+}
+
+function dcHtmlParcels(d) {
+  var list = dcState.districts, opts = ssOption('', 'Choose your district', d.from_district), wopts = '', i, w;
+  for (i = 0; i < list.length; i++) opts += ssOption(list[i], list[i], d.from_district);
+  for (i = 0; i < dcWeights.length; i++) {
+    w = dcWeights[i];
+    wopts += ssOption(String(w), dcWeightLabels[w], String(d.weight_g));
+  }
+  return '<section class="pp-card"><h3>Your parcels</h3><div class="pf-2">' +
+    '<div class="pf-f"><label for="d-from">Which district do you send from?</label><select id="d-from">' + opts + '</select>' +
+    '<p class="pf-err" id="e-d-from" role="alert"></p></div>' +
+    '<div class="pf-f"><label for="d-weight">How heavy is a usual parcel?</label><select id="d-weight">' + wopts + '</select>' +
+    '<p class="pf-err" id="e-d-weight" role="alert"></p></div>' +
+    '</div></section>';
+}
+
+function dcHtmlPay(d) {
+  var st = dcState, sender = d.from_district, rows = '', used = [], i, key;
+  for (i = 0; i < d.special.length; i++) {
+    key = 'r' + (++st.rowSeq);
+    rows += dcRowHtml(key, d.special[i].district, d.special[i].fee, sender, used);
+    used.push(d.special[i].district);
+  }
+  var custom = dcPriceField('d-same', dcSameLabel(sender), d.same_fee, '60', 'dc-cost-same') +
+    dcPriceField('d-other', 'Everywhere else', d.other_fee, '120', 'dc-cost-other') +
+    '<h4 class="dc-sub">Special areas</h4>' +
+    '<p class="pf-hint dc-subhint">Add a district only if you charge it a different price.</p>' +
+    '<div id="dc-rows">' + rows + '</div>' +
+    '<button type="button" class="pp-more" id="dc-add" onclick="dcAddRow()">+ Add a special area</button>';
+  return '<section class="pp-card"><h3>What customers pay</h3>' +
+    '<div class="dc-picks" role="radiogroup" aria-label="How you set delivery prices">' +
+    '<label class="dc-pick"><input type="radio" name="d-mode" id="d-mode-custom" value="custom"' + (d.mode === 'custom' ? ' checked' : '') + '><span><b>My own prices</b>You decide what each area costs.</span></label>' +
+    '<label class="dc-pick"><input type="radio" name="d-mode" id="d-mode-steadfast" value="steadfast"' + (d.mode === 'steadfast' ? ' checked' : '') + '><span><b>Use Steadfast prices</b>Filled in from Steadfast’s price list.</span></label>' +
+    '</div>' +
+    '<div id="dc-custom"' + (d.mode === 'custom' ? '' : ' hidden') + '>' + custom + '</div>' +
+    '<div id="dc-steadfast"' + (d.mode === 'steadfast' ? '' : ' hidden') + '>' + dcSteadfastInner(sender, d.weight_g) + '</div>' +
+    '<p class="pp-note">Steadfast also keeps about 1% of the cash it collects. That is your cost. Customers never pay it.</p>' +
+    '</section>';
+}
+
+function dcHtmlFree(d) {
+  var on = d.free_over > 0;
+  return '<section class="pp-card"><h3>Free delivery</h3>' +
+    '<label class="pf-switch ss-sw"><span><b>Free delivery on big orders</b>You pay the courier for these orders.</span><input type="checkbox" role="switch" id="d-free"' + (on ? ' checked' : '') + '><i></i></label>' +
+    '<div id="dc-free-box"' + (on ? '' : ' hidden') + '>' +
+    pfInputField('d-free-over', 'Free when the order is at least (Tk)', 'text', on ? d.free_over : '',
+      ' inputmode="numeric" autocomplete="off" placeholder="1000"') +
+    '</div></section>';
+}
+
+function dcHtmlDays(d) {
+  return '<section class="pp-card"><h3>Delivery time (optional)</h3><div class="pf-2">' +
+    pfInputField('d-same-days', 'Inside your district', 'text', d.same_days, ' placeholder="e.g. 1 to 2 days" maxlength="40" autocomplete="off"') +
+    pfInputField('d-other-days', 'Everywhere else', 'text', d.other_days, ' placeholder="e.g. 2 to 4 days" maxlength="40" autocomplete="off"') +
+    '</div></section>';
+}
+
+function dcTryHtml(d) {
+  var list = dcState.districts, def = d.from_district || 'Dhaka City', opts = '', i;
+  if (list.indexOf(def) < 0) def = d.from_district ? '' : (list[0] || '');
+  for (i = 0; i < list.length; i++) opts += ssOption(list[i], list[i], def);
+  return '<div class="pf-f"><label for="t-district">Customer’s district</label><select id="t-district">' + opts + '</select></div>' +
+    '<div class="pf-f"><label for="t-total">Order amount (Tk)</label><input id="t-total" type="text" inputmode="numeric" autocomplete="off" placeholder="500" value="500"></div>' +
+    '<div id="dc-result" aria-live="polite"></div>';
+}
+
+function dcFormHtml(d) {
+  return '<form id="dc" class="pf dc" novalidate onsubmit="dcSave(); return false">' +
+    '<a class="pp-back" href="#/manage-shop">← Back</a>' +
+    '<div class="pf-cols"><div class="pf-col">' +
+    dcHtmlParcels(d) + dcHtmlPay(d) + dcHtmlFree(d) + dcHtmlDays(d) +
+    '</div><aside class="pf-side dc-try"><h3>Try it</h3><div class="pf-card">' + dcTryHtml(d) + '</div></aside></div>' +
+    '<div class="pf-bar"><span class="ss-state" id="dc-state" role="status"></span>' +
+    '<button type="submit" class="btn-primary pf-save" id="dc-save">Save changes</button></div>' +
+    '</form>';
+}
+
+/* ---------- public: load and draw the page ---------- */
+function renderDelivery() {
+  var req = {};
+  dcState = null;
+  dcLoadReq = req;
+  dcShow('<p class="ss-loading">Loading…</p>');
+  api('/api/delivery').then(function (data) {
+    if (dcLoadReq !== req || location.hash !== dcRoute) return;
+    dcBuild(data || {});
+  }, function (err) {
+    if (dcLoadReq !== req || location.hash !== dcRoute) return;
+    dcShow('<div class="emptybox"><b>Couldn’t load delivery charges</b>' +
+      escH((err && err.message) || 'Something went wrong.') +
+      '<button type="button" class="pl-retry" onclick="renderDelivery()">Try again</button></div>');
+  });
+}
+
+function dcInitFixes(sender, fixes) {
+  var st = dcState, lanes = dcLanes(sender), i, out = {};
+  if (!sender) return;
+  for (i = 0; i < lanes.length; i++) {
+    out[lanes[i]] = (fixes && fixes[lanes[i]] !== undefined && fixes[lanes[i]] !== null) ? String(fixes[lanes[i]]) : '';
+  }
+  st.fixBy[sender] = out;
+}
+
+function dcBuild(raw) {
+  var d = dcCleanSettings(raw);
+  var districts = dcEnsureDistricts(raw.districts, d);
+  dcState = {
+    hash: location.hash, saved: d, districts: districts,
+    busy: false, dirty: false, savedOnce: false, errors: {},
+    rates: null, rateKey: '', rateLoading: false, rateError: '', rateSeq: 0,
+    sfStatus: '', sfRows: '', sfFoot: '', sfRefocus: false,
+    fixBy: {}, rowSeq: 0, senderSeen: d.from_district, weightSeen: String(d.weight_g), modeSeen: d.mode,
+    tryTouched: false
+  };
+  dcInitFixes(d.from_district, d.fixes);
+  dcShow(dcFormHtml(d));
+  dcCacheSf(d.from_district, d.weight_g);
+  dcBind();
+  dcDrawLabels();
+  dcSyncFree();
+  dcUpdateAddBtn();
+  if (d.from_district) dcFetchRates(false);
+  else dcDrawRates();
+}
+
+/* ---------- events ---------- */
+function dcBind() {
+  var form = pfEl('dc');
+  if (!form || form.dcBound) return;
+  form.dcBound = true;
+  form.addEventListener('input', dcOnEdit);
+  form.addEventListener('change', dcOnEdit);
+}
+
+/* Text boxes fire "input"; selects, radios and switches fire both. Each branch
+   below either only redraws or ignores a second call for the same value. */
+function dcOnEdit(e) {
+  var st = dcState, t = e.target || e.srcElement, id, sender, lane;
+  if (!st || !t || !t.getAttribute) return;
+  id = t.id || '';
+  /* Try it: never part of what is saved */
+  if (id === 't-district') { st.tryTouched = true; dcDrawPreview(); return; }
+  if (id === 't-total') { dcDrawPreview(); return; }
+  if (t.name === 'd-mode') { dcOnMode(); return; }
+  if (id) dcClearError(id);
+  if (id === 'd-from') { dcOnSender(); return; }
+  if (id === 'd-weight') { dcOnWeight(); return; }
+  if (id === 'd-free') { dcSyncFree(); dcSync(); return; }
+  if (id === 'd-free-over') { dcSync(); return; }
+  if (id === 'd-same' || id === 'd-other') { dcDrawCosts(); dcSync(); return; }
+  if (id.indexOf('d-sd-') === 0) { dcDrawCosts(); dcSync(); return; }
+  if (id.indexOf('d-sf-') === 0) { dcDrawCosts(); dcSync(); return; }
+  if (id.indexOf('d-fix-') === 0) {
+    sender = pfVal('d-from');
+    lane = id.slice(6);
+    if (sender) {
+      if (!st.fixBy[sender]) st.fixBy[sender] = {};
+      st.fixBy[sender][lane] = t.value;
+    }
+    dcSync();
+    return;
+  }
+  if (id === 'd-same-days' || id === 'd-other-days') { dcSync(); return; }
+}
+
+function dcOnSender() {
+  var st = dcState, sender = pfVal('d-from'), rows, i, td, want;
+  if (sender === st.senderSeen) return;
+  st.senderSeen = sender;
+  if (sender && !st.fixBy[sender]) {
+    if (st.saved.from_district === sender) dcInitFixes(sender, st.saved.fixes);
+    else st.fixBy[sender] = {};
+  }
+  /* Special rows stay as they are; only stale district errors are cleared. */
+  rows = document.querySelectorAll('#dc-rows .dc-row');
+  for (i = 0; i < rows.length; i++) dcClearError('d-sd-' + rows[i].getAttribute('data-row'));
+  dcDrawLabels();
+  td = pfEl('t-district');
+  if (td && !st.tryTouched) {
+    want = sender || 'Dhaka City';
+    if (!dcHasOption(td, want)) want = sender ? '' : (td.options.length ? td.options[0].value : '');
+    td.value = want;
+  }
+  dcFetchRates(false);
+}
+
+function dcOnWeight() {
+  var st = dcState, w = dcWeightVal();
+  if (w === st.weightSeen) return;
+  st.weightSeen = w;
+  dcFetchRates(false);
+}
+
+function dcOnMode() {
+  var st = dcState, m = dcMode(), c, s;
+  if (m === st.modeSeen) return;
+  st.modeSeen = m;
+  c = pfEl('dc-custom');
+  s = pfEl('dc-steadfast');
+  if (c) c.hidden = m !== 'custom';
+  if (s) s.hidden = m !== 'steadfast';
+  dcClearAllErrors();
+  dcDrawRates();
+}
+
+/* ---------- labels, switch, special rows ---------- */
+function dcDrawLabels() {
+  var lbl = pfEl('dc-lbl-d-same'), s;
+  if (!lbl) return;
+  s = dcSameLabel(pfVal('d-from'));
+  if (lbl.textContent !== s) lbl.textContent = s;
+}
+
+function dcSyncFree() {
+  var box = pfEl('dc-free-box');
+  if (box) box.hidden = !pfChecked('d-free');
+}
+
+function dcUsedDistricts(exceptKey) {
+  var out = [], rows = document.querySelectorAll('#dc-rows .dc-row'), i, sel;
+  for (i = 0; i < rows.length; i++) {
+    if (exceptKey && rows[i].getAttribute('data-row') === exceptKey) continue;
+    sel = rows[i].querySelector('select');
+    if (sel && sel.value) out.push(sel.value);
+  }
+  return out;
+}
+
+function dcNextRowKey() {
+  var st = dcState, key, rows, i, found;
+  do {
+    key = 'r' + (++st.rowSeq);
+    rows = document.querySelectorAll('#dc-rows .dc-row');
+    found = false;
+    for (i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-row') === key) found = true;
+  } while (found);
+  return key;
+}
+
+function dcUpdateAddBtn() {
+  var btn = pfEl('dc-add');
+  if (btn) btn.hidden = document.querySelectorAll('#dc-rows .dc-row').length >= dcMaxSpecial;
+}
+
+function dcAddRow() {
+  var st = dcState, box = pfEl('dc-rows'), key, sel;
+  if (!st || !box) return;
+  if (document.querySelectorAll('#dc-rows .dc-row').length >= dcMaxSpecial) return;
+  key = dcNextRowKey();
+  box.insertAdjacentHTML('beforeend', dcRowHtml(key, '', '', pfVal('d-from'), dcUsedDistricts('')));
+  dcUpdateAddBtn();
+  dcDrawCosts();
+  dcSync();
+  sel = pfEl('d-sd-' + key);
+  if (sel) sel.focus();
+}
+
+function dcRemoveRow(key) {
+  var st = dcState, rows, i, add;
+  if (!st) return;
+  rows = document.querySelectorAll('#dc-rows .dc-row');
+  for (i = 0; i < rows.length; i++) {
+    if (rows[i].getAttribute('data-row') === key) {
+      rows[i].parentNode.removeChild(rows[i]);
+      break;
+    }
+  }
+  dcUpdateAddBtn();
+  dcDrawCosts();
+  dcSync();
+  add = pfEl('dc-add');
+  if (add) add.focus();
+}
+
+/* ---------- Steadfast prices: load and draw ---------- */
+function dcFetchRates(refresh) {
+  var st = dcState, sender, weight, key, seq, url;
+  if (!st) return;
+  sender = pfVal('d-from');
+  weight = dcWeightVal();
+  key = dcRateKey(sender, weight);
+  seq = ++st.rateSeq;
+  if (!sender) {
+    st.rates = null; st.rateKey = ''; st.rateLoading = false; st.rateError = '';
+    dcDrawRates();
+    return;
+  }
+  if (st.rateKey !== key) { st.rates = null; st.rateKey = key; }
+  st.rateLoading = true;
+  st.rateError = '';
+  dcDrawRates();
+  url = '/api/delivery/steadfast?from_district=' + encodeURIComponent(sender) +
+    '&weight_g=' + encodeURIComponent(weight) + (refresh ? '&refresh=true' : '');
+  api(url).then(function (data) {
+    if (dcState !== st || seq !== st.rateSeq) return;
+    var r = dcCleanRates(data, sender, weight, key);
+    st.rateLoading = false;
+    if (!r.rates.length) {
+      st.rateError = 'Steadfast did not answer. Try again in a minute, or use your own prices.';
+    } else {
+      st.rates = r;
+      st.rateError = '';
+    }
+    dcDrawRates();
+  }, function (err) {
+    if (dcState !== st || seq !== st.rateSeq) return;
+    st.rateLoading = false;
+    st.rateError = (err && err.message) ? err.message : 'Steadfast did not answer. Try again in a minute, or use your own prices.';
+    dcDrawRates();
+  });
+}
+
+/* Swap one piece of the Steadfast box, and only when its HTML really changed.
+   A button that had focus (Try again / Check again) gets it back. */
+function dcSwapSf(id, html, old) {
+  var box, active, keep, again;
+  if (html === old) return html;
+  box = pfEl(id);
+  if (!box) return old;
+  active = document.activeElement;
+  keep = '';
+  if (active && active.tagName === 'BUTTON' && active.id && box.contains(active)) keep = active.id;
+  box.innerHTML = html;
+  if (keep) {
+    again = pfEl(keep);
+    /* Try again is replaced by Check again once the prices arrive; when the
+       prices come a moment later, the new button is focused then. */
+    if (!again && keep === 'dc-retry') {
+      again = pfEl('dc-check');
+      if (!again && dcState) dcState.sfRefocus = true;
+    }
+    if (again) again.focus();
+  } else if (id === 'dc-sf-foot' && dcState && dcState.sfRefocus) {
+    dcState.sfRefocus = false;
+    active = document.activeElement;
+    if ((!active || active === document.body) && pfEl('dc-check')) pfEl('dc-check').focus();
+  }
+  return html;
+}
+
+function dcCacheSf(sender, weight) {
+  var st = dcState, p = dcSteadfastParts(sender, weight);
+  st.sfStatus = p.status;
+  st.sfRows = p.rows;
+  st.sfFoot = p.foot;
+}
+
+/* The special rows and every typed field are left alone here. */
+function dcDrawRates() {
+  var st = dcState, parts;
+  if (!st) return;
+  if (pfEl('dc-steadfast')) {
+    parts = dcSteadfastParts(pfVal('d-from'), dcWeightVal());
+    /* rows and foot first, so "Check again" exists before "Try again" goes away */
+    st.sfRows = dcSwapSf('dc-sf-body', parts.rows, st.sfRows);
+    st.sfFoot = dcSwapSf('dc-sf-foot', parts.foot, st.sfFoot);
+    st.sfStatus = dcSwapSf('dc-sf-status', parts.status, st.sfStatus);
+  }
+  dcDrawCosts();
+  dcSync();
+}
+
+/* ---------- "Steadfast takes…" hints under the custom prices ---------- */
+function dcSetCost(elId, fee, rate) {
+  var el = pfEl(elId), loss, txt;
+  if (!el) return;
+  if (fee === null || rate === null) {
+    if (el.textContent !== '') el.textContent = '';
+    el.classList.remove('dc-loss');
+    return;
+  }
+  loss = fee < rate;
+  txt = 'Steadfast takes ' + fmtTk(rate) + ' from you' + (loss ? ', so you lose ' + fmtTk(rate - fee) : '') + '.';
+  if (el.textContent !== txt) el.textContent = txt;
+  el.classList.toggle('dc-loss', loss);
+}
+
+function dcDrawCosts() {
+  var st = dcState, sender, weight, rates, rmap, fee, lane, rate, rows, i, key, sel, inp, dist, l;
+  if (!st) return;
+  sender = pfVal('d-from');
+  weight = dcWeightVal();
+  rates = dcCurrentRates(sender, weight);
+  rmap = dcRatesMap(rates);
+  fee = dcParsePrice(pfVal('d-same'));
+  lane = dcIsDhakaCity(sender) ? 'inside_dhaka' : 'same_district';
+  rate = (sender && rmap[lane] !== undefined) ? rmap[lane] : null;
+  dcSetCost('dc-cost-same', fee, rate);
+  fee = dcParsePrice(pfVal('d-other'));
+  lane = dcIsDhakaCity(sender) ? 'dhaka_to_outside' : 'between_districts';
+  rate = (sender && rmap[lane] !== undefined) ? rmap[lane] : null;
+  dcSetCost('dc-cost-other', fee, rate);
+  rows = document.querySelectorAll('#dc-rows .dc-row');
+  for (i = 0; i < rows.length; i++) {
+    key = rows[i].getAttribute('data-row');
+    sel = pfEl('d-sd-' + key);
+    inp = pfEl('d-sf-' + key);
+    if (!sel || !inp) continue;
+    dist = sel.value;
+    fee = dcParsePrice(inp.value);
+    if (!sender || !rates || !dist || dist === sender || fee === null) {
+      dcSetCost('dc-cost-sd-' + key, null, null);
+      continue;
+    }
+    l = dcLaneOf(sender, dist, rates);
+    rate = (l && rmap[l] !== undefined) ? rmap[l] : null;
+    dcSetCost('dc-cost-sd-' + key, fee, rate);
+  }
+}
+
+/* ---------- Try it: the same rules as GET /api/delivery/quote ---------- */
+function dcSpecialAt(target, sender) {
+  var rows = document.querySelectorAll('#dc-rows .dc-row'), i, key, sel, inp, fee;
+  if (!target || (sender !== '' && target === sender)) return null;
+  for (i = 0; i < rows.length; i++) {
+    key = rows[i].getAttribute('data-row');
+    sel = pfEl('d-sd-' + key);
+    inp = pfEl('d-sf-' + key);
+    if (!sel || !inp || sel.value !== target) continue;
+    fee = dcParsePrice(inp.value);
+    if (fee !== null) return fee;
+  }
+  return null;
+}
+
+function dcPreviewHtml() {
+  var st = dcState, sender = pfVal('d-from'), weight = dcWeightVal(), mode = dcMode(), target = pfVal('t-district');
+  var rates = dcCurrentRates(sender, weight), rmap = dcRatesMap(rates);
+  var subtotal = dcParseAmount(pfVal('t-total'));
+  var sameFee = dcParsePrice(pfVal('d-same')), otherFee = dcParsePrice(pfVal('d-other'));
+  var special, customFee, lane, rate, fixMap, fix, fee, freeOn, freeOver, free, days, cost, cash, owner, html;
+  if (subtotal === null) subtotal = 0;
+  if (sameFee === null) sameFee = 0;
+  if (otherFee === null) otherFee = 0;
+  special = dcSpecialAt(target, sender);
+  customFee = special !== null ? special : ((sender !== '' && target === sender) ? sameFee : otherFee);
+  lane = dcLaneOf(sender, target, rates);
+  rate = (lane && rmap[lane] !== undefined) ? rmap[lane] : null;
+  fixMap = (sender && st.fixBy[sender]) || {};
+  fix = null;
+  if (lane && fixMap[lane] !== undefined && fixMap[lane] !== null && pfTrim(pfStr(fixMap[lane])) !== '') fix = dcParsePrice(fixMap[lane]);
+  if (mode === 'steadfast') fee = fix !== null ? fix : (rate !== null ? rate : customFee);
+  else fee = customFee;
+  freeOn = pfChecked('d-free');
+  freeOver = freeOn ? dcParseFree(pfVal('d-free-over')) : null;
+  free = !!(freeOver !== null && freeOver > 0 && subtotal >= freeOver);
+  days = (sender !== '' && target === sender) ? pfTrim(pfVal('d-same-days')) : pfTrim(pfVal('d-other-days'));
+  cost = fix !== null ? fix : rate;
+  cash = Math.floor(subtotal / 100);
+  owner = cost !== null
+    ? 'Steadfast takes ' + fmtTk(cost) + ' from you, plus about ' + fmtTk(cash) + ' for collecting the cash.'
+    : 'Steadfast’s price for this area is not known yet.';
+  html = '<p>Customer pays for delivery</p><strong>' + (free ? 'Free' : escH(fmtTk(fee))) + '</strong>';
+  if (days !== '') html += '<p>Delivery time: ' + escH(days) + '</p>';
+  html += '<p>' + escH(owner) + '</p>';
+  return html;
+}
+
+function dcDrawPreview() {
+  var box = pfEl('dc-result'), html;
+  if (!box) return;
+  html = dcPreviewHtml();
+  if (box.dcHtml !== html) { box.innerHTML = html; box.dcHtml = html; }
+}
+
+/* ---------- what the form says now ---------- */
+function dcReadRows() {
+  var rows = document.querySelectorAll('#dc-rows .dc-row'), list = [], dirtyList = [], bad = false, seen = {};
+  var i, key, sel, inp, dist, raw, fee;
+  for (i = 0; i < rows.length; i++) {
+    key = rows[i].getAttribute('data-row');
+    sel = pfEl('d-sd-' + key);
+    inp = pfEl('d-sf-' + key);
+    dist = sel ? sel.value : '';
+    raw = inp ? pfTrim(inp.value) : '';
+    if (dist === '' && raw === '') continue;            /* an empty row is dropped */
+    fee = dcParsePrice(raw);
+    if (dist === '' || fee === null || seen[dist]) {
+      bad = true;
+      dirtyList.push({ raw: [dist, raw] });
+      if (dist !== '') seen[dist] = true;
+      continue;
+    }
+    seen[dist] = true;
+    list.push({ district: dist, fee: fee });
+    dirtyList.push({ district: dist, fee: fee });
+  }
+  return { list: list, dirtyList: dirtyList, bad: bad };
+}
+
+function dcRowsClash(list, sender) {
+  var i;
+  if (!sender) return false;
+  for (i = 0; i < list.length; i++) if (list[i].district === sender) return true;
+  return false;
+}
+
+function dcFixesFor(sender, saved, forDirty) {
+  var st = dcState, out = {}, lanes, map, i, lane, raw, n, bad = false;
+  if (!sender) return out;
+  lanes = dcLanes(sender);
+  map = st.fixBy[sender] || {};
+  for (i = 0; i < lanes.length; i++) {
+    lane = lanes[i];
+    raw = pfTrim(pfStr(map[lane]));
+    if (raw === '') continue;
+    n = dcParsePrice(raw);
+    if (n === null) { bad = true; continue; }
+    out[lane] = n;
+  }
+  if (bad) {
+    /* Wrong text in the hidden part: send the last saved prices instead. */
+    if (forDirty && dcMode() === 'steadfast') return { x: 1 };
+    return dcSavedFixesFor(saved, sender);
+  }
+  return out;
+}
+
+/* forDirty = true is used for the "Not saved yet" check: wrong text in the part
+   that is shown still counts as unsaved. Without it, a wrong hidden part falls
+   back to the last saved values, which is what gets sent. */
+function dcRead(forDirty) {
+  var st = dcState, saved = st.saved, sender = pfVal('d-from'), weight = dcWeightVal(), mode = dcMode();
+  var cur = { mode: mode, from_district: sender, weight_g: weight };
+  var sameRaw = pfVal('d-same'), otherRaw = pfVal('d-other');
+  var same = dcParsePrice(sameRaw), other = dcParsePrice(otherRaw);
+  var rows = dcReadRows(), foRaw, fo;
+  if (same !== null) cur.same_fee = same;
+  else cur.same_fee = (forDirty && mode === 'custom') ? 'x' + sameRaw : saved.same_fee;
+  if (other !== null) cur.other_fee = other;
+  else cur.other_fee = (forDirty && mode === 'custom') ? 'x' + otherRaw : saved.other_fee;
+  if (mode === 'custom') {
+    cur.special = forDirty ? rows.dirtyList : (rows.bad ? saved.special : rows.list);
+  } else {
+    cur.special = (rows.bad || dcRowsClash(rows.list, sender)) ? dcSavedSpecial(saved, sender) : rows.list;
+  }
+  cur.fixes = dcFixesFor(sender, saved, forDirty);
+  if (pfChecked('d-free')) {
+    foRaw = pfVal('d-free-over');
+    fo = dcParseFree(foRaw);
+    if (fo !== null) cur.free_over = fo;
+    else cur.free_over = forDirty ? 'x' + foRaw : (saved.free_over > 0 ? saved.free_over : 0);
+  } else cur.free_over = 0;
+  cur.same_days = pfTrim(pfVal('d-same-days')).slice(0, 40);
+  cur.other_days = pfTrim(pfVal('d-other-days')).slice(0, 40);
+  return cur;
+}
+
+function dcSync() {
+  var st = dcState, stateEl;
+  if (!st || !pfEl('dc')) return;
+  st.dirty = JSON.stringify(dcRead(true)) !== JSON.stringify(st.saved);
+  stateEl = pfEl('dc-state');
+  if (stateEl) stateEl.textContent = st.dirty ? 'Not saved yet' : (st.savedOnce ? 'Saved' : '');
+  dcDrawPreview();
+}
+
+/* ---------- errors and checks ---------- */
+function dcClearError(id) {
+  var err = pfEl('e-' + id), input = pfEl(id);
+  if (err) err.textContent = '';
+  if (input) input.removeAttribute('aria-invalid');
+  if (dcState && dcState.errors) delete dcState.errors[id];
+}
+
+function dcClearAllErrors() {
+  var errs = document.querySelectorAll('#dc .pf-err'), bad = document.querySelectorAll('#dc [aria-invalid]'), i;
+  if (dcState) dcState.errors = {};
+  for (i = 0; i < errs.length; i++) errs[i].textContent = '';
+  for (i = 0; i < bad.length; i++) bad[i].removeAttribute('aria-invalid');
+}
+
+/* Only the part that is shown is checked. */
+function dcErrors() {
+  var errs = {}, sender = pfVal('d-from'), mode = dcMode(), rows, seen = {}, i, key, sel, inp, dist, raw;
+  if (mode === 'steadfast') {
+    if (sender === '') errs['d-from'] = 'Choose the district you send from.';
+    rows = document.querySelectorAll('#dc-steadfast input[id^="d-fix-"]');
+    for (i = 0; i < rows.length; i++) {
+      raw = pfTrim(rows[i].value);
+      if (raw !== '' && dcParsePrice(raw) === null) errs[rows[i].id] = 'Write a price, like 60.';
+    }
+  } else {
+    if (dcParsePrice(pfVal('d-same')) === null) errs['d-same'] = 'Write a price, like 60.';
+    if (dcParsePrice(pfVal('d-other')) === null) errs['d-other'] = 'Write a price, like 60.';
+    rows = document.querySelectorAll('#dc-rows .dc-row');
+    for (i = 0; i < rows.length; i++) {
+      key = rows[i].getAttribute('data-row');
+      sel = pfEl('d-sd-' + key);
+      inp = pfEl('d-sf-' + key);
+      dist = sel ? sel.value : '';
+      raw = inp ? pfTrim(inp.value) : '';
+      if (dist === '' && raw === '') continue;          /* an empty row is dropped */
+      if (dist === '') errs['d-sd-' + key] = 'Choose a district.';
+      else if (sender !== '' && dist === sender) errs['d-sd-' + key] = 'Your own district already has a price above.';
+      else if (seen[dist]) errs['d-sd-' + key] = 'This district already has a price.';
+      if (dist !== '') seen[dist] = true;
+      if (dcParsePrice(raw) === null) errs['d-sf-' + key] = 'Write a price, like 60.';
+    }
+  }
+  if (pfChecked('d-free') && dcParseFree(pfVal('d-free-over')) === null) errs['d-free-over'] = 'Write an amount, like 1000.';
+  return errs;
+}
+
+function dcShowErrors(errs, focusFirst) {
+  dcClearAllErrors();
+  var first = null, key, input, err, msg;
+  for (key in errs) {
+    if (!Object.prototype.hasOwnProperty.call(errs, key)) continue;
+    msg = pfStr(errs[key]);
+    if (dcState) dcState.errors[key] = msg;
+    input = pfEl(key);
+    err = pfEl('e-' + key);
+    if (err) err.textContent = msg;
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      if (!first) first = input;
+    }
+  }
+  if (focusFirst && first) first.focus();
+}
+
+/* ---------- save ---------- */
+function dcSaveDone(st, res) {
+  var clean = dcCleanSettings(res), btn;
+  st.busy = false;
+  toast('Delivery charges saved ✓');
+  if (dcState === st) {
+    if (Array.isArray(res.districts) && res.districts.length) st.districts = dcEnsureDistricts(res.districts, clean);
+    st.saved = clean;
+    st.savedOnce = true;
+    dcClearAllErrors();
+    dcSync();
+  }
+  btn = pfEl('dc-save');
+  if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+}
+
+/* On failure nothing typed is touched; the page stays "Not saved yet". */
+function dcSaveFailed(st, err) {
+  var btn;
+  st.busy = false;
+  if (dcState === st) {
+    btn = pfEl('dc-save');
+    if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+  }
+  toast('Not saved: ' + (err && err.message ? err.message : 'Unknown error'));
+}
+
+function dcSave() {
+  var st = dcState, errs, btn, payload, sender, key;
+  if (!st || st.busy || !pfEl('dc')) return;
+  errs = dcErrors();
+  if (Object.keys(errs).length) { dcShowErrors(errs, true); return; }
+  if (dcMode() === 'steadfast') {
+    sender = pfVal('d-from');
+    key = dcRateKey(sender, dcWeightVal());
+    if (!st.rates || st.rateKey !== key) {
+      toast('Wait for Steadfast’s prices, or use your own prices.');
+      return;
+    }
+  }
+  payload = dcRead(false);
+  btn = pfEl('dc-save');
+  st.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  api('/api/delivery', { method: 'PUT', body: payload }).then(function (res) {
+    if (!res || typeof res !== 'object') { dcSaveFailed(st, new Error('The server sent an empty reply.')); return; }
+    dcSaveDone(st, res);
+  }, function (err) {
+    dcSaveFailed(st, err);
+  });
+}
+
+/* ---------- public: leaving guard (same behaviour as Shop settings) ---------- */
+function deliveryBlocksLeaving() {
+  if (!pfEl('dc') || !dcState) return false;
+  if (location.hash === dcState.hash) return !!dcState.dirty;
+  if (!dcState.dirty && !dcState.busy) { dcState = null; return false; }
+  if (window.confirm('Leave without saving? Your changes will be lost.')) { dcState = null; return false; }
+  location.hash = dcState.hash;
+  return true;
+}
+
+(function () {
+  if (window.dcBeforeUnload) return;
+  window.dcBeforeUnload = true;
+  window.addEventListener('beforeunload', function (e) {
+    if (dcState && dcState.dirty && pfEl('dc') && !window.__dkLeaving) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+/* ===== Homepage hero banners (#/manage-shop/hero) ===== */
+var hbState = null;
+var hbLoadReq = null;
+var hbRoute = '#/manage-shop/hero';
+var hbMaxMain = 6;
+var hbKeySeq = 0;
+
+function hbShow(html) {
+  showPage('Shop Admin › My Website & Growth › Homepage Hero', 'Homepage Hero',
+    'Pictures at the top of your shop. Main banners change by themselves, and a side banner sits beside them.',
+    html, 'manage-shop');
+}
+
+function hbSizeInt(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n <= 0) return 0;
+  n = Math.floor(n);
+  return n > 20000 ? 20000 : n;
+}
+
+function hbLinkOk(link) {
+  if (link === '') return true;
+  if (link.length > 500) return false;
+  if (/\s/.test(link)) return false;
+  if (link.indexOf('https://') === 0) return link.length > 8;
+  return link.charAt(0) === '/' && link.charAt(1) !== '/' && link.indexOf('\\') < 0;
+}
+
+function hbLinkOptions() {
+  var opts = [
+    ['', 'Nowhere'],
+    ['/shop', 'All products'],
+    ['/shop?category=new-in', 'New products'],
+    ['/shop?sale=true', 'Offers']
+  ];
+  var cats = (hbState && hbState.cats) || [], seen = {}, i, c, val;
+  for (i = 0; i < opts.length; i++) seen[opts[i][0]] = 1;
+  for (i = 0; i < cats.length; i++) {
+    c = cats[i] || {};
+    if (!c.slug) continue;
+    val = '/shop?category=' + pfStr(c.slug);
+    if (seen[val]) continue;
+    seen[val] = 1;
+    opts.push([val, pfStr(c.name) || pfStr(c.slug)]);
+  }
+  opts.push(['__other', 'Another address']);
+  return opts;
+}
+
+function hbIsStandardLink(link) {
+  var opts = hbLinkOptions(), i;
+  for (i = 0; i < opts.length; i++) {
+    if (opts[i][0] === '__other') continue;
+    if (opts[i][0] === link) return true;
+  }
+  return false;
+}
+
+function hbNextKey() {
+  var st = hbState, key, i, found;
+  do {
+    key = 'b' + (++hbKeySeq);
+    found = false;
+    if (st) {
+      for (i = 0; i < st.main.length; i++) if (st.main[i].key === key) found = true;
+      if (st.side && st.side.key === key) found = true;
+    }
+  } while (found);
+  return key;
+}
+
+function hbMakeBanner(raw, key) {
+  raw = raw || {};
+  var img = pfStr(raw.img), link = pfTrim(raw.link), alt = pfTrim(raw.alt).slice(0, 160);
+  var sel = '__other', other = link;
+  if (link === '') { sel = ''; other = ''; }
+  else if (hbIsStandardLink(link)) { sel = link; other = ''; }
+  return {
+    key: pfStr(key), img: img, linkSel: sel, linkOther: other,
+    alt: alt, w: hbSizeInt(raw.w), h: hbSizeInt(raw.h), uploading: 0
+  };
+}
+
+function hbCleanBanner(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  var img = pfStr(raw.img), link = pfStr(raw.link), alt = pfTrim(raw.alt).slice(0, 160);
+  if (img === '') return null;
+  return { img: img, link: link, alt: alt, w: hbSizeInt(raw.w), h: hbSizeInt(raw.h) };
+}
+
+function hbClean(raw) {
+  raw = raw || {};
+  var src = Array.isArray(raw.main) ? raw.main : [], main = [], i, b;
+  for (i = 0; i < src.length && main.length < hbMaxMain; i++) {
+    b = hbCleanBanner(src[i]);
+    if (b) main.push(b);
+  }
+  return { main: main, side: hbCleanBanner(raw.side) };
+}
+
+function hbFind(key) {
+  var st = hbState, i;
+  if (!st) return null;
+  if (key === 'side') return st.side || null;
+  for (i = 0; i < st.main.length; i++) if (st.main[i].key === key) return st.main[i];
+  return null;
+}
+
+function hbBannerLink(b) {
+  if (b.linkSel === '__other') return pfTrim(b.linkOther);
+  return pfStr(b.linkSel);
+}
+
+function hbPayload() {
+  var st = hbState, main = [], side = null, i, b;
+  if (!st) return { main: [], side: null };
+  for (i = 0; i < st.main.length; i++) {
+    b = st.main[i];
+    main.push({ img: b.img, link: hbBannerLink(b), alt: pfTrim(b.alt), w: hbSizeInt(b.w), h: hbSizeInt(b.h) });
+  }
+  if (st.side) {
+    b = st.side;
+    side = { img: b.img, link: hbBannerLink(b), alt: pfTrim(b.alt), w: hbSizeInt(b.w), h: hbSizeInt(b.h) };
+  }
+  return { main: main, side: side };
+}
+
+function hbWideRatio(b) {
+  if (!b || !(b.w > 0) || !(b.h > 0)) return 16 / 9;
+  return Math.min(3, Math.max(16 / 9, b.w / b.h));
+}
+
+function hbSelectOptions(sel) {
+  var opts = hbLinkOptions(), html = '', i;
+  for (i = 0; i < opts.length; i++) {
+    html += '<option value="' + escH(opts[i][0]) + '"' + (opts[i][0] === sel ? ' selected' : '') + '>' + escH(opts[i][1]) + '</option>';
+  }
+  return html;
+}
+
+function hbBannerHtml(b, isMain, index, total) {
+  var k = escH(b.key), other = b.linkSel === '__other';
+  var pic = b.uploading > 0
+    ? '<div class="hb-pic wait">Uploading…</div>'
+    : '<div class="hb-pic"><img alt="" src="' + escH(b.img) + '"></div>';
+  var actions = '';
+  if (isMain) {
+    actions = '<button type="button" class="pp-more" onclick="hbMove(\'' + k + '\', -1)"' + (index === 0 ? ' disabled' : '') + '>Move up</button>' +
+      '<button type="button" class="pp-more" onclick="hbMove(\'' + k + '\', 1)"' + (index === total - 1 ? ' disabled' : '') + '>Move down</button>';
+  }
+  actions += '<button type="button" class="pp-more" onclick="hbChangePic(\'' + k + '\')"' + (b.uploading > 0 ? ' disabled' : '') + '>Change picture</button>' +
+    '<button type="button" class="ss-rm" onclick="hbRemove(\'' + k + '\')">Remove</button>';
+  var warn = '';
+  if (isMain && b.w > 0 && b.w < 1000) {
+    warn = '<p class="pf-hint hb-warn" id="hb-warn-' + k + '">This picture is ' + b.w + ' px wide. It may look blurry on big screens. 1000 px or wider looks best.</p>';
+  }
+  return '<div class="hb-ban" data-key="' + k + '">' + pic +
+    '<div class="hb-ban-body">' +
+    '<div class="hb-acts">' + actions + '</div>' +
+    '<div class="pf-f"><label for="hb-sel-' + k + '">Where does it go when tapped?</label>' +
+    '<select id="hb-sel-' + k + '" onchange="hbLinkPicked(\'' + k + '\', this.value)">' + hbSelectOptions(b.linkSel) + '</select></div>' +
+    '<div class="pf-f hb-other" id="hb-other-box-' + k + '"' + (other ? '' : ' hidden') + '>' +
+    '<label for="hb-other-' + k + '">Another address</label>' +
+    '<input id="hb-other-' + k + '" type="text" maxlength="500" placeholder="/shop or https://example.com" value="' + escH(b.linkOther) + '" oninput="hbOtherTyped(\'' + k + '\', this.value)">' +
+    '<p class="pf-err" id="e-hb-other-' + k + '" role="alert"></p></div>' +
+    '<div class="pf-f"><label for="hb-alt-' + k + '">What does the picture say? (optional)</label>' +
+    '<input id="hb-alt-' + k + '" type="text" maxlength="160" placeholder="e.g. Summer sale, up to 30% off" value="' + escH(b.alt) + '" oninput="hbAltTyped(\'' + k + '\', this.value)">' +
+    '<p class="pf-err" id="e-hb-alt-' + k + '" role="alert"></p></div>' +
+    warn + '</div></div>';
+}
+
+function hbMainCardHtml() {
+  var st = hbState, count = st.main.length, list = '', i;
+  if (!count) {
+    list = '<p class="pp-note hb-empty">No banners yet. Your shop shows simple slides until you add one.</p>';
+  } else {
+    list = '<div id="hb-list">';
+    for (i = 0; i < count; i++) list += hbBannerHtml(st.main[i], true, i, count);
+    list += '</div>';
+  }
+  return '<section class="pp-card"><h3>Main banners</h3>' +
+    '<p class="pf-hint hb-hint">Main banner size: 1600 × 900. If you have no side banner, use 1920 × 800. JPG, PNG or WebP, up to 8 MB.</p>' +
+    list +
+    '<button type="button" class="pp-more" id="hb-add" onclick="hbAddMain()"' + (st.addingMain || count >= hbMaxMain ? ' disabled' : '') + '>' +
+    (st.addingMain ? 'Uploading…' : 'Add banner') + '</button>' +
+    '<p class="pf-hint">You can add up to 6. More than one changes by themselves every 5 seconds.</p>' +
+    '<p class="pf-err" id="e-hb-main" role="alert"></p></section>';
+}
+
+function hbSideCardHtml() {
+  var st = hbState, html = '';
+  if (st.side) html = hbBannerHtml(st.side, false, 0, 1);
+  return '<section class="pp-card"><h3>Side banner</h3>' +
+    '<p class="pf-hint hb-hint">Side banner size: 900 × 1010. JPG, PNG or WebP, up to 8 MB.</p>' +
+    '<p class="pf-hint hb-hint">Optional. With it, your main banner takes two thirds of the row. Without it, the main banner takes the full width.</p>' +
+    '<p class="pf-hint hb-warn hb-side-warn" id="hb-side-warn"' + (st.side && st.main.length === 0 ? '' : ' hidden') + '>Add a main banner first. A side banner doesn\'t show alone.</p>' +
+    html +
+    (st.side ? '' : '<button type="button" class="pp-more" id="hb-add-side" onclick="hbAddSide()"' + (st.addingSide ? ' disabled' : '') + '>' + (st.addingSide ? 'Uploading…' : 'Add side banner') + '</button>') +
+    '</section>';
+}
+
+function hbFormHtml() {
+  return '<form id="hb" class="pf hb" novalidate onsubmit="hbSave(); return false">' +
+    '<a class="pp-back" href="#/manage-shop">← Back</a>' +
+    '<div class="pf-cols"><div class="pf-col">' +
+    '<div id="hb-main-card"></div><div id="hb-side-card"></div>' +
+    '</div><aside class="pf-side"><h3>Live preview</h3><div id="hb-preview"></div></aside></div>' +
+    '<div class="pf-bar"><span class="ss-state" id="hb-state" role="status"></span>' +
+    '<button type="submit" class="btn-primary pf-save" id="hb-save">Save changes</button></div></form>';
+}
+
+function hbPreviewHero(phone) {
+  var st = hbState, hasMain = st.main.length > 0, hasSide = !!(hasMain && st.side);
+  var html = '<div class="hb-hero' + (hasSide ? ' with-side' : '') + '">';
+  if (!hasMain) {
+    html += '<div class="hb-main" style="aspect-ratio:16/9"><div class="hb-slide-note">Your shop shows simple slides until you add a main banner.</div></div>';
+  } else {
+    var first = st.main[0], ratio = hasSide ? 16 / 9 : hbWideRatio(first), i;
+    html += '<div class="hb-main" style="aspect-ratio:' + ratio + '"><img alt="" src="' + escH(first.img) + '">';
+    if (st.main.length > 1) {
+      html += '<div class="hb-dots">';
+      for (i = 0; i < st.main.length; i++) html += '<i' + (i === 0 ? ' class="on"' : '') + '></i>';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  if (hasSide) html += '<div class="hb-side"><img alt="" src="' + escH(st.side.img) + '"></div>';
+  return html + '</div>';
+}
+
+function hbPreviewHtml() {
+  return '<div class="hb-pv-label">On a computer</div><div class="hb-pv hb-pv-pc">' + hbPreviewHero(false) + '</div>' +
+    '<div class="hb-pv-label">On a phone</div><div class="hb-pv hb-pv-phone">' + hbPreviewHero(true) + '</div>';
+}
+
+function hbSync() {
+  var st = hbState, stateEl, prev;
+  if (!st || !pfEl('hb')) return;
+  st.dirty = JSON.stringify(hbPayload()) !== JSON.stringify(st.saved);
+  stateEl = pfEl('hb-state');
+  if (stateEl) stateEl.textContent = st.dirty ? 'Not saved yet' : (st.savedOnce ? 'Saved' : '');
+  prev = pfEl('hb-preview');
+  if (prev) prev.innerHTML = hbPreviewHtml();
+}
+
+function hbDrawCards() {
+  var mainEl = pfEl('hb-main-card'), sideEl = pfEl('hb-side-card');
+  if (!hbState || !pfEl('hb')) return;
+  if (mainEl) mainEl.innerHTML = hbMainCardHtml();
+  if (sideEl) sideEl.innerHTML = hbSideCardHtml();
+  hbSync();
+}
+
+/* ---------- picture choosing and reading size in the browser ---------- */
+function hbReadFileSize(file, cb) {
+  var url, img, done = false;
+  function finish(w, h) {
+    if (done) return;
+    done = true;
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    cb(w || 0, h || 0);
+  }
+  try { url = URL.createObjectURL(file); } catch (e) { cb(0, 0); return; }
+  img = new Image();
+  img.onload = function () { finish(img.naturalWidth || img.width || 0, img.naturalHeight || img.height || 0); };
+  img.onerror = function () { finish(0, 0); };
+  img.src = url;
+}
+
+function hbImageFile(cb) {
+  pfPickOneImage(function (file) {
+    if (!hbState) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type || '')) {
+      toast('Choose a JPG, PNG or WebP picture.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      toast('This picture is bigger than 8 MB. Choose a smaller one.');
+      return;
+    }
+    hbReadFileSize(file, function (w, h) { cb(file, w, h); });
+  });
+}
+
+function hbUpload(file, w, h, onDone, onFail) {
+  var st = hbState;
+  if (!st) return;
+  st.uploading++;
+  uploadImage(file).then(function (url) {
+    st.uploading = Math.max(0, st.uploading - 1);
+    if (hbState !== st) return;
+    onDone(pfStr(url), w, h);
+  }, function (err) {
+    st.uploading = Math.max(0, st.uploading - 1);
+    if (hbState !== st) return;
+    onFail(err);
+  });
+}
+
+/* ---------- actions ---------- */
+function hbAddMain() {
+  var st = hbState;
+  if (!st || st.addingMain || st.main.length >= hbMaxMain) return;
+  hbImageFile(function (file, w, h) {
+    if (hbState !== st) return;
+    st.addingMain = true;
+    hbDrawCards();
+    hbUpload(file, w, h, function (url) {
+      st.addingMain = false;
+      st.main.push(hbMakeBanner({ img: url, link: '', alt: '', w: w, h: h }, hbNextKey()));
+      hbDrawCards();
+    }, function (err) {
+      st.addingMain = false;
+      hbDrawCards();
+      toast('Couldn\'t upload the picture: ' + (err && err.message ? err.message : 'try again'));
+    });
+  });
+}
+
+function hbAddSide() {
+  var st = hbState;
+  if (!st || st.addingSide || st.side) return;
+  hbImageFile(function (file, w, h) {
+    if (hbState !== st) return;
+    st.addingSide = true;
+    hbDrawCards();
+    hbUpload(file, w, h, function (url) {
+      st.addingSide = false;
+      st.side = hbMakeBanner({ img: url, link: '', alt: '', w: w, h: h }, 'side');
+      hbDrawCards();
+    }, function (err) {
+      st.addingSide = false;
+      hbDrawCards();
+      toast('Couldn\'t upload the picture: ' + (err && err.message ? err.message : 'try again'));
+    });
+  });
+}
+
+function hbChangePic(key) {
+  var st = hbState, b = hbFind(key);
+  if (!st || !b || b.uploading > 0) return;
+  hbImageFile(function (file, w, h) {
+    if (hbState !== st) return;
+    b.uploading = 1;
+    hbDrawCards();
+    hbUpload(file, w, h, function (url) {
+      b.uploading = 0;
+      b.img = url; b.w = w; b.h = h;
+      hbDrawCards();
+    }, function (err) {
+      b.uploading = 0;
+      hbDrawCards();
+      toast('Couldn\'t upload the picture: ' + (err && err.message ? err.message : 'try again'));
+    });
+  });
+}
+
+function hbRemove(key) {
+  var st = hbState, i;
+  if (!st) return;
+  if (key === 'side') {
+    if (st.side && st.side.uploading > 0) return;
+    st.side = null;
+    hbDrawCards();
+    return;
+  }
+  for (i = 0; i < st.main.length; i++) {
+    if (st.main[i].key === key) {
+      if (st.main[i].uploading > 0) return;
+      st.main.splice(i, 1);
+      break;
+    }
+  }
+  hbDrawCards();
+}
+
+function hbMove(key, dir) {
+  var st = hbState, i, j, tmp;
+  if (!st) return;
+  for (i = 0; i < st.main.length; i++) if (st.main[i].key === key) break;
+  if (i >= st.main.length) return;
+  j = i + dir;
+  if (j < 0 || j >= st.main.length) return;
+  tmp = st.main[i]; st.main[i] = st.main[j]; st.main[j] = tmp;
+  hbDrawCards();
+}
+
+function hbLinkPicked(key, value) {
+  var st = hbState, b = hbFind(key), box, inp;
+  if (!st || !b) return;
+  if (value === '__other' && b.linkSel !== '__other' && pfTrim(b.linkOther) === '' && b.linkSel !== '') {
+    b.linkOther = b.linkSel;
+  }
+  b.linkSel = value;
+  box = pfEl('hb-other-box-' + key);
+  if (box) box.hidden = value !== '__other';
+  inp = pfEl('hb-other-' + key);
+  if (inp && value === '__other') inp.value = b.linkOther;
+  hbClearError('hb-other-' + key);
+  hbSync();
+}
+
+function hbOtherTyped(key, value) {
+  var b = hbFind(key);
+  if (!b) return;
+  b.linkOther = value;
+  hbClearError('hb-other-' + key);
+  hbSync();
+}
+
+function hbAltTyped(key, value) {
+  var b = hbFind(key);
+  if (!b) return;
+  b.alt = value;
+  hbClearError('hb-alt-' + key);
+  hbSync();
+}
+
+/* ---------- errors and checks ---------- */
+function hbClearError(id) {
+  var err = pfEl('e-' + id), input = pfEl(id);
+  if (err) err.textContent = '';
+  if (input) input.removeAttribute('aria-invalid');
+}
+
+function hbClearAllErrors() {
+  var errs = document.querySelectorAll('#hb .pf-err[id^="e-hb-"]'), bad = document.querySelectorAll('#hb [aria-invalid]'), i;
+  for (i = 0; i < errs.length; i++) errs[i].textContent = '';
+  for (i = 0; i < bad.length; i++) bad[i].removeAttribute('aria-invalid');
+}
+
+function hbErrors() {
+  var st = hbState, errs = {}, list, i, b, link, alt;
+  if (!st) return errs;
+  list = st.main.slice();
+  if (st.side) list.push(st.side);
+  for (i = 0; i < list.length; i++) {
+    b = list[i];
+    if (b.linkSel === '__other') {
+      link = pfTrim(b.linkOther);
+      if (link === '') errs['hb-other-' + b.key] = 'Write the address, like /shop or https://example.com.';
+      else if (!hbLinkOk(link)) errs['hb-other-' + b.key] = 'Use one / at the start, like /shop, or a link that starts with https://.';
+    }
+    alt = pfTrim(b.alt);
+    if (alt.length > 160) errs['hb-alt-' + b.key] = 'Keep it under 160 letters.';
+  }
+  return errs;
+}
+
+function hbShowErrors(errs, focusFirst) {
+  hbClearAllErrors();
+  var first = null, key, input, err, msg;
+  for (key in errs) {
+    if (!Object.prototype.hasOwnProperty.call(errs, key)) continue;
+    msg = pfStr(errs[key]);
+    if (hbState) hbState.errors[key] = msg;
+    input = pfEl(key);
+    err = pfEl('e-' + key);
+    if (err) err.textContent = msg;
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      if (!first) first = input;
+    }
+  }
+  if (focusFirst && first) first.focus();
+}
+
+/* ---------- save ---------- */
+function hbSaveDone(st, saved) {
+  var clean = hbClean(saved), btn;
+  st.busy = false;
+  toast('Homepage banners saved ✓');
+  if (hbState === st) {
+    st.saved = clean;
+    st.savedOnce = true;
+    hbSync();
+  }
+  btn = pfEl('hb-save');
+  if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+}
+
+function hbSaveFailed(st, err) {
+  var btn;
+  st.busy = false;
+  if (hbState === st) {
+    btn = pfEl('hb-save');
+    if (btn) { btn.disabled = false; btn.textContent = 'Save changes'; }
+  }
+  toast('Not saved: ' + (err && err.message ? err.message : 'Unknown error'));
+}
+
+function hbSave() {
+  var st = hbState, errs, btn;
+  if (!st || st.busy || !pfEl('hb')) return;
+  if (st.uploading > 0 || st.addingMain || st.addingSide) { toast('Wait a moment, the picture is still uploading.'); return; }
+  errs = hbErrors();
+  if (Object.keys(errs).length) { hbShowErrors(errs, true); return; }
+  btn = pfEl('hb-save');
+  st.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  api('/api/banners', { method: 'PUT', body: hbPayload() }).then(function (saved) {
+    if (!saved || typeof saved !== 'object') { hbSaveFailed(st, new Error('The server sent an empty reply.')); return; }
+    hbSaveDone(st, saved);
+  }, function (err) {
+    hbSaveFailed(st, err);
+  });
+}
+
+/* ---------- load and draw ---------- */
+function hbBuild(raw, cats) {
+  var clean = hbClean(raw), main = [], i, side = null, st;
+  hbKeySeq = 0;
+  st = {
+    hash: location.hash, saved: clean,
+    cats: Array.isArray(cats) ? cats : [],
+    main: [], side: null, uploading: 0, addingMain: false, addingSide: false,
+    busy: false, dirty: false, savedOnce: false, errors: {}
+  };
+  hbState = st;
+  for (i = 0; i < clean.main.length; i++) main.push(hbMakeBanner(clean.main[i], hbNextKey()));
+  if (clean.side) side = hbMakeBanner(clean.side, 'side');
+  st.main = main;
+  st.side = side;
+  hbShow(hbFormHtml());
+  hbDrawCards();
+}
+
+function renderHeroBanners() {
+  var req = {};
+  hbState = null;
+  hbLoadReq = req;
+  hbShow('<p class="ss-loading">Loading…</p>');
+  Promise.all([
+    api('/api/banners'),
+    api('/api/categories').then(function (res) { return res; }, function () { return null; })
+  ]).then(function (out) {
+    if (hbLoadReq !== req || location.hash !== hbRoute) return;
+    hbBuild(out[0] || {}, out[1] && Array.isArray(out[1].items) ? out[1].items : []);
+  }, function (err) {
+    if (hbLoadReq !== req || location.hash !== hbRoute) return;
+    hbShow('<div class="emptybox"><b>Couldn\'t load homepage banners</b>' +
+      escH((err && err.message) || 'Something went wrong.') +
+      '<button type="button" class="pl-retry" onclick="renderHeroBanners()">Try again</button></div>');
+  });
+}
+
+/* ---------- public: leaving guard (same behaviour as Shop settings) ---------- */
+function bannersBlocksLeaving() {
+  if (!pfEl('hb') || !hbState) return false;
+  if (location.hash === hbState.hash) return !!hbState.dirty;
+  if (!hbState.dirty && !hbState.busy) { hbState = null; return false; }
+  if (window.confirm('Leave without saving? Your changes will be lost.')) { hbState = null; return false; }
+  location.hash = hbState.hash;
+  return true;
+}
+
+(function () {
+  if (window.hbBeforeUnload) return;
+  window.hbBeforeUnload = true;
+  window.addEventListener('beforeunload', function (e) {
+    if (hbState && hbState.dirty && pfEl('hb') && !window.__dkLeaving) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+
+/* ===== Accounts and shops ===== */
+var CUR_ME = null;
+var CUR_SHOP = null;
+var PANEL_READY = false;
+var BOOT_REQ = 0;
+var AUTH_CTX = null;
+var AUTH_BUSY = false;
+var SETPW_REQ = 0;
+var CP_BUSY = false;
+var CHECKING_403 = false;
+var DK_LOGO_SVG = '<svg viewBox="0 0 100 100" aria-label="Dokandorkar logo"><path fill="#3B1EFF" d="M22 14h30a32 32 0 0 1 0 64H38L22 14zm20 16 7.5 32H52a16 16 0 0 0 0-32H42z"/><circle cx="38" cy="88" r="6" fill="#3B1EFF"/><circle cx="66" cy="88" r="6" fill="#3B1EFF"/></svg>';
+
+function findShop(me, id) {
+  var shops = (me && me.shops) || [], i;
+  for (i = 0; i < shops.length; i++) if (String(shops[i].id) === String(id)) return shops[i];
+  return null;
+}
+
+function pickShop(me, preferredId) {
+  var shops = (me && me.shops) || [], wanted, found, i;
+  if (!shops.length) return null;
+  if (preferredId != null) {
+    found = findShop(me, preferredId);
+    if (found) return found;
+  }
+  try { wanted = sessionStorage.getItem('dk-shop'); } catch (e) { wanted = null; }
+  if (wanted != null) {
+    found = findShop(me, wanted);
+    if (found) return found;
+  }
+  try { wanted = localStorage.getItem('dk-shop'); } catch (e) { wanted = null; }
+  if (wanted != null) {
+    found = findShop(me, wanted);
+    if (found) return found;
+  }
+  return shops[0];
+}
+
+function saveShopId(id) {
+  try { sessionStorage.setItem('dk-shop', String(id)); } catch (e) {}
+  try { localStorage.setItem('dk-shop', String(id)); } catch (e) {}
+}
+
+function clearShopId() {
+  try { sessionStorage.removeItem('dk-shop'); } catch (e) {}
+  try { localStorage.removeItem('dk-shop'); } catch (e) {}
+}
+
+function setHashReplace(h) {
+  var url = location.pathname + location.search + (h || '');
+  try { history.replaceState(null, '', url); }
+  catch (e) {
+    if ((location.hash || '') !== (h || '')) { window.__dkSkipHash = true; location.hash = h || ''; }
+  }
+}
+
+function panelHasUnsaved() {
+  return !!((pfEl('pf') && pfState && pfState.dirty) ||
+    (pfEl('ss') && ssState && ssState.dirty) ||
+    (pfEl('dc') && dcState && dcState.dirty) ||
+    (pfEl('hb') && hbState && hbState.dirty));
+}
+
+function prepareReload() {
+  window.__dkLeaving = true;
+  pfState = null;
+  ssState = null;
+  dcState = null;
+  hbState = null;
+}
+
+function reloadToOverview() {
+  prepareReload();
+  setHashReplace('#/overview');
+  location.reload();
+}
+
+function panelUnauthorized() {
+  var authEl = document.getElementById('auth');
+  if (authEl && !authEl.hidden && AUTH_CTX && AUTH_CTX.mode === 'login' && AUTH_CTX.relogin) return;
+  showLoginScreen({ relogin: true });
+}
+
+function panelForbidden() {
+  if (CHECKING_403) return;
+  CHECKING_403 = true;
+  authApi('/api/auth/me').then(function (me) {
+    CHECKING_403 = false;
+    if (!findShop(me, CUR_SHOP)) {
+      clearShopId();
+      prepareReload();
+      location.reload();
+      return;
+    }
+    CUR_ME = me;
+    renderShopMenu();
+    updateAvatar();
+  }, function (err) {
+    CHECKING_403 = false;
+    if (err && err.status === 401) panelUnauthorized();
+  });
+}
+
+function switchShop(id) {
+  var shop = findShop(CUR_ME, id);
+  if (!shop) return;
+  if (String(shop.id) === String(CUR_SHOP)) { renderShopMenu(); return; }
+  if (panelHasUnsaved() && !window.confirm('Leave without saving? Your changes will be lost.')) return;
+  CUR_SHOP = shop.id;
+  saveShopId(shop.id);
+  reloadToOverview();
+}
+
+/* ---------- shop menu and account menu ---------- */
+function closeShopMenu() {
+  var m = document.getElementById('shopmenu'), b = document.getElementById('shopbtn');
+  if (m) m.hidden = true;
+  if (b) b.setAttribute('aria-expanded', 'false');
+}
+
+function closeAvatarMenu() {
+  var m = document.getElementById('avatarmenu'), b = document.getElementById('avatarbtn');
+  if (m) m.hidden = true;
+  if (b) b.setAttribute('aria-expanded', 'false');
+}
+
+function closeAllMenus() { closeShopMenu(); closeAvatarMenu(); }
+
+function renderShopMenu() {
+  var box = document.getElementById('shopmenu');
+  if (!box) return;
+  if (!CUR_ME) { box.innerHTML = ''; return; }
+  var shops = CUR_ME.shops || [], html = '<div class="shopmenu-lab">My shops</div>', i, s, logo, name, cur, av;
+  for (i = 0; i < shops.length; i++) {
+    s = shops[i] || {};
+    name = pfStr(s.name);
+    logo = pfStr(s.logo);
+    cur = String(s.id) === String(CUR_SHOP);
+    av = logo ? '<img alt="" src="' + escH(logo) + '" data-first="' + escH(ssFirst(name)) + '" onerror="this.replaceWith(this.dataset.first)">' : escH(ssFirst(name));
+    html += '<button type="button" class="shopitem' + (cur ? ' on' : '') + '" role="menuitem" data-shop="' + escH(pfStr(s.id)) + '"' +
+      (cur ? ' aria-current="true"' : '') + ' onclick="pickShopFromMenu(this)">' +
+      '<span class="shopav">' + av + '</span><span>' + escH(name) + '</span>' +
+      (cur ? '<span class="shoptick" aria-label="Current shop">✓</span>' : '') + '</button>';
+  }
+  html += '<div class="shopmenu-sep"></div>' +
+    '<button type="button" class="shopitem" role="menuitem" onclick="openAddShop()">Add another shop</button>' +
+    '<button type="button" class="shopitem" role="menuitem" onclick="openChangePassword()">Change password</button>' +
+    '<button type="button" class="shopitem danger" role="menuitem" onclick="askLogOut()">Log out</button>';
+  box.innerHTML = html;
+}
+
+function renderAvatarMenu() {
+  var box = document.getElementById('avatarmenu');
+  if (!box) return;
+  if (!CUR_ME) { box.innerHTML = ''; return; }
+  var u = CUR_ME.user || {};
+  box.innerHTML = '<div class="usermenu-info"><b id="avatar-name">' + escH(pfStr(u.name)) + '</b><span id="avatar-login">' + escH(pfStr(u.login)) + '</span></div>' +
+    '<div class="usermenu-sep"></div>' +
+    '<button type="button" class="shopitem" role="menuitem" onclick="openChangePassword()">Change password</button>' +
+    '<button type="button" class="shopitem danger" role="menuitem" onclick="askLogOut()">Log out</button>';
+}
+
+function updateAvatar() {
+  var u = (CUR_ME && CUR_ME.user) || {}, name = pfStr(u.name);
+  var av = document.getElementById('avatarbtn');
+  if (av) {
+    av.textContent = name ? ssFirst(name) : '?';
+    av.setAttribute('aria-label', 'Account: ' + (name || pfStr(u.login) || 'Account'));
+  }
+  renderAvatarMenu();
+}
+
+function toggleShopMenu() {
+  var m = document.getElementById('shopmenu'), b = document.getElementById('shopbtn');
+  if (!m) return;
+  var open = m.hidden;
+  closeAvatarMenu();
+  if (typeof closeAllDD === 'function') closeAllDD();
+  if (open) {
+    renderShopMenu();
+    m.hidden = false;
+    if (b) b.setAttribute('aria-expanded', 'true');
+  } else closeShopMenu();
+}
+
+function toggleAvatarMenu() {
+  var m = document.getElementById('avatarmenu'), b = document.getElementById('avatarbtn');
+  if (!m) return;
+  var open = m.hidden;
+  closeShopMenu();
+  if (typeof closeAllDD === 'function') closeAllDD();
+  if (open) {
+    renderAvatarMenu();
+    m.hidden = false;
+    if (b) b.setAttribute('aria-expanded', 'true');
+  } else closeAvatarMenu();
+}
+
+function pickShopFromMenu(btn) {
+  closeShopMenu();
+  if (btn) switchShop(btn.getAttribute('data-shop'));
+}
+
+function askLogOut() {
+  closeAllMenus();
+  if (panelHasUnsaved() && !window.confirm('Leave without saving? Your changes will be lost.')) return;
+  prepareReload();
+  var done = function () { clearShopId(); location.reload(); };
+  authApi('/api/auth/logout', { method: 'POST' }).then(done, done);
+}
+
+/* ---------- change password dialog ---------- */
+function openChangePassword() {
+  closeAllMenus();
+  var dlg = document.getElementById('cp-dlg');
+  if (!dlg) return;
+  CP_BUSY = false;
+  if (dlg.open) dlg.close();
+  dlg.innerHTML = '<div class="cp-in"><h3 id="cp-title">Change password</h3>' +
+    '<p class="auth-err" id="cp-err" role="alert"></p>' +
+    '<form id="cp-form" novalidate onsubmit="cpSubmit(); return false">' +
+    authPwField('cp-current', 'Current password', 'current-password', '') +
+    authPwField('cp-new', 'New password', 'new-password', 'At least 8 characters') +
+    '<div class="auth-actions"><button type="button" class="auth-cancel" onclick="closeChangePassword()">Cancel</button>' +
+    '<button type="submit" class="btn-primary auth-btn" id="cp-submit">Change password</button></div>' +
+    '</form></div>';
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  var f = document.getElementById('cp-current');
+  if (f) f.focus();
+}
+
+function closeChangePassword() {
+  var dlg = document.getElementById('cp-dlg');
+  if (dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  CP_BUSY = false;
+}
+
+function cpSubmit() {
+  if (CP_BUSY) return;
+  var errEl = document.getElementById('cp-err'), btn = document.getElementById('cp-submit');
+  if (errEl) errEl.textContent = '';
+  CP_BUSY = true;
+  if (btn) btn.disabled = true;
+  authApi('/api/auth/password', { method: 'POST', body: { current: pfVal('cp-current'), password: pfVal('cp-new') } }).then(function () {
+    CP_BUSY = false;
+    if (btn) btn.disabled = false;
+    closeChangePassword();
+    toast('Password changed');
+  }, function (err) {
+    CP_BUSY = false;
+    if (btn) btn.disabled = false;
+    if (errEl) errEl.textContent = (err && err.message) ? err.message : 'Something went wrong.';
+  });
+}
+
+/* ---------- full-page account screens ---------- */
+function setPanelInert(on) {
+  var kids = document.body.children, i, el;
+  for (i = 0; i < kids.length; i++) {
+    el = kids[i];
+    if (!el || el.id === 'auth' || el.id === 'boot' || el.tagName === 'SCRIPT') continue;
+    if (on) el.setAttribute('inert', '');
+    else { el.removeAttribute('inert'); el.inert = false; }
+  }
+}
+
+function authLogo() {
+  return '<div class="auth-logo">' + DK_LOGO_SVG + '<span>Dokandorkar</span></div>';
+}
+
+function authPwField(id, label, autocomplete, hint) {
+  return '<div class="auth-f"><label for="' + escH(id) + '">' + escH(label) + '</label>' +
+    '<div class="auth-pw"><input id="' + escH(id) + '" type="password" autocomplete="' + escH(autocomplete) + '" maxlength="128">' +
+    '<button type="button" class="auth-eye" aria-label="Show password" onclick="authTogglePw(\'' + escH(id) + '\', this)">Show</button></div>' +
+    (hint ? '<p class="auth-hint">' + escH(hint) + '</p>' : '') + '</div>';
+}
+
+function authTogglePw(id, btn) {
+  var input = document.getElementById(id);
+  if (!input) return;
+  var show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  if (btn) {
+    btn.textContent = show ? 'Hide' : 'Show';
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  }
+}
+
+function showAuthOverlay(html, focusId, ctx) {
+  var authEl = document.getElementById('auth');
+  if (!authEl) return;
+  closeAllMenus();
+  if (typeof closeAllDD === 'function') closeAllDD();
+  AUTH_BUSY = false;
+  AUTH_CTX = ctx || {};
+  // An open pop-up window would cover this screen.
+  document.querySelectorAll('dialog[open]').forEach(function (d) { if (d.close) d.close(); });
+  authEl.innerHTML = html;
+  authEl.hidden = false;
+  setPanelInert(true);
+  var f = focusId ? document.getElementById(focusId) : null;
+  if (!f) f = authEl.querySelector('input, select, button');
+  if (f && f.focus) { try { f.focus(); } catch (e) {} }
+}
+
+function hideAuthOverlay() {
+  var authEl = document.getElementById('auth');
+  if (authEl) { authEl.hidden = true; authEl.innerHTML = ''; }
+  setPanelInert(false);
+  AUTH_CTX = null;
+  AUTH_BUSY = false;
+}
+
+function authSetError(msg) {
+  var el = document.getElementById('au-err');
+  if (el) el.textContent = msg || '';
+}
+
+function authSetBusy(busy) {
+  var btn = document.getElementById('au-submit');
+  if (btn) btn.disabled = !!busy;
+}
+
+function showLoginScreen(opts) {
+  var html = '<div class="auth-card">' + authLogo() +
+    '<h2 id="auth-title">Log in</h2>' +
+    '<p class="auth-err" id="au-err" role="alert"></p>' +
+    '<form id="au-form" novalidate onsubmit="authDoLogin(); return false">' +
+    '<div class="auth-f"><label for="au-login">Mobile number or email</label>' +
+    '<input id="au-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"></div>' +
+    authPwField('au-password', 'Password', 'current-password', '') +
+    '<button type="submit" class="btn-primary auth-btn" id="au-submit">Log in</button>' +
+    '</form>' +
+    '<div class="auth-links">' +
+    '<button type="button" class="auth-alt" id="au-tosignup" onclick="showSignUpScreen()">New here? Open a shop</button>' +
+    '<button type="button" class="auth-alt" id="au-forgot" onclick="authForgot()">Forgot your password?</button>' +
+    '<div id="au-forgot-note" class="auth-note" hidden>Contact Dokandorkar support to get a new password link.</div>' +
+    '</div></div>';
+  showAuthOverlay(html, 'au-login', {
+    mode: 'login',
+    relogin: PANEL_READY || !!(opts && opts.relogin),
+    prevUserId: (CUR_ME && CUR_ME.user) ? CUR_ME.user.id : null
+  });
+}
+
+function authForgot() {
+  var n = document.getElementById('au-forgot-note');
+  if (n) n.hidden = false;
+}
+
+function shopTypeOptions() {
+  var h = '<option value="">Choose one</option>', i;
+  for (i = 0; i < ssKinds.length; i++) h += '<option value="' + escH(ssKinds[i]) + '">' + escH(ssKinds[i]) + '</option>';
+  return h;
+}
+
+function showSignUpScreen() {
+  var html = '<div class="auth-card">' + authLogo() +
+    '<h2 id="auth-title">Open a shop</h2>' +
+    '<p class="auth-err" id="au-err" role="alert"></p>' +
+    '<form id="au-form" novalidate onsubmit="authDoSignUp(); return false">' +
+    '<div class="auth-f"><label for="au-name">Your name</label>' +
+    '<input id="au-name" type="text" autocomplete="name" maxlength="120"></div>' +
+    '<div class="auth-f"><label for="au-login">Mobile number or email</label>' +
+    '<input id="au-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"></div>' +
+    authPwField('au-password', 'Password', 'new-password', 'At least 8 characters') +
+    '<div class="auth-f"><label for="au-shop">Shop name</label>' +
+    '<input id="au-shop" type="text" autocomplete="organization" maxlength="120"></div>' +
+    '<div class="auth-f"><label for="au-kind">What do you sell?</label>' +
+    '<select id="au-kind">' + shopTypeOptions() + '</select></div>' +
+    '<button type="submit" class="btn-primary auth-btn" id="au-submit">Open my shop</button>' +
+    '</form>' +
+    '<div class="auth-links"><button type="button" class="auth-alt" onclick="showLoginScreen()">Already have an account? Log in</button></div>' +
+    '</div>';
+  showAuthOverlay(html, 'au-name', { mode: 'signup' });
+}
+
+function showShopFormScreen(mode) {
+  var first = mode === 'first';
+  var html = '<div class="auth-card">' + authLogo() +
+    '<h2 id="auth-title">' + (first ? 'Make your first shop' : 'Add another shop') + '</h2>' +
+    '<p class="auth-err" id="au-err" role="alert"></p>' +
+    '<form id="au-form" novalidate onsubmit="authDoMakeShop(); return false">' +
+    '<div class="auth-f"><label for="au-shop">Shop name</label>' +
+    '<input id="au-shop" type="text" autocomplete="organization" maxlength="120"></div>' +
+    '<div class="auth-f"><label for="au-kind">What do you sell?</label>' +
+    '<select id="au-kind">' + shopTypeOptions() + '</select></div>' +
+    '<div class="auth-actions">' +
+    (first ? '' : '<button type="button" class="auth-cancel" onclick="closeAuthScreen()">Cancel</button>') +
+    '<button type="submit" class="btn-primary auth-btn" id="au-submit">Make shop</button></div>' +
+    '</form></div>';
+  showAuthOverlay(html, 'au-shop', { mode: first ? 'firstshop' : 'addshop' });
+}
+
+function showFirstShopScreen(me) {
+  CUR_ME = me || { user: {}, shops: [] };
+  showShopFormScreen('first');
+}
+
+function openAddShop() {
+  closeAllMenus();
+  if (!CUR_ME) return;
+  showShopFormScreen('add');
+}
+
+function closeAuthScreen() {
+  hideAuthOverlay();
+}
+
+function authDoLogin() {
+  if (AUTH_BUSY) return;
+  authSetError('');
+  AUTH_BUSY = true;
+  authSetBusy(true);
+  var login = pfTrim(pfVal('au-login')), password = pfVal('au-password');
+  authApi('/api/auth/login', { method: 'POST', body: { login: login, password: password } }).then(function (me) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    authAfterLogin(me);
+  }, function (err) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    authSetError((err && err.message) ? err.message : 'Something went wrong.');
+  });
+}
+
+function authAfterLogin(me) {
+  var ctx = AUTH_CTX || {};
+  if (ctx.relogin) {
+    var same = !!(CUR_ME && me && CUR_ME.user && me.user && String(CUR_ME.user.id) === String(me.user.id));
+    if (same) {
+      CUR_ME = me;
+      hideAuthOverlay();
+      var cur = findShop(me, CUR_SHOP);
+      if (cur) applyShop(cur);
+      else { applyShop(SHOP || {}); renderShopMenu(); }
+      updateAvatar();
+      toast("You're logged in again. Try once more.");
+      return;
+    }
+    reloadToOverview();
+    return;
+  }
+  if (!me || !me.shops || !me.shops.length) {
+    showFirstShopScreen(me || { user: {}, shops: [] });
+    return;
+  }
+  var shop = pickShop(me);
+  enterPanelWithShop(me, shop);
+}
+
+function authDoSignUp() {
+  if (AUTH_BUSY) return;
+  authSetError('');
+  AUTH_BUSY = true;
+  authSetBusy(true);
+  var body = {
+    name: pfTrim(pfVal('au-name')),
+    login: pfTrim(pfVal('au-login')),
+    password: pfVal('au-password'),
+    shop_name: pfTrim(pfVal('au-shop')),
+    business_type: pfVal('au-kind')
+  };
+  authApi('/api/auth/signup', { method: 'POST', body: body }).then(function (me) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    var shops = (me && me.shops) || [];
+    if (!shops.length) { showFirstShopScreen(me || { user: {}, shops: [] }); return; }
+    var shop = shops[shops.length - 1];
+    enterPanelWithShop(me, shop, '#/overview');
+  }, function (err) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    authSetError((err && err.message) ? err.message : 'Something went wrong.');
+  });
+}
+
+function authDoMakeShop() {
+  if (AUTH_BUSY) return;
+  authSetError('');
+  AUTH_BUSY = true;
+  authSetBusy(true);
+  var mode = AUTH_CTX && AUTH_CTX.mode;
+  authApi('/api/auth/shops', { method: 'POST', body: { name: pfTrim(pfVal('au-shop')), business_type: pfVal('au-kind') } }).then(function (shop) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    if (shop && CUR_ME) {
+      CUR_ME.shops = CUR_ME.shops || [];
+      if (!findShop(CUR_ME, shop.id)) CUR_ME.shops.push(shop);
+    }
+    if (!shop) { authSetError('Something went wrong.'); return; }
+    if (mode === 'firstshop') {
+      enterPanelWithShop(CUR_ME, shop, '#/overview');
+      return;
+    }
+    hideAuthOverlay();
+    renderShopMenu();
+    switchShop(shop.id);
+  }, function (err) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    authSetError((err && err.message) ? err.message : 'Something went wrong.');
+  });
+}
+
+/* ---------- set a password from a link (#/set-password/<token>) ---------- */
+function setPasswordToken() {
+  var m = /^#\/set-password\/(.+)$/.exec(location.hash || '');
+  if (!m) return '';
+  try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+}
+
+function showSetPasswordFromHash() {
+  var tok = setPasswordToken();
+  if (!tok) return;
+  var req = ++SETPW_REQ;
+  showAuthOverlay('<div class="auth-card">' + authLogo() + '<h2 id="auth-title">Set a password</h2>' +
+    '<p class="auth-loading">Loading…</p></div>', null, { mode: 'setpass', token: tok });
+  authApi('/api/auth/password-link/' + encodeURIComponent(tok)).then(function (info) {
+    if (req !== SETPW_REQ) return;
+    showSetPasswordForm(tok, info || {});
+  }, function (err) {
+    if (req !== SETPW_REQ) return;
+    showSetPasswordExpired((err && err.message) ? err.message : 'This link has expired. Ask for a new one.');
+  });
+}
+
+function showSetPasswordForm(tok, info) {
+  var name = pfStr(info.name), login = pfStr(info.login);
+  var html = '<div class="auth-card">' + authLogo() +
+    '<h2 id="auth-title">Set a password</h2>' +
+    '<p class="auth-who">For <b>' + escH(name) + '</b>' + (login ? ' (' + escH(login) + ')' : '') + '</p>' +
+    '<p class="auth-err" id="au-err" role="alert"></p>' +
+    '<form id="au-form" novalidate onsubmit="authDoSetPassword(); return false">' +
+    authPwField('au-password', 'New password', 'new-password', 'At least 8 characters') +
+    '<button type="submit" class="btn-primary auth-btn" id="au-submit">Set password</button>' +
+    '</form></div>';
+  showAuthOverlay(html, 'au-password', { mode: 'setpass', token: tok });
+}
+
+function showSetPasswordExpired(msg) {
+  var html = '<div class="auth-card">' + authLogo() +
+    '<h2 id="auth-title">Set a password</h2>' +
+    '<p class="auth-err" id="au-err" role="alert">' + escH(msg) + '</p>' +
+    '<button type="button" class="btn-primary auth-btn" id="au-gologin" onclick="goToLoginFromSetPassword()">Go to log in</button>' +
+    '</div>';
+  showAuthOverlay(html, 'au-gologin', { mode: 'expired' });
+}
+
+function goToLoginFromSetPassword() {
+  SETPW_REQ++;
+  setHashReplace('');
+  showLoginScreen();
+}
+
+function authDoSetPassword() {
+  if (AUTH_BUSY) return;
+  var tok = AUTH_CTX && AUTH_CTX.token;
+  if (!tok) return;
+  authSetError('');
+  AUTH_BUSY = true;
+  authSetBusy(true);
+  authApi('/api/auth/password-link/' + encodeURIComponent(tok), { method: 'POST', body: { password: pfVal('au-password') } }).then(function (me) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    setHashReplace('#/overview');
+    if (!me || !me.shops || !me.shops.length) {
+      showFirstShopScreen(me || { user: {}, shops: [] });
+      return;
+    }
+    var shop = pickShop(me);
+    enterPanelWithShop(me, shop);
+  }, function (err) {
+    AUTH_BUSY = false;
+    authSetBusy(false);
+    authSetError((err && err.message) ? err.message : 'Something went wrong.');
+  });
+}
+
+/* ---------- start the panel after the account is known ---------- */
+function enterPanelWithShop(me, shop, hash) {
+  if (PANEL_READY) {
+    // The panel is already open for someone: start clean, so no old form or list stays behind.
+    saveShopId(shop.id);
+    prepareReload();
+    setHashReplace(hash || '#/overview');
+    location.reload();
+    return;
+  }
+  CUR_ME = me;
+  CUR_SHOP = shop.id;
+  saveShopId(shop.id);
+  hideAuthOverlay();
+  if (hash) setHashReplace(hash);
+  else if (!location.hash || location.hash === '#') setHashReplace('#/overview');
+  var bootEl = document.getElementById('boot');
+  if (bootEl) { bootEl.hidden = true; bootEl.innerHTML = ''; }
+  document.body.classList.remove('booting');
+  applyShop(shop);
+  updateAvatar();
+  PANEL_READY = true;
+  render();
+  refreshOrdersBadge();
+  refreshStockBadge();
+}
+
+function showBootError(err) {
+  var b = document.getElementById('boot');
+  if (!b) return;
+  var msg = (err && err.message) ? err.message : 'Can\'t reach the server.';
+  b.innerHTML = '<div class="boot-msg"><p><b>Can\'t reach the server.</b></p><p>' + escH(msg) + '</p>' +
+    '<button type="button" class="btn-primary" id="boot-retry" onclick="boot()">Try again</button></div>';
+  b.hidden = false;
+}
+
+function boot() {
+  BOOT_REQ++;
+  var req = BOOT_REQ;
+  PANEL_READY = false;
+  var bootEl = document.getElementById('boot');
+  if (bootEl) { bootEl.hidden = true; bootEl.innerHTML = ''; }
+  document.body.classList.add('booting');
+  if (setPasswordToken()) { showSetPasswordFromHash(); return; }
+  authApi('/api/auth/me').then(function (me) {
+    if (req !== BOOT_REQ) return;
+    CUR_ME = me;
+    if (!me || !me.shops || !me.shops.length) { showFirstShopScreen(me || { user: {}, shops: [] }); return; }
+    var shop = pickShop(me);
+    enterPanelWithShop(me, shop);
+  }, function (err) {
+    if (req !== BOOT_REQ) return;
+    if (err && err.status === 401) {
+      CUR_ME = null;
+      showLoginScreen();
+      return;
+    }
+    showBootError(err);
+  });
+}
+
+function onHashChange() {
+  if (setPasswordToken()) { showSetPasswordFromHash(); return; }
+  if (!PANEL_READY) return;
+  render();
+}
+
+window.addEventListener('hashchange', function () {
+  if (window.__dkSkipHash) { window.__dkSkipHash = false; return; }
+  onHashChange();
+});
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  if (!t.closest('#shopmenu') && !t.closest('#shopbtn')) closeShopMenu();
+  if (!t.closest('#avatarmenu') && !t.closest('#avatarbtn')) closeAvatarMenu();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeAllMenus();
+});
+(function () {
+  var dlg = document.getElementById('cp-dlg');
+  if (!dlg) return;
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeChangePassword(); });
+  dlg.addEventListener('close', function () { CP_BUSY = false; });
+})();
+
 /* ===== Mobile: drawer + bottom tab bar ===== */
 function toggleMenu(open){
   document.getElementById('sidebar').classList.toggle('open', open);
@@ -4120,11 +6979,7 @@ function setMobileActive(id){
   mobEl.querySelectorAll('a').forEach(function(a){ a.classList.toggle('active', a.dataset.id === id); });
 }
 
-window.addEventListener('hashchange', render);
-if (!location.hash) location.hash = '#/overview';
-render();
-refreshOrdersBadge();
-refreshStockBadge();
+boot();
 
 /* ===== Quick feature search (Ctrl+K) ===== */
 var INDEX = [];

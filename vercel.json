@@ -3,11 +3,6 @@
   "env": {
     "PYTHONUNBUFFERED": "1"
   },
-  "functions": {
-    "api/index.py": {
-      "runtime": "python@3.12"
-    }
-  },
   "rewrites": [
     {
       "source": "/api/(.*)",

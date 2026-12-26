@@ -30,8 +30,11 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
 from app.db import Base, SessionLocal, engine  # noqa: E402
+from app.deps import get_merchant_id  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Merchant  # noqa: E402
+
+NEW_TABLES = "login_failures, password_links, user_sessions, shop_members, users"
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -43,9 +46,19 @@ def _schema():
         if db.get(Merchant, 1) is None:
             db.add(Merchant(id=1, name="FreshBazaar", slug="freshbazaar"))
             db.commit()
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "SELECT setval(pg_get_serial_sequence('merchants','id'), "
+                "GREATEST((SELECT COALESCE(MAX(id),1) FROM merchants), 1))"
+            )
+        )
     yield
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE"))
+        conn.execute(
+            text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE")
+        )
+        conn.execute(text(f"TRUNCATE TABLE {NEW_TABLES} RESTART IDENTITY CASCADE"))
         conn.execute(text("DELETE FROM merchants"))
     engine.dispose()
 
@@ -53,11 +66,25 @@ def _schema():
 @pytest.fixture(autouse=True)
 def _clean_products():
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE"))
+        conn.execute(
+            text("TRUNCATE TABLE order_items, orders, products, categories RESTART IDENTITY CASCADE")
+        )
+        conn.execute(text(f"TRUNCATE TABLE {NEW_TABLES} RESTART IDENTITY CASCADE"))
+        conn.execute(text("DELETE FROM merchants WHERE id <> 1"))
     yield
 
 
 @pytest.fixture()
 def client():
+    app.dependency_overrides[get_merchant_id] = lambda: 1
+    try:
+        with TestClient(app) as c:
+            yield c
+    finally:
+        app.dependency_overrides.pop(get_merchant_id, None)
+
+
+@pytest.fixture()
+def anon_client():
     with TestClient(app) as c:
         yield c

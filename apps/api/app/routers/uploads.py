@@ -1,8 +1,9 @@
 import uuid
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
 from ..config import settings
+from ..deps import get_merchant_id
 from ..schemas import UploadResult
 
 router = APIRouter(prefix="/api/uploads", tags=["uploads"])
@@ -17,7 +18,10 @@ ALLOWED_TYPES = {
 
 
 @router.post("", response_model=UploadResult, status_code=201)
-async def upload_image(file: UploadFile = File(...)):
+async def upload_image(
+    file: UploadFile = File(...),
+    merchant_id: int = Depends(get_merchant_id),
+):
     ext = ALLOWED_TYPES.get((file.content_type or "").lower())
     if ext is None:
         raise HTTPException(

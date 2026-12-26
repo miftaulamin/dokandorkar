@@ -31,6 +31,7 @@ const stub = `(() => {
   window.saved = [];
   window.fetch = (url, conf = {}) => {
     const method = conf.method || 'GET', path = String(url);
+    if (/\\/api\\/auth\\/me$/.test(path)) return Promise.resolve(new Response(JSON.stringify({ user: { id: 1, name: 'Shop Owner', login: '01712345678' }, shops: [{ id: 1, name: 'Shop', slug: 'shop', logo: '' }] }), { status: 200 }));
     let body = { items: [], total: 0, pages: 1, counts: {}, summary: {}, categories: [product.category], brands: [product.brand] };
     if (/\\/api\\/products\\/7$/.test(path)) {
       if (method === 'PUT') window.saved.push(JSON.parse(conf.body));

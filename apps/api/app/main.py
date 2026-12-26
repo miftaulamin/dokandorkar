@@ -1,12 +1,11 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from .config import settings
 from .db import SessionLocal
-from .routers import categories, orders, products, stock, uploads
+from .routers import auth, banners, categories, delivery, orders, products, shop, stock, storefront, uploads
 
 settings.uploads_dir.mkdir(parents=True, exist_ok=True)
 
@@ -16,19 +15,25 @@ app = FastAPI(
     description="Backend for the Dokandorkar ecommerce SaaS — merchant dashboard, storefront and mobile.",
 )
 
-# Dev-friendly CORS; tighten to known origins when auth/cookies are added.
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+@app.middleware("http")
+async def auth_no_store(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/api/auth" or path.startswith("/api/auth/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
+
+app.include_router(auth.router)
 app.include_router(products.router)
 app.include_router(categories.router)
 app.include_router(orders.router)
 app.include_router(stock.router)
 app.include_router(uploads.router)
+app.include_router(shop.router)
+app.include_router(delivery.router)
+app.include_router(banners.router)
+app.include_router(storefront.router)
 app.mount("/uploads", StaticFiles(directory=str(settings.uploads_dir)), name="uploads")
 
 
